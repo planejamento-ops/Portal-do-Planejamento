@@ -1,7 +1,7 @@
 window.dadosPD = {
-  "atualizado_em": "28/11/2026 13:01",
+  "atualizado_em": "28/11/2026 14:01",
   "taxa_abs": 9.8,
-  "total_faltas_mes": 930,
+  "total_faltas_mes": 932,
   "deficit": 33,
   "fi_dias": 159,
   "fj_dias": 124,
@@ -202,10 +202,10 @@ window.dadosPD = {
     },
     "2026-11-28": {
       "taxa_abs": 8.2,
-      "faltas": 27,
+      "faltas": 29,
       "deficit": 0,
-      "fi": 18,
-      "fj": 9,
+      "fi": 19,
+      "fj": 10,
       "ferias": 4
     }
   },
@@ -2723,15 +2723,15 @@ window.dadosPD = {
       "data": [
         11.4,
         10.4,
-        6.7,
-        4.7,
+        6.5,
+        6.1,
         3.6
       ],
       "absolutos": [
         8,
         12,
         3,
-        2,
+        4,
         2
       ]
     },
@@ -2757,18 +2757,21 @@ window.dadosPD = {
     },
     "2026-11-28_2": {
       "labels": [
+        "FECHAMENTO",
         "RECEBIMENTO",
         "EXPEDICAO",
         "REABASTECIMENTO",
         "SEPARACAO"
       ],
       "data": [
+        8.7,
         6.7,
         5.3,
         0.0,
         0.0
       ],
       "absolutos": [
+        2,
         1,
         1,
         0,
@@ -4533,14 +4536,14 @@ window.dadosPD = {
         "PACTUAL"
       ],
       "data": [
-        16.0,
-        7.7,
-        5.3,
+        16.1,
+        7.6,
+        5.2,
         3.6
       ],
       "absolutos": [
-        8,
-        15,
+        9,
+        16,
         3,
         1
       ]
@@ -4565,15 +4568,18 @@ window.dadosPD = {
     "2026-11-28_2": {
       "labels": [
         "MEET",
+        "AMERICA",
         "CEVA"
       ],
       "data": [
-        12.5,
-        3.4
+        11.1,
+        5.6,
+        4.3
       ],
       "absolutos": [
         1,
-        1
+        1,
+        2
       ]
     },
     "2026-11-28_3": {
@@ -8378,19 +8384,19 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        15,
-        9,
-        7,
+        16,
+        10,
+        8,
         4,
         3,
         2
       ],
       "data_cum": [
-        37.5,
-        60.0,
-        77.5,
-        87.5,
-        95.0,
+        37.2,
+        60.5,
+        79.1,
+        88.4,
+        95.3,
         100.0
       ]
     },
@@ -8443,15 +8449,15 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        3,
+        4,
         2,
-        1,
-        1
+        2,
+        2
       ],
       "data_cum": [
-        42.9,
-        71.4,
-        85.7,
+        40.0,
+        60.0,
+        80.0,
         100.0
       ]
     },
@@ -8514,10 +8520,10 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        352,
-        247,
+        353,
+        248,
         188,
-        159,
+        160,
         101
       ]
     }
@@ -8664,7 +8670,7 @@ window.dadosPD = {
           32,
           45,
           38,
-          27,
+          29,
           null,
           null
         ],
@@ -8689,7 +8695,7 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 262,
+      "faltas": 264,
       "taxa": 8.4
     }
   ],
@@ -8706,7 +8712,7 @@ window.dadosPD = {
     },
     {
       "setor": "FECHAMENTO",
-      "faltas": 149,
+      "faltas": 151,
       "taxa": 10.2
     },
     {
@@ -8792,14 +8798,14 @@ window.dadosPD = {
       "taxa": 7.6
     },
     {
+      "lider": "GEOVANI PAULO PAULINO JUNIOR",
+      "faltas": 23,
+      "taxa": 5.0
+    },
+    {
       "lider": "MARCONDES DOS SANTOS",
       "faltas": 23,
       "taxa": 5.9
-    },
-    {
-      "lider": "GEOVANI PAULO PAULINO JUNIOR",
-      "faltas": 22,
-      "taxa": 5.0
     },
     {
       "lider": "MARCIO VINICIO AMANCIO JUNIOR",
@@ -8818,8 +8824,8 @@ window.dadosPD = {
     },
     {
       "lider": "FABIANE ALVES",
-      "faltas": 6,
-      "taxa": 16.2
+      "faltas": 7,
+      "taxa": 17.9
     }
   ],
   "alertas_pendentes": [
