@@ -1,7 +1,7 @@
 window.dadosDemandaAtual = {
-  "atualizado_em": "28/11/2026 19:27",
+  "atualizado_em": "28/11/2026 20:27",
   "fotografia_dia": {
-    "data_referencia": "28/11/2026 19:27 (Ao Vivo)",
+    "data_referencia": "28/11/2026 20:27 (Ao Vivo)",
     "cards_atendimentos": {
       "ESTOJO": {
         "SPI": {
@@ -157,10 +157,10 @@ window.dadosDemandaAtual = {
           "total_tu_gv_cx": 16471,
           "total_tu_fr_pcs": 625826,
           "total_tu_gv_pcs": 764851,
-          "finalizadas_fr_cx": 470,
-          "pendentes_fr_cx": 10167,
-          "finalizadas_gv_cx": 2438,
-          "pendentes_gv_cx": 14033,
+          "finalizadas_fr_cx": 546,
+          "pendentes_fr_cx": 10091,
+          "finalizadas_gv_cx": 2443,
+          "pendentes_gv_cx": 14028,
           "finalizadas_fr_pcs": 0,
           "pendentes_fr_pcs": 625826,
           "finalizadas_gv_pcs": 0,
@@ -182,8 +182,8 @@ window.dadosDemandaAtual = {
           "total_tu_gv_cx": 10887,
           "total_tu_fr_pcs": 890210,
           "total_tu_gv_pcs": 488918,
-          "finalizadas_fr_cx": 12900,
-          "pendentes_fr_cx": 841,
+          "finalizadas_fr_cx": 12990,
+          "pendentes_fr_cx": 751,
           "finalizadas_gv_cx": 10886,
           "pendentes_gv_cx": 1,
           "finalizadas_fr_pcs": 726094,
@@ -207,8 +207,8 @@ window.dadosDemandaAtual = {
           "total_tu_gv_cx": 69,
           "total_tu_fr_pcs": 13834,
           "total_tu_gv_pcs": 888,
-          "finalizadas_fr_cx": 808,
-          "pendentes_fr_cx": 1015,
+          "finalizadas_fr_cx": 854,
+          "pendentes_fr_cx": 969,
           "finalizadas_gv_cx": 69,
           "pendentes_gv_cx": 0,
           "finalizadas_fr_pcs": 0,
