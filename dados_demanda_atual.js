@@ -1,7 +1,7 @@
 window.dadosDemandaAtual = {
-  "atualizado_em": "29/11/2026 00:27",
+  "atualizado_em": "29/11/2026 01:27",
   "fotografia_dia": {
-    "data_referencia": "29/11/2026 00:27 (Ao Vivo)",
+    "data_referencia": "29/11/2026 01:27 (Ao Vivo)",
     "cards_atendimentos": {
       "ESTOJO": {
         "SPI": {
