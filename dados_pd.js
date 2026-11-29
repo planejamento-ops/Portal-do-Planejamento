@@ -1,12 +1,12 @@
 window.dadosPD = {
-  "atualizado_em": "28/11/2026 23:01",
-  "taxa_abs": 9.9,
+  "atualizado_em": "29/11/2026 00:01",
+  "taxa_abs": 9.8,
   "total_faltas_mes": 940,
   "deficit": 33,
   "fi_dias": 160,
   "fj_dias": 124,
   "ferias": 18,
-  "data_padrao_setor": "2026-11-28",
+  "data_padrao_setor": "2026-11-29",
   "resumo_diario_map": {
     "2026-11-02": {
       "taxa_abs": 16.8,
@@ -207,6 +207,14 @@ window.dadosPD = {
       "fi": 26,
       "fj": 11,
       "ferias": 6
+    },
+    "2026-11-29": {
+      "taxa_abs": 0.0,
+      "faltas": 0,
+      "deficit": 0,
+      "fi": 0,
+      "fj": 0,
+      "ferias": 0
     }
   },
   "grafico_setor_map": {
@@ -2800,6 +2808,50 @@ window.dadosPD = {
         2,
         1
       ]
+    },
+    "2026-11-29_GERAL": {
+      "labels": [
+        "EXPEDICAO",
+        "FECHAMENTO",
+        "REABASTECIMENTO"
+      ],
+      "data": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "absolutos": [
+        0,
+        0,
+        0
+      ]
+    },
+    "2026-11-29_1": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-11-29_2": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-11-29_3": {
+      "labels": [
+        "EXPEDICAO",
+        "FECHAMENTO",
+        "REABASTECIMENTO"
+      ],
+      "data": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "absolutos": [
+        0,
+        0,
+        0
+      ]
     }
   },
   "grafico_empresa_map": {
@@ -4598,6 +4650,26 @@ window.dadosPD = {
         10,
         2
       ]
+    },
+    "2026-11-29_GERAL": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-11-29_1": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-11-29_2": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-11-29_3": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
     }
   },
   "grafico_pareto_map": {
@@ -8498,6 +8570,26 @@ window.dadosPD = {
         95.0,
         100.0
       ]
+    },
+    "2026-11-29_GERAL": {
+      "labels": [],
+      "data_abs": [],
+      "data_cum": []
+    },
+    "2026-11-29_1": {
+      "labels": [],
+      "data_abs": [],
+      "data_cum": []
+    },
+    "2026-11-29_2": {
+      "labels": [],
+      "data_abs": [],
+      "data_cum": []
+    },
+    "2026-11-29_3": {
+      "labels": [],
+      "data_abs": [],
+      "data_cum": []
     }
   },
   "grafico_pareto_mes_map": {
@@ -8594,7 +8686,7 @@ window.dadosPD = {
           10.0,
           8.3,
           9.1,
-          null,
+          0.0,
           null
         ],
         "backgroundColor": "rgba(0, 210, 255, 0.75)",
@@ -8671,7 +8763,7 @@ window.dadosPD = {
           45,
           38,
           37,
-          null,
+          0,
           null
         ],
         "backgroundColor": "rgba(0, 210, 255, 0.75)",
@@ -8686,7 +8778,7 @@ window.dadosPD = {
     {
       "turno": "3º Turno",
       "faltas": 380,
-      "taxa": 11.8
+      "taxa": 11.7
     },
     {
       "turno": "1º Turno",
@@ -8708,12 +8800,12 @@ window.dadosPD = {
     {
       "setor": "EXPEDICAO",
       "faltas": 181,
-      "taxa": 12.6
+      "taxa": 12.5
     },
     {
       "setor": "FECHAMENTO",
       "faltas": 151,
-      "taxa": 10.2
+      "taxa": 10.0
     },
     {
       "setor": "REABASTECIMENTO",
@@ -8755,7 +8847,7 @@ window.dadosPD = {
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
       "faltas": 97,
-      "taxa": 16.5
+      "taxa": 16.3
     },
     {
       "lider": "WALLACE BORATO AGUIAR",
@@ -8775,7 +8867,7 @@ window.dadosPD = {
     {
       "lider": "RICARDO EUGENIO LAURINDO",
       "faltas": 57,
-      "taxa": 11.0
+      "taxa": 10.7
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
@@ -8828,13 +8920,5 @@ window.dadosPD = {
       "taxa": 17.9
     }
   ],
-  "alertas_pendentes": [
-    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
-    "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
-  ]
+  "alertas_pendentes": []
 };
