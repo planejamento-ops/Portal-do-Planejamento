@@ -1,6 +1,6 @@
 window.dadosDashboard = {
-  "atualizado_em": "28/11/2026 23:31",
-  "total_tus": 81,
+  "atualizado_em": "29/11/2026 00:04",
+  "total_tus": 68,
   "caixas_total_mes": 363580,
   "caixas_ln_mes": 189535,
   "caixas_gv_mes": 174045,
@@ -1240,7 +1240,7 @@ window.dadosDashboard = {
   "pecas_ln_pend": 503569,
   "pecas_gv_pend": 605577,
   "carretas_pendentes": 12,
-  "progresso_pct": 50,
+  "progresso_pct": 20,
   "atendimentos_em_andamento": [
     "SPC"
   ],
