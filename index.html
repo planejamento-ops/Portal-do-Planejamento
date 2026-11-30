@@ -405,7 +405,7 @@
                             <a href="https://docs.google.com/spreadsheets/d/1MQ0zlahgcO6Y04dKfe2DQVnN_C0ReZL0kuOwv06-Iw8" target="_blank" class="btn-atalho btn-gsheets" title="Abrir Controle de TUs no Google Sheets">
                                 <span class="material-symbols-outlined">table_chart</span> Google Sheets
                             </a>
-                            <a href="https://cevalogisticsoffice365.sharepoint.com/:x:/r/sites/LATAM-BR-VAG-01-CLBoticario/_layouts/15/Doc.aspx?sourcedoc=%7B612780AF-BF9B-4DB0-B234-F255A0AFD1D3%7D&file=Controle%20de%20TUs%202026.xlsx&action=default&mobileredirect=true" target="_blank" class="btn-atalho btn-m365" title="Abrir Controle de TUs no Microsoft 365">
+                            <a href="ms-excel:ofe|u|https://cevalogisticsoffice365.sharepoint.com/sites/LATAM-BR-VAG-01-CLBoticario/Shared%20Documents/General/Departamentos/Planejamento/Planilhas%20Planejamento/Controle%20de%20TUs%202026.xlsx" class="btn-atalho btn-m365" title="Abrir Controle de TUs no Excel Desktop">
                                 <span class="material-symbols-outlined">description</span> M365 Excel
                             </a>
                             <span class="tu-status-badge">
@@ -776,7 +776,7 @@
                             <a href="https://docs.google.com/spreadsheets/d/1tNeCyjzmLYqL0YxlRjf5vG6UPwlunrgzu0zzAGIFhz0/edit?gid=0#gid=0" target="_blank" class="btn-atalho btn-gsheets" title="Abrir Movimentações no Google Sheets">
                                 <span class="material-symbols-outlined">table_chart</span> Google Sheets
                             </a>
-                            <a href="https://cevalogisticsoffice365.sharepoint.com/sites/LATAM-BR-VAG-01-CLBoticario/Shared%20Documents/General/Departamentos/Planejamento/Movimenta%C3%A7%C3%B5es%202026.xlsx?d=we87d389cc8544d15805c20a01c3d21cf&csf=1&web=1&e=Jl4CSN" target="_blank" class="btn-atalho btn-m365" title="Abrir Movimentações no M365">
+                            <a href="ms-excel:ofe|u|https://cevalogisticsoffice365.sharepoint.com/sites/LATAM-BR-VAG-01-CLBoticario/Shared%20Documents/General/Departamentos/Planejamento/Planilhas%20Planejamento/Movimenta%C3%A7%C3%B5es%202026.xlsx" class="btn-atalho btn-m365" title="Abrir Movimentações no Excel Desktop">
                                 <span class="material-symbols-outlined">description</span> M365 Excel
                             </a>
                             <span class="tu-status-badge">
@@ -784,6 +784,7 @@
                                 <span id="txt-mov-status-sync">Sincronizando...</span>
                             </span>
                         </div>
+                        
                     </div>
 
                     <div class="tu-grid-main" style="grid-template-columns: repeat(4, 1fr);">
@@ -1397,8 +1398,8 @@
                 // 1. Filtra as ondas APENAS do canal atual e que tenham data (para evitar erros)
                 let ondasCanal = dadosOndasGeral.filter(o => o.onda_atual === canal && o.semana_onda);
                 
-                // 2. Filtra pelas semanas iguais ou anteriores à selecionada
-                ondasCanal = ondasCanal.filter(o => o.semana_onda <= semanaSelecionada);
+                // 2. Filtra pelas semanas iguais à selecionada
+                ondasCanal = ondasCanal.filter(o => o.semana_onda === semanaSelecionada);
                 
                 if (ondasCanal.length > 0) {
                     // 3. Ordena de forma decrescente para pegar a fotografia MAIS RECENTE dentro do período
