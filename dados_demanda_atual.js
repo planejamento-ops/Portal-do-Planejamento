@@ -1,7 +1,7 @@
 window.dadosDemandaAtual = {
-  "atualizado_em": "30/11/2026 12:13",
+  "atualizado_em": "30/11/2026 14:11",
   "fotografia_dia": {
-    "data_referencia": "30/11/2026 12:13 (Ao Vivo)",
+    "data_referencia": "30/11/2026 14:11 (Ao Vivo)",
     "cards_atendimentos": {
       "SPC": {
         "GERAL": {
