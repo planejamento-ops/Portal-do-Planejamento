@@ -1,33 +1,8 @@
 window.dadosDemandaDiaria = {
-  "atualizado_em": "30/11/2026 14:53",
+  "atualizado_em": "30/11/2026 15:11",
   "fotografia_dia": {
     "data_referencia": "29/11/2026 (23:59:59)",
     "cards_atendimentos": {
-      "ESTOJO": {
-        "SPI": {
-          "total_wms_fr_cx": 0,
-          "total_wms_gv_cx": 0,
-          "total_wms_fr_pcs": 0,
-          "total_wms_gv_pcs": 0,
-          "total_tu_fr_cx": 1076,
-          "total_tu_gv_cx": 1824,
-          "total_tu_fr_pcs": 7062,
-          "total_tu_gv_pcs": 15823,
-          "finalizadas_fr_cx": 0,
-          "pendentes_fr_cx": 1076,
-          "finalizadas_gv_cx": 0,
-          "pendentes_gv_cx": 1824,
-          "finalizadas_fr_pcs": 0,
-          "pendentes_fr_pcs": 7062,
-          "finalizadas_gv_pcs": 0,
-          "pendentes_gv_pcs": 15823,
-          "backlog_wms_fr_cx": 0,
-          "backlog_wms_gv_cx": 0,
-          "backlog_wms_fr_pcs": 0,
-          "backlog_wms_gv_pcs": 0,
-          "is_wms": false
-        }
-      },
       "SPC": {
         "GERAL": {
           "total_wms_fr_cx": 0,
@@ -53,49 +28,24 @@ window.dadosDemandaDiaria = {
           "is_wms": false
         }
       },
-      "SPI": {
-        "GERAL": {
-          "total_wms_fr_cx": 0,
-          "total_wms_gv_cx": 0,
-          "total_wms_fr_pcs": 0,
-          "total_wms_gv_pcs": 0,
-          "total_tu_fr_cx": 13741,
-          "total_tu_gv_cx": 10887,
-          "total_tu_fr_pcs": 890210,
-          "total_tu_gv_pcs": 488918,
-          "finalizadas_fr_cx": 0,
-          "pendentes_fr_cx": 13741,
-          "finalizadas_gv_cx": 0,
-          "pendentes_gv_cx": 10887,
-          "finalizadas_fr_pcs": 0,
-          "pendentes_fr_pcs": 890210,
-          "finalizadas_gv_pcs": 0,
-          "pendentes_gv_pcs": 488918,
-          "backlog_wms_fr_cx": 0,
-          "backlog_wms_gv_cx": 0,
-          "backlog_wms_fr_pcs": 0,
-          "backlog_wms_gv_pcs": 0,
-          "is_wms": false
-        }
-      },
       "VAREJO": {
         "GERAL": {
           "total_wms_fr_cx": 0,
           "total_wms_gv_cx": 0,
           "total_wms_fr_pcs": 0,
           "total_wms_gv_pcs": 0,
-          "total_tu_fr_cx": 5224,
-          "total_tu_gv_cx": 127,
-          "total_tu_fr_pcs": 71171,
-          "total_tu_gv_pcs": 2778,
+          "total_tu_fr_cx": 1823,
+          "total_tu_gv_cx": 69,
+          "total_tu_fr_pcs": 13834,
+          "total_tu_gv_pcs": 888,
           "finalizadas_fr_cx": 904,
-          "pendentes_fr_cx": 4320,
+          "pendentes_fr_cx": 919,
           "finalizadas_gv_cx": 69,
-          "pendentes_gv_cx": 58,
+          "pendentes_gv_cx": 0,
           "finalizadas_fr_pcs": 2680,
-          "pendentes_fr_pcs": 68491,
+          "pendentes_fr_pcs": 11154,
           "finalizadas_gv_pcs": 888,
-          "pendentes_gv_pcs": 1890,
+          "pendentes_gv_pcs": 0,
           "backlog_wms_fr_cx": 0,
           "backlog_wms_gv_cx": 0,
           "backlog_wms_fr_pcs": 0,
