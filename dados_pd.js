@@ -1,9 +1,9 @@
 window.dadosPD = {
-  "atualizado_em": "30/11/2026 15:01",
-  "taxa_abs": 9.9,
-  "total_faltas_mes": 963,
+  "atualizado_em": "30/11/2026 16:01",
+  "taxa_abs": 9.8,
+  "total_faltas_mes": 966,
   "deficit": 33,
-  "fi_dias": 159,
+  "fi_dias": 160,
   "fj_dias": 130,
   "ferias": 19,
   "data_padrao_setor": "2026-11-30",
@@ -217,12 +217,12 @@ window.dadosPD = {
       "ferias": 0
     },
     "2026-11-30": {
-      "taxa_abs": 10.8,
-      "faltas": 23,
+      "taxa_abs": 9.7,
+      "faltas": 26,
       "deficit": 0,
-      "fi": 15,
-      "fj": 8,
-      "ferias": 2
+      "fi": 16,
+      "fj": 10,
+      "ferias": 4
     }
   },
   "grafico_setor_map": {
@@ -2864,24 +2864,24 @@ window.dadosPD = {
     "2026-11-30_GERAL": {
       "labels": [
         "SEPARACAO",
-        "REABASTECIMENTO",
         "EXPEDICAO",
         "FECHAMENTO",
+        "REABASTECIMENTO",
         "RECEBIMENTO"
       ],
       "data": [
-        17.5,
-        12.0,
-        11.8,
-        5.1,
-        5.0
+        18.6,
+        8.6,
+        7.5,
+        6.8,
+        5.4
       ],
       "absolutos": [
-        10,
-        3,
+        11,
         6,
-        2,
-        2
+        3,
+        3,
+        3
       ]
     },
     "2026-11-30_1": {
@@ -2902,9 +2902,27 @@ window.dadosPD = {
       ]
     },
     "2026-11-30_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "FECHAMENTO",
+        "SEPARACAO",
+        "RECEBIMENTO",
+        "EXPEDICAO",
+        "REABASTECIMENTO"
+      ],
+      "data": [
+        100.0,
+        50.0,
+        6.2,
+        0.0,
+        0.0
+      ],
+      "absolutos": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
     },
     "2026-11-30_3": {
       "labels": [
@@ -4750,21 +4768,21 @@ window.dadosPD = {
     "2026-11-30_GERAL": {
       "labels": [
         "CEVA",
+        "PACTUAL",
         "AMERICA",
-        "MEET",
-        "PACTUAL"
+        "MEET"
       ],
       "data": [
-        12.0,
-        11.1,
-        8.6,
-        6.2
+        11.0,
+        8.7,
+        8.2,
+        7.0
       ],
       "absolutos": [
-        15,
+        17,
+        2,
         4,
-        3,
-        1
+        3
       ]
     },
     "2026-11-30_1": {
@@ -4785,9 +4803,18 @@ window.dadosPD = {
       ]
     },
     "2026-11-30_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "PACTUAL",
+        "CEVA"
+      ],
+      "data": [
+        14.3,
+        6.9
+      ],
+      "absolutos": [
+        1,
+        2
+      ]
     },
     "2026-11-30_3": {
       "labels": [
@@ -8805,15 +8832,15 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        15,
+        16,
+        13,
         10,
-        8,
-        2
+        4
       ],
       "data_cum": [
-        42.9,
-        71.4,
-        94.3,
+        37.2,
+        67.4,
+        90.7,
         100.0
       ]
     },
@@ -8836,9 +8863,32 @@ window.dadosPD = {
       ]
     },
     "2026-11-30_2": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
+      "labels": [
+        [
+          "FOLGA"
+        ],
+        [
+          "FÉRIAS"
+        ],
+        [
+          "FALTA JUSTIFICADA"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
+        ]
+      ],
+      "data_abs": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "data_cum": [
+        37.5,
+        62.5,
+        87.5,
+        100.0
+      ]
     },
     "2026-11-30_3": {
       "labels": [
@@ -8889,10 +8939,10 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        365,
-        257,
-        192,
-        172,
+        366,
+        259,
+        194,
+        175,
         101
       ]
     }
@@ -8964,7 +9014,7 @@ window.dadosPD = {
           8.3,
           9.1,
           0.0,
-          10.8
+          9.7
         ],
         "backgroundColor": "rgba(0, 210, 255, 0.75)",
         "borderColor": "rgba(0, 210, 255, 1)",
@@ -9041,7 +9091,7 @@ window.dadosPD = {
           38,
           37,
           0,
-          23
+          26
         ],
         "backgroundColor": "rgba(0, 210, 255, 0.75)",
         "borderColor": "rgba(0, 210, 255, 1)",
@@ -9064,35 +9114,35 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 272,
+      "faltas": 275,
       "taxa": 8.5
     }
   ],
   "todos_setores": [
     {
       "setor": "SEPARACAO",
-      "faltas": 351,
-      "taxa": 11.0
+      "faltas": 352,
+      "taxa": 11.1
     },
     {
       "setor": "EXPEDICAO",
       "faltas": 187,
-      "taxa": 12.5
+      "taxa": 12.4
     },
     {
       "setor": "FECHAMENTO",
-      "faltas": 153,
-      "taxa": 9.9
+      "faltas": 154,
+      "taxa": 10.0
     },
     {
       "setor": "REABASTECIMENTO",
       "faltas": 136,
-      "taxa": 9.7
+      "taxa": 9.6
     },
     {
       "setor": "RECEBIMENTO",
-      "faltas": 56,
-      "taxa": 4.1
+      "faltas": 57,
+      "taxa": 4.2
     },
     {
       "setor": "SEPARAÇÃO",
@@ -9153,13 +9203,13 @@ window.dadosPD = {
     },
     {
       "lider": "RENAN ALVES REZENDE",
-      "faltas": 44,
-      "taxa": 10.3
+      "faltas": 45,
+      "taxa": 10.1
     },
     {
       "lider": "FLAVIO MARTINS RUFINO",
       "faltas": 42,
-      "taxa": 8.7
+      "taxa": 8.4
     },
     {
       "lider": "DIOGO GODINHO FIGUEIREDO",
@@ -9188,13 +9238,13 @@ window.dadosPD = {
     },
     {
       "lider": "EDMILSON BERTOLDO",
-      "faltas": 9,
-      "taxa": 2.4
+      "faltas": 10,
+      "taxa": 2.5
     },
     {
       "lider": "FABIANE ALVES",
-      "faltas": 7,
-      "taxa": 17.9
+      "faltas": 8,
+      "taxa": 19.5
     }
   ],
   "alertas_pendentes": [
