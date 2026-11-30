@@ -1,5 +1,5 @@
 window.dadosDemandaDiaria = {
-  "atualizado_em": "30/11/2026 11:54",
+  "atualizado_em": "30/11/2026 12:13",
   "fotografia_dia": {
     "data_referencia": "29/11/2026 (23:59:59)",
     "cards_atendimentos": {
