@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "01/12/2026 16:59",
+  "atualizado_em": "01/12/2026 17:22",
   "total_tus": 74,
   "caixas_total_mes": 21127,
   "caixas_ln_mes": 9766,
@@ -1135,8 +1135,8 @@ window.dadosDashboard = {
       "caixas_ln": 193685,
       "caixas_gv": 174136,
       "pecas": 14508955,
-      "pecas_ln": 8126311,
-      "pecas_gv": 6382644,
+      "pecas_ln": 8079014,
+      "pecas_gv": 6429941,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 18,
@@ -1151,12 +1151,12 @@ window.dadosDashboard = {
         "carteira_ln": {
           "perfil": 53,
           "cx": 132283,
-          "pcs": 7053029
+          "pcs": 7005732
         },
         "carteira_gv": {
-          "perfil": 42,
+          "perfil": 43,
           "cx": 134637,
-          "pcs": 5690148
+          "pcs": 5737445
         },
         "estojo_ln": {
           "perfil": 13,
