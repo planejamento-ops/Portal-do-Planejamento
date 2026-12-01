@@ -56,6 +56,8 @@
         .bloco-posicao { border-left: 3px solid #9b59b6; } .bloco-posicao .icon .material-symbols-outlined { color: #9b59b6; background: rgba(155, 89, 182, 0.12); }
         .bloco-otimizador { border-left: 3px solid #3b82f6; } .bloco-otimizador .icon .material-symbols-outlined { color: #3b82f6; background: rgba(59, 130, 246, 0.12); }
         .bloco-demanda { border-left: 3px solid #e11b22; } .bloco-demanda .icon .material-symbols-outlined { color: #e11b22; background: rgba(225, 27, 34, 0.12); }
+        .bloco-demanda { border-left: 3px solid #e11b22; } .bloco-demanda .icon .material-symbols-outlined { color: #e11b22; background: rgba(225, 27, 34, 0.12); }
+        .bloco-ressuprimento { border-left: 3px solid #22c55e; } .bloco-ressuprimento .icon .material-symbols-outlined { color: #22c55e; background: rgba(34, 197, 94, 0.12); }
 
         /* ========================================== */
         /* ÁREA PRINCIPAL & ABAS                      */
@@ -280,6 +282,10 @@
             <a href="demanda_diaria.html" class="card-app bloco-demanda">
                 <div class="icon"><span class="material-symbols-outlined">update</span></div>
                 <div class="card-app-info"><h2>Demanda Diária</h2><p>Atualização de dados base</p></div>
+            </a>
+            <a href="ressuprimento_LN_GV.html" class="card-app bloco-ressuprimento">
+                <div class="icon"><span class="material-symbols-outlined">conveyor_belt</span></div>
+                <div class="card-app-info"><h2>Ressuprimento LN e GV</h2><p>Análise de reposição FR/GV</p></div>
             </a>
         </aside>
 
@@ -786,7 +792,54 @@
                         </div>
                         
                     </div>
+                    <!-- BLOCO: INDICADORES DIÁRIOS POR TURNO E TIPO -->
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <h4 style="color: #ffffff; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; margin: 0;">
+                            <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 18px;">schedule</span>
+                            Resumo Diário por Turno
+                        </h4>
 
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                            <!-- 1º TURNO -->
+                            <div class="tu-detail-box box-cyan">
+                                <h4><span class="material-symbols-outlined">wb_sunny</span> 1º Turno</h4>
+                                <table class="tu-table">
+                                    <thead>
+                                        <tr><th style="text-align: left;">TIPO</th><th style="text-align: right;">QTD</th></tr>
+                                    </thead>
+                                    <tbody id="tbl-mov-turno-1">
+                                        <tr><td colspan="2" style="text-align:center;">Carregando...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- 2º TURNO -->
+                            <div class="tu-detail-box box-warning">
+                                <h4><span class="material-symbols-outlined">wb_twilight</span> 2º Turno</h4>
+                                <table class="tu-table">
+                                    <thead>
+                                        <tr><th style="text-align: left;">TIPO</th><th style="text-align: right;">QTD</th></tr>
+                                    </thead>
+                                    <tbody id="tbl-mov-turno-2">
+                                        <tr><td colspan="2" style="text-align:center;">Carregando...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- 3º TURNO -->
+                            <div class="tu-detail-box box-purple">
+                                <h4><span class="material-symbols-outlined">bedtime</span> 3º Turno</h4>
+                                <table class="tu-table">
+                                    <thead>
+                                        <tr><th style="text-align: left;">TIPO</th><th style="text-align: right;">QTD</th></tr>
+                                    </thead>
+                                    <tbody id="tbl-mov-turno-3">
+                                        <tr><td colspan="2" style="text-align:center;">Carregando...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                     <div class="tu-grid-main" style="grid-template-columns: repeat(4, 1fr);">
                         <div class="tu-card card-cyan"><span class="material-symbols-outlined icon">today</span><div class="tu-info"><span class="label">Movimentações do Dia</span><h3 id="mov-card-total-dia">--</h3></div></div>
                         <div class="tu-card card-yellow"><span class="material-symbols-outlined icon">pending_actions</span><div class="tu-info"><span class="label">Pendentes do Dia</span><h3 id="mov-card-pendentes">--</h3></div></div>
@@ -813,6 +866,7 @@
                             </div>
                         </div>
                     </div>
+                    
                 </div>
 
                 <!-- ABA 4: FECHAMENTO DE EXPEDIÇÃO -->
@@ -1996,7 +2050,10 @@
                     if (mov.tabela_cf && mov.tabela_cf.length > 0) tbodyCF.innerHTML = mov.tabela_cf.map(i => `<tr><td style="color:#fff;">${i.item}</td><td><span class="val">${i.para}</span></td></tr>`).join('');
                     else tbodyCF.innerHTML = `<tr><td colspan="2" style="text-align:center; color:#00b09b;">✅ Sem pendências</td></tr>`;
                 }
+
+                renderizarMovTurnos(); // <-- ADICIONE ESTA LINHA AQUI
             }
+            
 
             if (typeof dadosFechamento !== 'undefined') {
                 const fech = dadosFechamento;
@@ -2208,6 +2265,60 @@
             }
         }
 
+        let movTurnoVisaoAtual = 'diario';
+
+        function mudarVisaoMovTurno(visao) {
+            movTurnoVisaoAtual = visao;
+            document.getElementById('btn-mov-turno-diario').classList.toggle('active', visao === 'diario');
+            document.getElementById('btn-mov-turno-acumulado').classList.toggle('active', visao === 'acumulado');
+            renderizarMovTurnos();
+        }
+
+        function renderizarMovTurnos() {
+            if (typeof dadosMovimentacoes === 'undefined' || !dadosMovimentacoes.resumo_turnos) return;
+            
+            const dadosVisao = dadosMovimentacoes.resumo_turnos.diario || dadosMovimentacoes.resumo_turnos;
+            const tiposFixos = [
+                "Agrupamento de PK",
+                "Balanceamento",
+                "Cadastro",
+                "Cadastro PK",
+                "Limpeza Saldo"
+            ];
+            const mapaTurnos = [
+                { chave: '1º Turno', tbodyId: 'tbl-mov-turno-1', cor: '#00d2ff' },
+                { chave: '2º Turno', tbodyId: 'tbl-mov-turno-2', cor: '#f6b93b' },
+                { chave: '3º Turno', tbodyId: 'tbl-mov-turno-3', cor: '#9b59b6' }
+            ];
+
+            mapaTurnos.forEach(t => {
+                const tbody = document.getElementById(t.tbodyId);
+                if (!tbody) return;
+
+                const tiposObj = dadosVisao[t.chave] || {};
+                let html = '';
+                let totalTurno = 0;
+
+                tiposFixos.forEach(tipo => {
+                    const qtd = tiposObj[tipo] || 0;
+                    totalTurno += qtd;
+                    html += `
+                        <tr>
+                            <td style="text-align: left; color: #cbd5e1;">${tipo}</td>
+                            <td style="text-align: right; font-weight: 700; color: ${qtd > 0 ? '#ffffff' : '#64748b'};">${formatarNumeroInteiro(qtd)}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                    <tr style="border-top: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03);">
+                        <td style="text-align: left; color: ${t.cor}; font-weight: 800;">TOTAL</td>
+                        <td style="text-align: right; color: ${t.cor}; font-weight: 800;">${formatarNumeroInteiro(totalTurno)}</td>
+                    </tr>
+                `;
+                tbody.innerHTML = html;
+            });
+}
         window.onload = carregarScriptsSemCache;
 
     </script>
