@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "01/12/2026 21:49",
+  "atualizado_em": "01/12/2026 22:22",
   "total_tus": 74,
   "caixas_total_mes": 21127,
   "caixas_ln_mes": 9766,
@@ -1299,13 +1299,13 @@ window.dadosDashboard = {
         },
         "carteira_ln": {
           "perfil": 44,
-          "cx": 5930,
-          "pcs": 263610
+          "cx": 5054,
+          "pcs": 221954
         },
         "carteira_gv": {
           "perfil": 46,
-          "cx": 7287,
-          "pcs": 336036
+          "cx": 6527,
+          "pcs": 299296
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1328,21 +1328,21 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "total_geral": {
-          "cx": 13217,
-          "pcs": 599646,
+          "cx": 11581,
+          "pcs": 521250,
           "perfil": 45
         }
       }
     }
   },
-  "caixas_pendentes": 13217,
-  "caixas_ln_pend": 5930,
-  "caixas_gv_pend": 7287,
-  "pecas_pendentes": 599646,
-  "pecas_ln_pend": 263610,
-  "pecas_gv_pend": 336036,
-  "carretas_pendentes": 7,
-  "progresso_pct": 38,
+  "caixas_pendentes": 11581,
+  "caixas_ln_pend": 5054,
+  "caixas_gv_pend": 6527,
+  "pecas_pendentes": 521250,
+  "pecas_ln_pend": 221954,
+  "pecas_gv_pend": 299296,
+  "carretas_pendentes": 6,
+  "progresso_pct": 46,
   "atendimentos_em_andamento": [
     "MGI"
   ],
@@ -1350,15 +1350,15 @@ window.dadosDashboard = {
     "Atraso em MGC"
   ],
   "proxima_carteira": {
-    "carreta": "Carreta 05",
-    "tu_resumida": "...3834",
+    "carreta": "Carreta 06",
+    "tu_resumida": "...3835",
     "uf": "MGI"
   },
   "proxima_varejo": null,
   "proxima_estojo": null,
   "pendencias_por_canal": {
     "varejo": 0,
-    "carteira": 8,
+    "carteira": 7,
     "estojo": 0,
     "outras": 0
   },
@@ -1422,13 +1422,13 @@ window.dadosDashboard = {
     },
     "carteira_ln": {
       "perfil": 44,
-      "cx": 5930,
-      "pcs": 263610
+      "cx": 5054,
+      "pcs": 221954
     },
     "carteira_gv": {
       "perfil": 46,
-      "cx": 7287,
-      "pcs": 336036
+      "cx": 6527,
+      "pcs": 299296
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1451,8 +1451,8 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "total_geral": {
-      "cx": 13217,
-      "pcs": 599646,
+      "cx": 11581,
+      "pcs": 521250,
       "perfil": 45
     }
   }
