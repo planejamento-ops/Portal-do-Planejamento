@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmwvpy73ao");
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Central do Planejamento | Control Tower</title>
@@ -319,8 +327,8 @@
                             <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária (Em Construção)</h2>
                         </div>
                         <div class="wms-sub-toggles" style="margin-bottom: 0;">
-                            <button class="btn-sub-tab active" id="btn-demanda-meianoite" onclick="mudarVisaoDemandaDiaria('MEIA_NOITE')">MEIA-NOITE</button>
-                            <button class="btn-sub-tab" id="btn-demanda-atual" onclick="mudarVisaoDemandaDiaria('ATUAL')">VISÃO ATUAL</button>
+                            <button class="btn-sub-tab active" id="btn-demanda-completa" onclick="mudarVisaoDemandaDiaria('COMPLETA')">DEMANDA COMPLETA</button>
+                            <button class="btn-sub-tab" id="btn-demanda-cartonizado" onclick="mudarVisaoDemandaDiaria('CARTONIZADO')">CARTONIZADO (OPERAÇÃO)</button>
                         </div>
                         <div class="header-badges">
                             <span class="tu-status-badge">
@@ -2389,48 +2397,31 @@
         });
 
         // ==========================================================================
-        // CONTROLE DE VISÃO: DEMANDA DIÁRIA (MEIA-NOITE VS AO VIVO)
+        // CONTROLE DE VISÃO: DEMANDA DIÁRIA (COMPLETA VS CARTONIZADO - MEIA-NOITE)
         // ==========================================================================
-        let demandaVisaoAtual = 'MEIA_NOITE'; // Variável global (fora da função)
+        let demandaVisaoAtual = 'COMPLETA';
 
         function mudarVisaoDemandaDiaria(visao) {
             demandaVisaoAtual = visao;
-            
-            // Troca a cor dos botões
-            const btnMeiaNoite = document.getElementById('btn-demanda-meianoite');
-            const btnAtual = document.getElementById('btn-demanda-atual');
-            
-            if (btnMeiaNoite) {
-                if (visao === 'MEIA_NOITE') btnMeiaNoite.classList.add('active');
-                else btnMeiaNoite.classList.remove('active');
-            }
-            
-            if (btnAtual) {
-                if (visao === 'ATUAL') btnAtual.classList.add('active');
-                else btnAtual.classList.remove('active');
-            }
-            
-            // Roda a tabela de novo com a nova fonte
+
+            const btnCompleta = document.getElementById('btn-demanda-completa');
+            const btnCartonizado = document.getElementById('btn-demanda-cartonizado');
+
+            if (btnCompleta) btnCompleta.classList.toggle('active', visao === 'COMPLETA');
+            if (btnCartonizado) btnCartonizado.classList.toggle('active', visao === 'CARTONIZADO');
+
             renderizarDemandaDiaria();
         }
 
         function renderizarDemandaDiaria() {
-            // Escolhe a fonte de dados baseada no botão clicado!
-            const fonte = (demandaVisaoAtual === 'ATUAL' && typeof window.dadosDemandaAtual !== 'undefined')
-                ? window.dadosDemandaAtual
-                : (typeof window.dadosDemandaDiaria !== 'undefined' ? window.dadosDemandaDiaria : null);
-
+            // Ambas as visões usam a fotografia cravada de Meia-Noite (dados_demanda_diaria.js)
+            const fonte = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
             if (!fonte) return;
 
             try {
                 const foto = fonte.fotografia_dia || {};
-                
-                // Atualiza a etiqueta de horário no canto superior direito
-                if (demandaVisaoAtual === 'ATUAL') {
-                    setTextoSeguro('txt-demanda-status', `Ao Vivo • ${fonte.atualizado_em || ''}`);
-                } else {
-                    setTextoSeguro('txt-demanda-status', `Fechamento: ${foto.data_referencia || ''}`);
-                }
+                const sufixoBadge = demandaVisaoAtual === 'CARTONIZADO' ? ' • Cartonizado' : ' • Completa';
+                setTextoSeguro('txt-demanda-status', `Fechamento: ${foto.data_referencia || ''}${sufixoBadge}`);
 
                 let htmlCart = '', htmlEst = '';
                 let totCart = { cx_ln: 0, cx_gv: 0, concl_cx_ln: 0, concl_cx_gv: 0, pcs_ln: 0, pcs_gv: 0, concl_pcs_ln: 0, concl_pcs_gv: 0 };
@@ -2479,7 +2470,6 @@
                     if (atend === 'VAREJO' || uf === 'SP') nomeLinha = 'VAREJO';
                     nomeLinha += sufixoNome;
 
-                    // CÁLCULO DE PERFIL (Peças / Caixas) - AGORA ARREDONDADO
                     const totalCx = total_cx_ln + total_cx_gv;
                     const totalPc = total_pcs_ln + total_pcs_gv;
                     const perfilTotal = totalCx > 0 ? Math.round(totalPc / totalCx) : "-";
@@ -2524,16 +2514,21 @@
                     const ufsObj = cardsAtend[atend] || {};
                     Object.keys(ufsObj).forEach(uf => {
                         const item = ufsObj[uf];
+                        const isWms = Boolean(item.is_wms);
+
+                        // Na visão CARTONIZADO (OPERAÇÃO), exibe apenas o que já foi cartonizado no Controle de TU
+                        if (demandaVisaoAtual === 'CARTONIZADO' && isWms) return;
+
                         const isEstojo = (atend === 'ESTOJO');
                         let chaveOrdenacao = isEstojo ? uf : atend;
                         if (atend === 'VAREJO' || uf === 'SP') chaveOrdenacao = 'VAREJO';
-                        
+
                         listaItens.push({
                             atend: atend,
                             uf: uf,
                             item: item,
                             isEstojo: isEstojo,
-                            isWms: Boolean(item.is_wms),
+                            isWms: isWms,
                             chaveOrdenacao: chaveOrdenacao.toUpperCase()
                         });
                     });
@@ -2560,8 +2555,7 @@
                     let pend_cx_gv = (t.cx_gv - t.concl_cx_gv);
                     let pend_pcs_ln = (t.pcs_ln - t.concl_pcs_ln);
                     let pend_pcs_gv = (t.pcs_gv - t.concl_pcs_gv);
-                    
-                    // ARREDONDADO
+
                     const perfilTot = (t.cx_ln + t.cx_gv) > 0 ? Math.round((t.pcs_ln + t.pcs_gv) / (t.cx_ln + t.cx_gv)) : "-";
                     const perfilPend = (pend_cx_ln + pend_cx_gv) > 0 ? Math.round((pend_pcs_ln + pend_pcs_gv) / (pend_cx_ln + pend_cx_gv)) : "-";
                     const perfilConcl = (t.concl_cx_ln + t.concl_cx_gv) > 0 ? Math.round((t.concl_pcs_ln + t.concl_pcs_gv) / (t.concl_cx_ln + t.concl_cx_gv)) : "-";
@@ -2590,9 +2584,13 @@
                     </tr>
                 `};
 
+                const msgVazioEst = demandaVisaoAtual === 'CARTONIZADO'
+                    ? 'Nenhum estojo cartonizado no momento'
+                    : 'Sem dados para exibir';
+
                 setHtmlSeguro('tbody-demanda-carteira', htmlCart || `<tr><td colspan="7" style="text-align:center; padding: 20px;">Sem dados para exibir</td></tr>`);
-                setHtmlSeguro('tbody-demanda-estojo', htmlEst || `<tr><td colspan="7" style="text-align:center; padding: 20px;">Sem dados para exibir</td></tr>`);
-                
+                setHtmlSeguro('tbody-demanda-estojo', htmlEst || `<tr><td colspan="7" style="text-align:center; padding: 20px;">${msgVazioEst}</td></tr>`);
+
                 if (htmlCart) document.getElementById('tbody-demanda-carteira').innerHTML += renderTotais(totCart);
                 if (htmlEst) document.getElementById('tbody-demanda-estojo').innerHTML += renderTotais(totEst);
 
@@ -2603,12 +2601,11 @@
                     concl_pcs_ln: totCart.concl_pcs_ln + totEst.concl_pcs_ln, concl_pcs_gv: totCart.concl_pcs_gv + totEst.concl_pcs_gv
                 };
 
-                // ARREDONDADO GERAL
                 const perfilTotGeral = (g.cx_ln + g.cx_gv) > 0 ? Math.round((g.pcs_ln + g.pcs_gv) / (g.cx_ln + g.cx_gv)) : "-";
                 const pendCxGeral = (g.cx_ln - g.concl_cx_ln) + (g.cx_gv - g.concl_cx_gv);
                 const pendPcsGeral = (g.pcs_ln - g.concl_pcs_ln) + (g.pcs_gv - g.concl_pcs_gv);
                 const perfilPendGeral = pendCxGeral > 0 ? Math.round(pendPcsGeral / pendCxGeral) : "-";
-                
+
                 const conclCxGeral = g.concl_cx_ln + g.concl_cx_gv;
                 const conclPcsGeral = g.concl_pcs_ln + g.concl_pcs_gv;
                 const perfilConclGeral = conclCxGeral > 0 ? Math.round(conclPcsGeral / conclCxGeral) : "-";
@@ -2639,6 +2636,61 @@
             } catch (err) { console.error("Erro Demanda Diária:", err); }
         }
 
+    </script>
+    <!-- RASTREAMENTO DE CLIQUES (CLARITY SMART EVENTS) -->
+    <script>
+        (function() {
+            const mapaAbas = {
+                'tab-demanda-diaria': 'Demanda Diária',
+                'tab-tu': 'Controle de TUs',
+                'tab-wms': 'Demanda WMS',
+                'tab-movimentacoes': 'Movimentações',
+                'tab-fechamento': 'Fechamento',
+                'tab-pd': 'PD Digital'
+            };
+
+            // Remove o texto interno dos ícones do Material Symbols para deixar o nome limpo
+            function extrairTextoLimpo(elemento) {
+                if (!elemento) return '';
+                const clone = elemento.cloneNode(true);
+                clone.querySelectorAll('.material-symbols-outlined').forEach(el => el.remove());
+                return clone.textContent.replace(/\s+/g, ' ').trim();
+            }
+
+            function enviarEventoClarity(nomeEvento) {
+                if (typeof window.clarity === 'function') {
+                    window.clarity('event', nomeEvento);
+                }
+            }
+
+            document.addEventListener('click', function(e) {
+                // 1. Cliques nos aplicativos da barra lateral
+                const appCard = e.target.closest('.card-app');
+                if (appCard) {
+                    const titulo = appCard.querySelector('h2');
+                    const nomeApp = titulo ? titulo.textContent.trim() : 'App sem nome';
+                    enviarEventoClarity('App - ' + nomeApp);
+                    return;
+                }
+
+                // 2. Cliques nos atalhos de planilhas / SharePoint
+                const btnAtalho = e.target.closest('.btn-atalho');
+                if (btnAtalho) {
+                    const nomePlanilha = extrairTextoLimpo(btnAtalho);
+                    const painel = btnAtalho.closest('.tab-panel');
+                    const nomeAba = (painel && mapaAbas[painel.id]) ? mapaAbas[painel.id] : 'Geral';
+                    enviarEventoClarity('Planilha - ' + nomePlanilha + ' (' + nomeAba + ')');
+                    return;
+                }
+
+                // 3. Cliques nas abas do dashboard
+                const btnTab = e.target.closest('.btn-tab');
+                if (btnTab) {
+                    const nomeAba = extrairTextoLimpo(btnTab);
+                    enviarEventoClarity('Aba - ' + nomeAba);
+                }
+            });
+        })();
     </script>
 </body>
 </html>
