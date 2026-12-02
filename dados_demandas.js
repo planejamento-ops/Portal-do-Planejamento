@@ -1,5 +1,5 @@
 window.dadosDemandaWMS = {
-  "atualizado_em": "01/12/2026 22:23",
+  "atualizado_em": "01/12/2026 22:57",
   "ondas": [
     {
       "onda_atual": "VAREJO",
@@ -37357,26 +37357,26 @@ window.dadosDemandaWMS = {
         }
       ],
       "real_kit": {
-        "cxs": 0,
-        "pcs": 0,
-        "tar": 0,
+        "cxs": 275,
+        "pcs": 1690,
+        "tar": 204,
         "fr": {
-          "pcs": 0,
-          "cxs": 0,
-          "pc_cx": 0,
-          "tar": 0
+          "pcs": 457,
+          "cxs": 80,
+          "pc_cx": 5.7,
+          "tar": 105
         },
         "gv": {
-          "pcs": 0,
-          "cxs": 0,
-          "pc_cx": 0,
-          "tar": 0
+          "pcs": 1233,
+          "cxs": 195,
+          "pc_cx": 6.3,
+          "tar": 99
         },
         "pc": {
           "pcs": 0,
           "cxs": 0,
           "pc_cx": 0,
-          "tar": 0
+          "tar": 5
         }
       },
       "previa_kit": {
@@ -37402,9 +37402,30 @@ window.dadosDemandaWMS = {
           "tar": 0
         }
       },
-      "perfil_est_cx_rk": 0,
-      "perfil_skus_cx_rk": 0,
-      "todas_estacoes_real_kit": [],
+      "perfil_est_cx_rk": 1.0,
+      "perfil_skus_cx_rk": 1.2,
+      "todas_estacoes_real_kit": [
+        {
+          "estacao": "35",
+          "cxs": 10.0,
+          "pcs": 36.0
+        },
+        {
+          "estacao": "36",
+          "cxs": 59.0,
+          "pcs": 301.0
+        },
+        {
+          "estacao": "38",
+          "cxs": 11.0,
+          "pcs": 79.0
+        },
+        {
+          "estacao": "39",
+          "cxs": 11.0,
+          "pcs": 41.0
+        }
+      ],
       "perfil_est_cx_pk": 0,
       "perfil_skus_cx_pk": 0,
       "todas_estacoes_previa_kit": []
