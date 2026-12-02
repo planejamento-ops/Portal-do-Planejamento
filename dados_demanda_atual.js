@@ -1,8 +1,8 @@
 window.dadosDemandaAtual = {
-  "versao_motor": "2.4",
-  "atualizado_em": "02/12/2026 09:51",
+  "versao_motor": "2.5",
+  "atualizado_em": "02/12/2026 10:03",
   "fotografia_dia": {
-    "data_referencia": "02/12/2026 09:51 (Ao Vivo)",
+    "data_referencia": "02/12/2026 10:03 (Ao Vivo)",
     "cards_atendimentos": {
       "MGI": {
         "GERAL": {
@@ -39,12 +39,12 @@ window.dadosDemandaAtual = {
           "total_tu_gv_cx": 355,
           "total_tu_fr_pcs": 90050,
           "total_tu_gv_pcs": 13935,
-          "finalizadas_fr_cx": 957,
-          "pendentes_fr_cx": 4879,
+          "finalizadas_fr_cx": 958,
+          "pendentes_fr_cx": 4878,
           "finalizadas_gv_cx": 84,
           "pendentes_gv_cx": 271,
-          "finalizadas_fr_pcs": 15944,
-          "pendentes_fr_pcs": 74106,
+          "finalizadas_fr_pcs": 15991,
+          "pendentes_fr_pcs": 74059,
           "finalizadas_gv_pcs": 2981,
           "pendentes_gv_pcs": 10954,
           "backlog_wms_fr_cx": 0,
@@ -104,9 +104,9 @@ window.dadosDemandaAtual = {
       },
       "MGC": {
         "GERAL": {
-          "total_wms_fr_cx": 2449,
+          "total_wms_fr_cx": 2365,
           "total_wms_gv_cx": 2981,
-          "total_wms_fr_pcs": 133231,
+          "total_wms_fr_pcs": 132591,
           "total_wms_gv_pcs": 129691,
           "total_tu_fr_cx": 0,
           "total_tu_gv_cx": 0,
@@ -120,18 +120,18 @@ window.dadosDemandaAtual = {
           "pendentes_fr_pcs": 0,
           "finalizadas_gv_pcs": 0,
           "pendentes_gv_pcs": 0,
-          "backlog_wms_fr_cx": 2449,
+          "backlog_wms_fr_cx": 2365,
           "backlog_wms_gv_cx": 2981,
-          "backlog_wms_fr_pcs": 133231,
+          "backlog_wms_fr_pcs": 132591,
           "backlog_wms_gv_pcs": 129691,
           "is_wms": true
         }
       },
       "SPI": {
         "GERAL": {
-          "total_wms_fr_cx": 18196,
+          "total_wms_fr_cx": 17255,
           "total_wms_gv_cx": 14799,
-          "total_wms_fr_pcs": 928388,
+          "total_wms_fr_pcs": 922020,
           "total_wms_gv_pcs": 741936,
           "total_tu_fr_cx": 0,
           "total_tu_gv_cx": 0,
@@ -145,9 +145,9 @@ window.dadosDemandaAtual = {
           "pendentes_fr_pcs": 0,
           "finalizadas_gv_pcs": 0,
           "pendentes_gv_pcs": 0,
-          "backlog_wms_fr_cx": 18196,
+          "backlog_wms_fr_cx": 17255,
           "backlog_wms_gv_cx": 14799,
-          "backlog_wms_fr_pcs": 928388,
+          "backlog_wms_fr_pcs": 922020,
           "backlog_wms_gv_pcs": 741936,
           "is_wms": true
         }
