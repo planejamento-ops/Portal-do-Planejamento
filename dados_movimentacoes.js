@@ -1,10 +1,10 @@
 window.dadosMovimentacoes = {
-  "atualizado_em": "02/12/2026 08:59",
-  "total_dia": 0,
-  "pendentes_hoje": 0,
-  "pendentes_antigas": 61,
-  "etiquetas_totais": 0,
-  "etiquetas_pendentes": 0,
+  "atualizado_em": "02/12/2026 14:59",
+  "total_dia": 90,
+  "pendentes_hoje": 15,
+  "pendentes_antigas": 4,
+  "etiquetas_totais": 90,
+  "etiquetas_pendentes": 15,
   "tabela_pendentes": [
     {
       "data": "30/11",
@@ -16,371 +16,126 @@ window.dadosMovimentacoes = {
     },
     {
       "data": "30/11",
-      "item": "82890",
-      "demanda": "ABC",
-      "de": "LN-4-22-4-3-5",
-      "para": "PC-05-23-3",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "94052",
-      "demanda": "ABC",
-      "de": "LN-4-26-3-2-3",
-      "para": "PC-05-25-3",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "54451",
-      "demanda": "ABC",
-      "de": "LN-5-32-4-2-6",
-      "para": "PC-05-27-3",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "58363",
-      "demanda": "ABC",
-      "de": "LN-5-27-2-3-4",
-      "para": "PC-05-27-4",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "77685",
-      "demanda": "ABC",
-      "de": "LN-4-28-3-1-1",
-      "para": "PC-05-29-3",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "48058",
-      "demanda": "ABC",
-      "de": "LN-4-29-3-5-5",
-      "para": "PC-05-29-4",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "49800",
-      "demanda": "ABC",
-      "de": "LN-4-29-3-5-4",
-      "para": "PC-05-31-2",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "93640",
-      "demanda": "ABC",
-      "de": "LN-4-26-4-3-5",
-      "para": "PC-05-33-2",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "85935",
-      "demanda": "ABC",
-      "de": "LN-4-29-3-2-2",
-      "para": "PC-05-35-2",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "85963",
-      "demanda": "ABC",
-      "de": "LN-4-21-3-2-3",
-      "para": "PC-05-35-3",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "86330",
-      "demanda": "ABC",
-      "de": "LN-4-29-4-2-4",
-      "para": "PC-05-35-4",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "86214",
-      "demanda": "ABC",
-      "de": "LN-4-23-4-1-4",
-      "para": "PC-06-04-2",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "86665",
-      "demanda": "ABC",
-      "de": "LN-5-30-4-1-1",
-      "para": "PC-06-06-2",
-      "tipo_dep": "PC"
-    },
-    {
-      "data": "30/11",
-      "item": "87483",
-      "demanda": "ABC",
-      "de": "LN-5-31-3-2-5",
-      "para": "PC-06-08-2",
-      "tipo_dep": "PC"
-    }
-  ],
-  "tabela_ie": [
-    {
-      "item": "85542",
-      "para": "LN-5-26-1-2-1"
-    },
-    {
-      "item": "82890",
-      "para": "PC-05-23-3"
-    },
-    {
-      "item": "94052",
-      "para": "PC-05-25-3"
-    },
-    {
-      "item": "54451",
-      "para": "PC-05-27-3"
-    },
-    {
-      "item": "58363",
-      "para": "PC-05-27-4"
-    },
-    {
-      "item": "77685",
-      "para": "PC-05-29-3"
-    },
-    {
-      "item": "48058",
-      "para": "PC-05-29-4"
-    },
-    {
-      "item": "49800",
-      "para": "PC-05-31-2"
-    },
-    {
-      "item": "93640",
-      "para": "PC-05-33-2"
-    },
-    {
-      "item": "85935",
-      "para": "PC-05-35-2"
-    },
-    {
-      "item": "85963",
-      "para": "PC-05-35-3"
-    },
-    {
-      "item": "86330",
-      "para": "PC-05-35-4"
-    },
-    {
-      "item": "86214",
-      "para": "PC-06-04-2"
-    },
-    {
-      "item": "86665",
-      "para": "PC-06-06-2"
-    },
-    {
-      "item": "87483",
-      "para": "PC-06-08-2"
-    },
-    {
-      "item": "87917",
-      "para": "PC-06-08-3"
-    },
-    {
-      "item": "51168",
-      "para": "PC-06-10-4"
-    },
-    {
-      "item": "87423",
-      "para": "PC-06-12-2"
-    },
-    {
-      "item": "85708",
-      "para": "PC-06-12-4"
-    },
-    {
-      "item": "56659",
-      "para": "PC-06-14-2"
-    },
-    {
-      "item": "85548",
-      "para": "PC-06-14-3"
-    },
-    {
-      "item": "88717",
-      "para": "PC-06-14-4"
-    },
-    {
-      "item": "90800",
-      "para": "PC-06-16-3"
-    },
-    {
-      "item": "90833",
-      "para": "PC-06-18-3"
-    },
-    {
-      "item": "94816",
-      "para": "PC-06-20-2"
-    },
-    {
-      "item": "94960",
-      "para": "PC-06-20-3"
-    },
-    {
-      "item": "94977",
-      "para": "PC-06-22-2"
-    },
-    {
-      "item": "90822",
-      "para": "PC-06-22-4"
-    },
-    {
-      "item": "82887",
-      "para": "PC-05-23-2"
-    },
-    {
-      "item": "95640",
-      "para": "PC-06-24-2"
-    },
-    {
-      "item": "51994",
-      "para": "PC-05-21-4"
-    },
-    {
-      "item": "51796",
-      "para": "PC-05-19-2"
-    },
-    {
       "item": "90502",
-      "para": "LN-4-28-4-5-6"
+      "demanda": "Outros",
+      "de": "LN-5-28-1-2-3",
+      "para": "LN-4-28-4-5-6",
+      "tipo_dep": "BGLD"
     },
     {
+      "data": "30/11",
       "item": "53352",
-      "para": "LN-4-24-4-5-1"
+      "demanda": "Outros",
+      "de": "LN-3-24-1-1-1",
+      "para": "LN-4-24-4-5-1",
+      "tipo_dep": "BGLD"
     },
     {
+      "data": "30/11",
       "item": "84682",
-      "para": "LN-4-25-4-4-1"
+      "demanda": "Outros",
+      "de": "LN-3-24-1-1-2",
+      "para": "LN-4-25-4-4-1",
+      "tipo_dep": "BGLD"
     },
     {
-      "item": "48679",
-      "para": "PC-01-27-3"
+      "data": "02/12",
+      "item": "80939",
+      "demanda": "Outros",
+      "de": "LN-3-22-1-3-1",
+      "para": "LN-4-22-4-2-1",
+      "tipo_dep": "BGLD"
     },
     {
-      "item": "73831",
-      "para": "PC-02-04-2"
+      "data": "02/12",
+      "item": "57832",
+      "demanda": "Outros",
+      "de": "LN-4-32-1-1-1",
+      "para": "LN-5-32-3-3-2",
+      "tipo_dep": "BGLE"
     },
     {
-      "item": "55765",
-      "para": "PC-02-22-3"
+      "data": "02/12",
+      "item": "87556",
+      "demanda": "Outros",
+      "de": "LN-4-32-2-1-4",
+      "para": "LN-5-32-3-3-1",
+      "tipo_dep": "BGLE"
     },
     {
-      "item": "56367",
-      "para": "PC-03-03-3"
+      "data": "02/12",
+      "item": "83756",
+      "demanda": "Outros",
+      "de": "LN-4-19-2-3-3",
+      "para": "LN-3-19-4-5-3",
+      "tipo_dep": "BGLD"
     },
     {
-      "item": "57677",
-      "para": "PC-03-09-2"
+      "data": "02/12",
+      "item": "55426",
+      "demanda": "Outros",
+      "de": "LN-3-21-1-2-2",
+      "para": "LN-4-21-3-5-2",
+      "tipo_dep": "BGLE"
     },
     {
-      "item": "89863",
-      "para": "PC-03-11-3"
+      "data": "02/12",
+      "item": "89420",
+      "demanda": "Outros",
+      "de": "LN-5-28-2-3-4",
+      "para": "LN-4-28-3-4-2",
+      "tipo_dep": "BGLE"
     },
     {
-      "item": "89956",
-      "para": "PC-03-25-3"
+      "data": "02/12",
+      "item": "77183",
+      "demanda": "Outros",
+      "de": "LN-4-31-1-1-4",
+      "para": "LN-5-31-3-5-5",
+      "tipo_dep": "BGLE"
     },
     {
-      "item": "88130",
-      "para": "PC-06-28-2"
+      "data": "02/12",
+      "item": "56209",
+      "demanda": "Outros",
+      "de": "LN-3-25-1-3-2",
+      "para": "LN-4-25-4-5-4",
+      "tipo_dep": "BGLD"
     },
     {
-      "item": "89781",
-      "para": "PC-04-04-2"
+      "data": "02/12",
+      "item": "86875",
+      "demanda": "MALHA PRÓ",
+      "de": "LN-4-18-1-2-3",
+      "para": "LN-5-31-4-3-2",
+      "tipo_dep": "BGLD"
     },
     {
-      "item": "90284",
-      "para": "PC-04-16-2"
+      "data": "02/12",
+      "item": "89704",
+      "demanda": "MALHA PRÓ",
+      "de": "LN-3-19-3-3-5",
+      "para": "LN-5-31-4-2-6",
+      "tipo_dep": "BGLD"
     },
     {
-      "item": "90609",
-      "para": "PC-04-16-3"
-    },
-    {
-      "item": "94198",
-      "para": "PC-04-20-2"
-    },
-    {
-      "item": "94538",
-      "para": "PC-06-28-4"
-    },
-    {
-      "item": "94755",
-      "para": "PC-04-24-3"
-    },
-    {
-      "item": "95652",
-      "para": "PC-04-26-2"
-    },
-    {
-      "item": "95651",
-      "para": "PC-04-28-2"
-    },
-    {
-      "item": "95655",
-      "para": "PC-04-30-3"
-    },
-    {
-      "item": "94886",
-      "para": "PC-06-32-2"
-    },
-    {
-      "item": "95216",
-      "para": "PC-05-01-4"
-    },
-    {
-      "item": "82961",
-      "para": "PC-05-03-4"
-    },
-    {
-      "item": "84047",
-      "para": "-"
-    },
-    {
-      "item": "59256",
-      "para": "PC-05-07-4"
-    },
-    {
-      "item": "55674",
-      "para": "PC-05-11-4"
-    },
-    {
-      "item": "51984",
-      "para": "PC-05-13-3"
-    },
-    {
-      "item": "51397",
-      "para": "PC-05-21-3"
-    },
-    {
-      "item": "90923",
-      "para": "PC-06-24-4"
+      "data": "02/12",
+      "item": "50018",
+      "demanda": "MALHA PRÓ",
+      "de": "LN-3-18-4-4-6",
+      "para": "LN-4-28-3-3-5",
+      "tipo_dep": "BGLE"
     }
   ],
+  "tabela_ie": [],
   "tabela_cf": [],
   "resumo_turnos": {
     "1º Turno": {
-      "Agrupamento de PK": 0,
-      "Balanceamento": 0,
+      "Agrupamento de PK": 51,
+      "Balanceamento": 20,
       "Cadastro": 0,
       "Cadastro PK": 0,
-      "Limpeza Saldo": 0
+      "Limpeza Saldo": 4
     },
     "2º Turno": {
       "Agrupamento de PK": 0,
