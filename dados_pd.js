@@ -1,6 +1,6 @@
 window.dadosPD = {
-  "atualizado_em": "03/12/2026 15:03",
-  "taxa_abs": 7.9,
+  "atualizado_em": "03/12/2026 16:01",
+  "taxa_abs": 7.8,
   "total_faltas_mes": 77,
   "deficit": 5,
   "fi_dias": 41,
@@ -25,7 +25,7 @@ window.dadosPD = {
       "ferias": 7
     },
     "2026-12-03": {
-      "taxa_abs": 7.4,
+      "taxa_abs": 7.0,
       "faltas": 24,
       "deficit": 2,
       "fi": 15,
@@ -127,7 +127,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        7.4
+        7.0
       ],
       "absolutos": [
         24
@@ -149,7 +149,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        3.6
+        2.2
       ],
       "absolutos": [
         1
@@ -309,9 +309,9 @@ window.dadosPD = {
         "MEET"
       ],
       "data": [
-        17.6,
+        17.1,
         9.1,
-        6.6,
+        6.1,
         1.9
       ],
       "absolutos": [
@@ -784,7 +784,7 @@ window.dadosPD = {
         "data": [
           8.3,
           8.0,
-          7.4,
+          7.0,
           null,
           null,
           null,
@@ -910,7 +910,7 @@ window.dadosPD = {
     {
       "turno": "2º Turno",
       "faltas": 24,
-      "taxa": 7.4
+      "taxa": 7.0
     },
     {
       "turno": "1º Turno",
@@ -922,7 +922,7 @@ window.dadosPD = {
     {
       "setor": "BOTICARIO",
       "faltas": 77,
-      "taxa": 8.3
+      "taxa": 8.1
     }
   ],
   "todos_lideres": [
@@ -989,7 +989,7 @@ window.dadosPD = {
     {
       "lider": "EDMILSON BERTOLDO",
       "faltas": 1,
-      "taxa": 2.9
+      "taxa": 2.0
     },
     {
       "lider": "GABRIELLY DA SILVA ALEXANDRIA",
