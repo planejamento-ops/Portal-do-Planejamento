@@ -1,9 +1,9 @@
 window.dadosPD = {
-  "atualizado_em": "03/12/2026 19:02",
-  "taxa_abs": 7.5,
-  "total_faltas_mes": 78,
-  "deficit": 5,
-  "fi_dias": 41,
+  "atualizado_em": "03/12/2026 20:01",
+  "taxa_abs": 8.0,
+  "total_faltas_mes": 88,
+  "deficit": 6,
+  "fi_dias": 44,
   "fj_dias": 18,
   "ferias": 7,
   "data_padrao_setor": "2026-12-03",
@@ -25,11 +25,11 @@ window.dadosPD = {
       "ferias": 7
     },
     "2026-12-03": {
-      "taxa_abs": 6.5,
-      "faltas": 25,
-      "deficit": 2,
-      "fi": 16,
-      "fj": 7,
+      "taxa_abs": 7.8,
+      "faltas": 35,
+      "deficit": 3,
+      "fi": 24,
+      "fj": 8,
       "ferias": 3
     }
   },
@@ -127,10 +127,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        6.5
+        7.8
       ],
       "absolutos": [
-        25
+        35
       ]
     },
     "2026-12-03_1": {
@@ -149,10 +149,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        2.2
+        8.0
       ],
       "absolutos": [
-        2
+        12
       ]
     },
     "2026-12-03_3": {
@@ -309,16 +309,16 @@ window.dadosPD = {
         "MEET"
       ],
       "data": [
-        15.0,
-        7.9,
-        5.8,
-        1.7
+        11.8,
+        9.7,
+        7.7,
+        3.2
       ],
       "absolutos": [
         6,
-        5,
-        13,
-        1
+        7,
+        20,
+        2
       ]
     },
     "2026-12-03_1": {
@@ -338,14 +338,17 @@ window.dadosPD = {
     "2026-12-03_2": {
       "labels": [
         "AMERICA",
-        "CEVA"
+        "CEVA",
+        "MEET"
       ],
       "data": [
-        5.6,
-        1.8
+        11.1,
+        9.0,
+        6.7
       ],
       "absolutos": [
-        1,
+        3,
+        8,
         1
       ]
     },
@@ -612,29 +615,29 @@ window.dadosPD = {
           "FOLGA"
         ],
         [
-          "FÉRIAS"
+          "DESLIGADO"
         ],
         [
-          "DESLIGADO"
+          "FÉRIAS"
         ],
         [
           "FALTA INJUSTIFICADA"
         ]
       ],
       "data_abs": [
-        15,
-        7,
-        7,
+        23,
+        8,
+        8,
         3,
-        2,
+        3,
         1
       ],
       "data_cum": [
-        42.9,
-        62.9,
-        82.9,
-        91.4,
-        97.1,
+        50.0,
+        67.4,
+        84.8,
+        91.3,
+        97.8,
         100.0
       ]
     },
@@ -668,14 +671,24 @@ window.dadosPD = {
         ],
         [
           "FOLGA"
+        ],
+        [
+          "DESLIGADO"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
+        10,
         2,
+        1,
         1
       ],
       "data_cum": [
-        66.7,
+        71.4,
+        85.7,
+        92.9,
         100.0
       ]
     },
@@ -738,11 +751,11 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        49,
-        19,
+        57,
+        20,
         14,
-        13,
-        7
+        14,
+        8
       ]
     }
   },
@@ -787,7 +800,7 @@ window.dadosPD = {
         "data": [
           8.3,
           8.0,
-          6.5,
+          7.8,
           null,
           null,
           null,
@@ -866,7 +879,7 @@ window.dadosPD = {
         "data": [
           18,
           35,
-          25,
+          35,
           null,
           null,
           null,
@@ -906,14 +919,14 @@ window.dadosPD = {
   },
   "tabela_turnos": [
     {
+      "turno": "2º Turno",
+      "faltas": 35,
+      "taxa": 7.8
+    },
+    {
       "turno": "3º Turno",
       "faltas": 32,
       "taxa": 9.9
-    },
-    {
-      "turno": "2º Turno",
-      "faltas": 25,
-      "taxa": 6.5
     },
     {
       "turno": "1º Turno",
@@ -924,20 +937,20 @@ window.dadosPD = {
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 78,
-      "taxa": 7.8
+      "faltas": 88,
+      "taxa": 8.4
     }
   ],
   "todos_lideres": [
     {
+      "lider": "LUIS PAULO REIS",
+      "faltas": 25,
+      "taxa": 14.5
+    },
+    {
       "lider": "JAQUELINE RODRIGUES DE CARVALHO",
       "faltas": 16,
       "taxa": 14.4
-    },
-    {
-      "lider": "LUIS PAULO REIS",
-      "faltas": 15,
-      "taxa": 13.3
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
@@ -1011,11 +1024,9 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
-    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: GABRIELLY DA SILVA ALEXANDRIA",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
   ]
 };
