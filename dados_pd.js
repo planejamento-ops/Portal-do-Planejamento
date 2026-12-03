@@ -1,6 +1,6 @@
 window.dadosPD = {
-  "atualizado_em": "03/12/2026 17:00",
-  "taxa_abs": 7.7,
+  "atualizado_em": "03/12/2026 18:01",
+  "taxa_abs": 7.5,
   "total_faltas_mes": 78,
   "deficit": 5,
   "fi_dias": 41,
@@ -25,7 +25,7 @@ window.dadosPD = {
       "ferias": 7
     },
     "2026-12-03": {
-      "taxa_abs": 6.8,
+      "taxa_abs": 6.5,
       "faltas": 25,
       "deficit": 2,
       "fi": 16,
@@ -127,7 +127,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        6.8
+        6.5
       ],
       "absolutos": [
         25
@@ -149,7 +149,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        2.9
+        2.2
       ],
       "absolutos": [
         2
@@ -309,10 +309,10 @@ window.dadosPD = {
         "MEET"
       ],
       "data": [
-        17.1,
-        8.3,
-        6.0,
-        1.9
+        15.0,
+        7.9,
+        5.8,
+        1.7
       ],
       "absolutos": [
         6,
@@ -341,8 +341,8 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        6.7,
-        2.2
+        5.6,
+        1.8
       ],
       "absolutos": [
         1,
@@ -787,7 +787,7 @@ window.dadosPD = {
         "data": [
           8.3,
           8.0,
-          6.8,
+          6.5,
           null,
           null,
           null,
@@ -913,7 +913,7 @@ window.dadosPD = {
     {
       "turno": "2º Turno",
       "faltas": 25,
-      "taxa": 6.8
+      "taxa": 6.5
     },
     {
       "turno": "1º Turno",
@@ -925,7 +925,7 @@ window.dadosPD = {
     {
       "setor": "BOTICARIO",
       "faltas": 78,
-      "taxa": 8.0
+      "taxa": 7.8
     }
   ],
   "todos_lideres": [
@@ -1014,7 +1014,6 @@ window.dadosPD = {
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: GABRIELLY DA SILVA ALEXANDRIA",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: FLAVIO MARTINS RUFINO",
     "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
   ]
