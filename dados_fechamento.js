@@ -1,36 +1,22 @@
 window.dadosFechamento = {
-  "atualizado_em": "02/12/2026 23:25",
+  "atualizado_em": "02/12/2026 23:59",
   "progresso_geral_pct": 76,
-  "total_cxs_geral": 35995,
-  "total_loaded_cxs_geral": 27709,
-  "total_pending_cxs_geral": 8286,
+  "total_cxs_geral": 29957,
+  "total_loaded_cxs_geral": 22962,
+  "total_pending_cxs_geral": 6995,
   "cards_atendimentos": {
-    "VAREJO": {
-      "SP": {
-        "total_cxs": 9321,
-        "loaded_cxs": 5351,
-        "rampa_cxs": 171,
-        "pending_cxs": 3799,
-        "finalizadas_gv_cx": 171,
-        "finalizadas_fr_cx": 5351,
-        "pendentes_gv_cx": 231,
-        "pendentes_fr_cx": 3568,
-        "pct": 59,
-        "status_atend": "EM ANDAMENTO"
-      }
-    },
     "CARTEIRA": {
       "MGI": {
         "total_cxs": 21127,
-        "loaded_cxs": 20239,
-        "rampa_cxs": 152,
-        "pending_cxs": 736,
-        "finalizadas_gv_cx": 11342,
-        "finalizadas_fr_cx": 9049,
-        "pendentes_gv_cx": 19,
-        "pendentes_fr_cx": 717,
-        "pct": 96,
-        "status_atend": "EM ANDAMENTO"
+        "loaded_cxs": 21127,
+        "rampa_cxs": 0,
+        "pending_cxs": 0,
+        "finalizadas_gv_cx": 11361,
+        "finalizadas_fr_cx": 9766,
+        "pendentes_gv_cx": 0,
+        "pendentes_fr_cx": 0,
+        "pct": 100,
+        "status_atend": "FINALIZADO"
       },
       "MGC": {
         "total_cxs": 5547,
@@ -44,74 +30,23 @@ window.dadosFechamento = {
         "pct": 32,
         "status_atend": "EM ANDAMENTO"
       }
+    },
+    "VAREJO": {
+      "SP": {
+        "total_cxs": 3283,
+        "loaded_cxs": 0,
+        "rampa_cxs": 39,
+        "pending_cxs": 3244,
+        "finalizadas_gv_cx": 38,
+        "finalizadas_fr_cx": 1,
+        "pendentes_gv_cx": 230,
+        "pendentes_fr_cx": 3014,
+        "pct": 1,
+        "status_atend": "EM ANDAMENTO"
+      }
     }
   },
   "tabela": [
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 09",
-      "tu": "610000013864",
-      "total_caixas": 2052,
-      "caixas_carregadas": 1994,
-      "caixas_rampa": 22,
-      "caixas_pendentes_sap": 3,
-      "caixas_processadas": 2016,
-      "pct": 98,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 10",
-      "tu": "610000013836",
-      "total_caixas": 1949,
-      "caixas_carregadas": 1726,
-      "caixas_rampa": 63,
-      "caixas_pendentes_sap": 2,
-      "caixas_processadas": 1789,
-      "pct": 91,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 31",
-      "tu": "610000013846",
-      "total_caixas": 648,
-      "caixas_carregadas": 480,
-      "caixas_rampa": 56,
-      "caixas_pendentes_sap": 7,
-      "caixas_processadas": 536,
-      "pct": 82,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 31",
-      "tu": "610000013845",
-      "total_caixas": 574,
-      "caixas_carregadas": 408,
-      "caixas_rampa": 52,
-      "caixas_pendentes_sap": 19,
-      "caixas_processadas": 460,
-      "pct": 80,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 11",
-      "tu": "610000013859",
-      "total_caixas": 1652,
-      "caixas_carregadas": 1045,
-      "caixas_rampa": 67,
-      "caixas_pendentes_sap": 11,
-      "caixas_processadas": 1112,
-      "pct": 67,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "MGC",
       "atendimento": "CARTEIRA",
@@ -124,19 +59,6 @@ window.dadosFechamento = {
       "caixas_processadas": 1033,
       "pct": 56,
       "status": "EM RAMPA"
-    },
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 31",
-      "tu": "610000013847",
-      "total_caixas": 575,
-      "caixas_carregadas": 222,
-      "caixas_rampa": 24,
-      "caixas_pendentes_sap": 16,
-      "caixas_processadas": 246,
-      "pct": 42,
-      "status": "EM ANDAMENTO"
     },
     {
       "uf": "MGC",
