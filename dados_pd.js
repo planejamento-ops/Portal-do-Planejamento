@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "03/12/2026 18:01",
+  "atualizado_em": "03/12/2026 19:02",
   "taxa_abs": 7.5,
   "total_faltas_mes": 78,
   "deficit": 5,
@@ -1011,6 +1011,7 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
+    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: GABRIELLY DA SILVA ALEXANDRIA",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
