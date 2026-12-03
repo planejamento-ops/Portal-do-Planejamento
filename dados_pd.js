@@ -1,14 +1,14 @@
 window.dadosPD = {
-  "atualizado_em": "03/12/2026 14:25",
-  "taxa_abs": 0,
+  "atualizado_em": "03/12/2026 14:29",
+  "taxa_abs": 0.0,
   "total_faltas_mes": 0,
   "deficit": 0,
   "fi_dias": 0,
   "fj_dias": 0,
   "ferias": 0,
-  "data_padrao_setor": "2026-02-12",
+  "data_padrao_setor": "2026-12-02",
   "resumo_diario_map": {
-    "2026-01-12": {
+    "2026-12-01": {
       "taxa_abs": 0.0,
       "faltas": 0,
       "deficit": 0,
@@ -16,15 +16,7 @@ window.dadosPD = {
       "fj": 0,
       "ferias": 0
     },
-    "2026-01-13": {
-      "taxa_abs": 0.0,
-      "faltas": 0,
-      "deficit": 0,
-      "fi": 0,
-      "fj": 0,
-      "ferias": 0
-    },
-    "2026-02-12": {
+    "2026-12-02": {
       "taxa_abs": 0.0,
       "faltas": 0,
       "deficit": 0,
@@ -34,197 +26,133 @@ window.dadosPD = {
     }
   },
   "grafico_setor_map": {
-    "2026-01-12_GERAL": {
+    "2026-12-01_GERAL": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-12_1": {
+    "2026-12-01_1": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-12_2": {
+    "2026-12-01_2": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-12_3": {
+    "2026-12-01_3": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_GERAL": {
+    "2026-12-02_GERAL": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_1": {
+    "2026-12-02_1": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_2": {
+    "2026-12-02_2": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_3": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_GERAL": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_1": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_3": {
+    "2026-12-02_3": {
       "labels": [],
       "data": [],
       "absolutos": []
     }
   },
   "grafico_empresa_map": {
-    "2026-01-12_GERAL": {
+    "2026-12-01_GERAL": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-12_1": {
+    "2026-12-01_1": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-12_2": {
+    "2026-12-01_2": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-12_3": {
+    "2026-12-01_3": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_GERAL": {
+    "2026-12-02_GERAL": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_1": {
+    "2026-12-02_1": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_2": {
+    "2026-12-02_2": {
       "labels": [],
       "data": [],
       "absolutos": []
     },
-    "2026-01-13_3": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_GERAL": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_1": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
-    },
-    "2026-02-12_3": {
+    "2026-12-02_3": {
       "labels": [],
       "data": [],
       "absolutos": []
     }
   },
   "grafico_pareto_map": {
-    "2026-01-12_GERAL": {
+    "2026-12-01_GERAL": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-12_1": {
+    "2026-12-01_1": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-12_2": {
+    "2026-12-01_2": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-12_3": {
+    "2026-12-01_3": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-13_GERAL": {
+    "2026-12-02_GERAL": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-13_1": {
+    "2026-12-02_1": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-13_2": {
+    "2026-12-02_2": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     },
-    "2026-01-13_3": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
-    },
-    "2026-02-12_GERAL": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
-    },
-    "2026-02-12_1": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
-    },
-    "2026-02-12_2": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
-    },
-    "2026-02-12_3": {
+    "2026-12-02_3": {
       "labels": [],
       "data_abs": [],
       "data_cum": []
     }
   },
   "grafico_pareto_mes_map": {
-    "2026-01": {
-      "labels": [],
-      "data_abs": []
-    },
-    "2026-02": {
+    "2026-12": {
       "labels": [],
       "data_abs": []
     }
@@ -268,8 +196,8 @@ window.dadosPD = {
         "type": "bar",
         "label": "Faltas Totais (%)",
         "data": [
-          null,
-          null,
+          0.0,
+          0.0,
           null,
           null,
           null,
@@ -347,8 +275,8 @@ window.dadosPD = {
         "type": "bar",
         "label": "Faltas Totais (Qtd)",
         "data": [
-          null,
-          null,
+          0,
+          0,
           null,
           null,
           null,
