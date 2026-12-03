@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "03/12/2026 11:40",
+  "atualizado_em": "03/12/2026 12:16",
   "total_tus": 70,
   "caixas_total_mes": 63876,
   "caixas_ln_mes": 34228,
@@ -1131,22 +1131,22 @@ window.dadosDashboard = {
       }
     },
     "2026-11": {
-      "caixas": 369618,
-      "caixas_ln": 195439,
-      "caixas_gv": 174179,
-      "pecas": 14535765,
-      "pecas_ln": 8104520,
-      "pecas_gv": 6431245,
+      "caixas": 369684,
+      "caixas_ln": 195503,
+      "caixas_gv": 174181,
+      "pecas": 14536930,
+      "pecas_ln": 8105615,
+      "pecas_gv": 6431315,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 18,
-          "cx": 50263,
-          "pcs": 904645
+          "cx": 50327,
+          "pcs": 905740
         },
         "varejo_gv": {
           "perfil": 40,
-          "cx": 2734,
-          "pcs": 109596
+          "cx": 2736,
+          "pcs": 109666
         },
         "carteira_ln": {
           "perfil": 53,
@@ -1179,8 +1179,8 @@ window.dadosDashboard = {
           "pcs": 97898
         },
         "total_geral": {
-          "cx": 369618,
-          "pcs": 14535765,
+          "cx": 369684,
+          "pcs": 14536930,
           "perfil": 39
         }
       },
