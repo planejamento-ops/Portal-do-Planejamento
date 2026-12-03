@@ -1,22 +1,22 @@
 window.dadosFechamento = {
-  "atualizado_em": "03/12/2026 05:33",
+  "atualizado_em": "03/12/2026 06:06",
   "progresso_geral_pct": 40,
   "total_cxs_geral": 63876,
-  "total_loaded_cxs_geral": 25606,
-  "total_pending_cxs_geral": 38270,
+  "total_loaded_cxs_geral": 25675,
+  "total_pending_cxs_geral": 38201,
   "cards_atendimentos": {
     "CARTEIRA": {
       "MGI": {
         "total_cxs": 21127,
-        "loaded_cxs": 21054,
-        "rampa_cxs": 4,
-        "pending_cxs": 69,
+        "loaded_cxs": 21127,
+        "rampa_cxs": 0,
+        "pending_cxs": 0,
         "finalizadas_gv_cx": 11361,
-        "finalizadas_fr_cx": 9697,
+        "finalizadas_fr_cx": 9766,
         "pendentes_gv_cx": 0,
-        "pendentes_fr_cx": 69,
-        "pct": 99,
-        "status_atend": "EM ANDAMENTO"
+        "pendentes_fr_cx": 0,
+        "pct": 100,
+        "status_atend": "FINALIZADO"
       },
       "MGC": {
         "total_cxs": 5547,
@@ -59,32 +59,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 10",
-      "tu": "610000013836",
-      "total_caixas": 1949,
-      "caixas_carregadas": 1943,
-      "caixas_rampa": 0,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 1943,
-      "pct": 99,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 11",
-      "tu": "610000013859",
-      "total_caixas": 1652,
-      "caixas_carregadas": 1585,
-      "caixas_rampa": 4,
-      "caixas_pendentes_sap": 3,
-      "caixas_processadas": 1589,
-      "pct": 96,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "MGC",
       "atendimento": "CARTEIRA",
