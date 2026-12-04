@@ -1,8 +1,8 @@
 window.dadosFechamento = {
-  "atualizado_em": "03/12/2026 21:12",
-  "progresso_geral_pct": 35,
-  "total_cxs_geral": 42749,
-  "total_loaded_cxs_geral": 15113,
+  "atualizado_em": "03/12/2026 21:46",
+  "progresso_geral_pct": 25,
+  "total_cxs_geral": 37202,
+  "total_loaded_cxs_geral": 9566,
   "total_pending_cxs_geral": 27636,
   "cards_atendimentos": {
     "VAREJO": {
@@ -20,18 +20,6 @@ window.dadosFechamento = {
       }
     },
     "CARTEIRA": {
-      "MGC": {
-        "total_cxs": 5547,
-        "loaded_cxs": 5547,
-        "rampa_cxs": 0,
-        "pending_cxs": 0,
-        "finalizadas_gv_cx": 3025,
-        "finalizadas_fr_cx": 2522,
-        "pendentes_gv_cx": 0,
-        "pendentes_fr_cx": 0,
-        "pct": 100,
-        "status_atend": "FINALIZADO"
-      },
       "SPI": {
         "total_cxs": 33919,
         "loaded_cxs": 6093,
