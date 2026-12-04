@@ -13,6 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Central do Planejamento | Control Tower</title>
 
+    <meta http-equiv="refresh" content="1500">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -76,11 +77,6 @@
         .btn-tab:hover { background: rgba(30, 41, 59, 0.6); color: #ffffff; border-color: rgba(0, 210, 255, 0.3); transform: translateY(-1px); }
         .btn-tab.active { background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.4); color: #00d2ff; box-shadow: 0 4px 15px rgba(0, 210, 255, 0.12); }
         .btn-tab.active .material-symbols-outlined { opacity: 1; color: #00d2ff; filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.6)); }
-
-        .btn-rotacao { background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35); color: #00d2ff; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; gap: 6px; backdrop-filter: blur(12px); transition: all 0.25s ease; margin-left: auto; font-feature-settings: 'tnum' on; }
-        .btn-rotacao:hover { background: rgba(0, 210, 255, 0.2); transform: translateY(-1px); }
-        .btn-rotacao.pausado { background: rgba(246, 185, 59, 0.12); border-color: rgba(246, 185, 59, 0.4); color: #f6b93b; }
-        .btn-rotacao .material-symbols-outlined { font-size: 17px; }
 
         .tu-dashboard-container { width: 100%; background: rgba(11, 19, 38, 0.6); backdrop-filter: blur(24px); border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 16px; padding: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 210, 255, 0.04); display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 2; }
         .tab-panel { display: none; flex-direction: column; gap: 16px; width: 100%; }
@@ -320,10 +316,6 @@
                 </button>
                 <button class="btn-tab" onclick="trocarAba('tab-pd', this)" style="border-color: rgba(230, 67, 67, 0.4);">
                     <span class="material-symbols-outlined" style="color: #e64343;">group</span> PD Digital
-                </button>
-                <button class="btn-rotacao" id="btn-auto-rotacao" onclick="alternarRotacaoAuto()" title="Pausar ou retomar rotação automática de abas">
-                    <span class="material-symbols-outlined" id="icone-auto-rotacao">autorenew</span>
-                    <span id="txt-auto-rotacao">Auto • 02:00</span>
                 </button>
             </div>
 
@@ -2699,97 +2691,6 @@
                 }
             });
         })();
-    </script>
-    <!-- ROTAÇÃO AUTOMÁTICA DE ABAS (2 MIN) + REFRESH AO FIM DO CICLO -->
-    <script>
-        const TEMPO_POR_ABA_SEG = 120; // 2 minutos em segundos
-        const ordemAbas = [
-            'tab-tu',             // 1. Controle de TUs (aba inicial padrão)
-            'tab-wms',            // 2. Demanda WMS
-            'tab-movimentacoes',  // 3. Movimentações
-            'tab-fechamento',     // 4. Fechamento
-            'tab-pd',             // 5. PD Digital
-            'tab-demanda-diaria'  // 6. Demanda Diária
-        ];
-
-        let indiceAbaAtual = 0;
-        let tempoRestante = TEMPO_POR_ABA_SEG;
-        let rotacaoAtiva = true;
-        let trocaAutomaticaEmCurso = false;
-
-        function atualizarDisplayRotacao() {
-            const txt = document.getElementById('txt-auto-rotacao');
-            const icone = document.getElementById('icone-auto-rotacao');
-            const btn = document.getElementById('btn-auto-rotacao');
-            if (!txt || !icone || !btn) return;
-
-            if (!rotacaoAtiva) {
-                txt.textContent = 'Pausado';
-                icone.textContent = 'play_arrow';
-                btn.classList.add('pausado');
-                return;
-            }
-
-            const min = String(Math.floor(tempoRestante / 60)).padStart(2, '0');
-            const seg = String(tempoRestante % 60).padStart(2, '0');
-            txt.textContent = `Auto • ${min}:${seg}`;
-            icone.textContent = 'autorenew';
-            btn.classList.remove('pausado');
-        }
-
-        function alternarRotacaoAuto() {
-            rotacaoAtiva = !rotacaoAtiva;
-            atualizarDisplayRotacao();
-        }
-
-        // Se alguém clicar manualmente numa aba, sincroniza a posição e reinicia os 3 minutos
-        const trocarAbaOriginal = trocarAba;
-        trocarAba = function(idAba, elBotao) {
-            trocarAbaOriginal(idAba, elBotao);
-            window.dispatchEvent(new Event('resize')); // Ajusta os gráficos Chart.js ao abrir a aba
-
-            if (!trocaAutomaticaEmCurso) {
-                const novoIndice = ordemAbas.indexOf(idAba);
-                if (novoIndice !== -1) indiceAbaAtual = novoIndice;
-                tempoRestante = TEMPO_POR_ABA_SEG;
-                atualizarDisplayRotacao();
-            }
-        };
-
-        setInterval(() => {
-            if (!rotacaoAtiva) return;
-
-            // Não troca de aba nem recarrega se o modal do Saneador estiver aberto
-            const modalSaneador = document.getElementById('saneadorModal');
-            if (modalSaneador && modalSaneador.classList.contains('active')) return;
-
-            tempoRestante--;
-
-            if (tempoRestante <= 0) {
-                indiceAbaAtual++;
-
-                // Terminou todas as abas -> recarrega a página e puxa os dados atualizados
-                if (indiceAbaAtual >= ordemAbas.length) {
-                    const txt = document.getElementById('txt-auto-rotacao');
-                    if (txt) txt.textContent = 'Atualizando...';
-                    window.location.reload();
-                    return;
-                }
-
-                // Avança para a próxima aba sem disparar evento falso no Clarity
-                const proxAbaId = ordemAbas[indiceAbaAtual];
-                const btnAlvo = document.querySelector(`.btn-tab[onclick*="'${proxAbaId}'"]`);
-                if (btnAlvo) {
-                    trocaAutomaticaEmCurso = true;
-                    trocarAba(proxAbaId, btnAlvo);
-                    trocaAutomaticaEmCurso = false;
-                }
-
-                tempoRestante = TEMPO_POR_ABA_SEG;
-            }
-
-            atualizarDisplayRotacao();
-        }, 1000);
     </script>
 </body>
 </html>
