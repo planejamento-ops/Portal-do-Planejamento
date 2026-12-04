@@ -1,5 +1,5 @@
 window.dadosDemandaWMS = {
-  "atualizado_em": "04/12/2026 08:51",
+  "atualizado_em": "04/12/2026 17:47",
   "ondas": [
     {
       "onda_atual": "VAREJO",
@@ -35131,12 +35131,12 @@ window.dadosDemandaWMS = {
       "aderencia_pcs_carteira": 95,
       "aderencia_pcs_kit": 0,
       "real_carteira": {
-        "cxs": 22636,
+        "cxs": 22632,
         "pcs": 1042171,
         "tar": 111803,
         "fr": {
           "pcs": 599733,
-          "cxs": 11431,
+          "cxs": 11427,
           "pc_cx": 52.5,
           "tar": 106676
         },
@@ -35147,10 +35147,10 @@ window.dadosDemandaWMS = {
           "tar": 5127
         },
         "pc": {
-          "pcs": 5908,
-          "cxs": 662,
-          "pc_cx": 8.9,
-          "tar": 10
+          "pcs": 9213,
+          "cxs": 802,
+          "pc_cx": 11.5,
+          "tar": 11
         }
       },
       "previa_carteira": {
@@ -35181,13 +35181,13 @@ window.dadosDemandaWMS = {
       "todas_estacoes_real_carteira": [
         {
           "estacao": "04",
-          "cxs": 1899.0,
-          "pcs": 76100.0
+          "cxs": 2001.0,
+          "pcs": 76290.0
         },
         {
           "estacao": "07",
-          "cxs": 1412.0,
-          "pcs": 81265.0
+          "cxs": 1404.0,
+          "pcs": 81075.0
         },
         {
           "estacao": "08",
@@ -35206,22 +35206,22 @@ window.dadosDemandaWMS = {
         },
         {
           "estacao": "11",
-          "cxs": 406.0,
+          "cxs": 408.0,
           "pcs": 5106.0
         },
         {
           "estacao": "12",
-          "cxs": 371.0,
+          "cxs": 369.0,
           "pcs": 4916.0
         },
         {
           "estacao": "13",
-          "cxs": 472.0,
+          "cxs": 471.0,
           "pcs": 9498.0
         },
         {
           "estacao": "14",
-          "cxs": 475.0,
+          "cxs": 477.0,
           "pcs": 6474.0
         },
         {
@@ -35231,128 +35231,128 @@ window.dadosDemandaWMS = {
         },
         {
           "estacao": "16",
-          "cxs": 379.0,
+          "cxs": 378.0,
           "pcs": 4590.0
         },
         {
           "estacao": "17",
-          "cxs": 518.0,
-          "pcs": 6140.0
+          "cxs": 559.0,
+          "pcs": 6935.0
         },
         {
           "estacao": "18",
-          "cxs": 783.0,
+          "cxs": 775.0,
           "pcs": 14246.0
         },
         {
           "estacao": "19",
-          "cxs": 739.0,
+          "cxs": 736.0,
           "pcs": 15464.0
         },
         {
           "estacao": "20",
-          "cxs": 892.0,
+          "cxs": 885.0,
           "pcs": 19762.0
         },
         {
           "estacao": "21",
-          "cxs": 1179.0,
+          "cxs": 1178.0,
           "pcs": 27814.0
         },
         {
           "estacao": "22",
-          "cxs": 823.0,
+          "cxs": 812.0,
           "pcs": 23440.0
         },
         {
           "estacao": "23",
-          "cxs": 1099.0,
+          "cxs": 1119.0,
           "pcs": 23458.0
         },
         {
           "estacao": "24",
-          "cxs": 752.0,
-          "pcs": 12951.0
+          "cxs": 771.0,
+          "pcs": 12645.0
         },
         {
           "estacao": "25",
-          "cxs": 1022.0,
-          "pcs": 23861.0
+          "cxs": 1004.0,
+          "pcs": 24560.0
         },
         {
           "estacao": "26",
-          "cxs": 845.0,
+          "cxs": 864.0,
           "pcs": 11712.0
         },
         {
           "estacao": "27",
-          "cxs": 750.0,
+          "cxs": 756.0,
           "pcs": 15789.0
         },
         {
           "estacao": "28",
-          "cxs": 774.0,
-          "pcs": 28234.0
+          "cxs": 809.0,
+          "pcs": 29884.0
         },
         {
           "estacao": "29",
-          "cxs": 784.0,
+          "cxs": 771.0,
           "pcs": 14436.0
         },
         {
           "estacao": "30",
-          "cxs": 856.0,
+          "cxs": 859.0,
           "pcs": 22203.0
         },
         {
           "estacao": "31",
-          "cxs": 1011.0,
+          "cxs": 1013.0,
           "pcs": 22138.0
         },
         {
           "estacao": "32",
-          "cxs": 918.0,
-          "pcs": 24724.0
+          "cxs": 903.0,
+          "pcs": 24761.0
         },
         {
           "estacao": "33",
-          "cxs": 710.0,
-          "pcs": 16150.0
+          "cxs": 723.0,
+          "pcs": 16605.0
         },
         {
           "estacao": "34",
-          "cxs": 904.0,
+          "cxs": 892.0,
           "pcs": 17511.0
         },
         {
           "estacao": "35",
-          "cxs": 216.0,
+          "cxs": 208.0,
           "pcs": 1280.0
         },
         {
           "estacao": "36",
-          "cxs": 665.0,
+          "cxs": 675.0,
           "pcs": 11048.0
         },
         {
           "estacao": "37",
-          "cxs": 492.0,
-          "pcs": 3581.0
+          "cxs": 522.0,
+          "pcs": 3655.0
         },
         {
           "estacao": "38",
-          "cxs": 659.0,
-          "pcs": 8658.0
+          "cxs": 646.0,
+          "pcs": 8203.0
         },
         {
           "estacao": "39",
-          "cxs": 670.0,
-          "pcs": 8459.0
+          "cxs": 716.0,
+          "pcs": 8663.0
         },
         {
           "estacao": "PC",
-          "cxs": 662.0,
-          "pcs": 5908.0
+          "cxs": 802.0,
+          "pcs": 9213.0
         },
         {
           "estacao": "PD",
@@ -35361,8 +35361,8 @@ window.dadosDemandaWMS = {
         },
         {
           "estacao": "SF",
-          "cxs": 832.0,
-          "pcs": 7445.0
+          "cxs": 357.0,
+          "pcs": 987.0
         }
       ],
       "perfil_est_cx_pc": 1.4,
@@ -35610,7 +35610,7 @@ window.dadosDemandaWMS = {
     {
       "onda_atual": "MGI",
       "data_onda": "2026-12-04",
-      "aderencia_pcs_carteira": 0,
+      "aderencia_pcs_carteira": 73,
       "aderencia_pcs_kit": 0,
       "real_carteira": {
         "cxs": 19865,
@@ -35636,26 +35636,26 @@ window.dadosDemandaWMS = {
         }
       },
       "previa_carteira": {
-        "cxs": 0,
-        "pcs": 0,
-        "tar": 0,
+        "cxs": 15790,
+        "pcs": 706015,
+        "tar": 70808,
         "fr": {
-          "pcs": 0,
-          "cxs": 0,
-          "pc_cx": 0,
-          "tar": 0
+          "pcs": 439108,
+          "cxs": 8389,
+          "pc_cx": 52.3,
+          "tar": 67203
         },
         "gv": {
-          "pcs": 0,
-          "cxs": 0,
-          "pc_cx": 0,
-          "tar": 0
+          "pcs": 266907,
+          "cxs": 7401,
+          "pc_cx": 36.1,
+          "tar": 3605
         },
         "pc": {
-          "pcs": 0,
-          "cxs": 0,
-          "pc_cx": 0,
-          "tar": 0
+          "pcs": 3196,
+          "cxs": 479,
+          "pc_cx": 6.7,
+          "tar": 10
         }
       },
       "perfil_est_cx_rc": 1.4,
@@ -35842,9 +35842,195 @@ window.dadosDemandaWMS = {
           "pcs": 0.0
         }
       ],
-      "perfil_est_cx_pc": 0,
-      "perfil_skus_cx_pc": 0,
-      "todas_estacoes_previa_carteira": [],
+      "perfil_est_cx_pc": 1.4,
+      "perfil_skus_cx_pc": 8.0,
+      "todas_estacoes_previa_carteira": [
+        {
+          "estacao": "04",
+          "cxs": 1263.0,
+          "pcs": 57080.0
+        },
+        {
+          "estacao": "07",
+          "cxs": 1211.0,
+          "pcs": 66958.0
+        },
+        {
+          "estacao": "08",
+          "cxs": 199.0,
+          "pcs": 2805.0
+        },
+        {
+          "estacao": "09",
+          "cxs": 342.0,
+          "pcs": 3761.0
+        },
+        {
+          "estacao": "10",
+          "cxs": 338.0,
+          "pcs": 4346.0
+        },
+        {
+          "estacao": "11",
+          "cxs": 304.0,
+          "pcs": 5270.0
+        },
+        {
+          "estacao": "12",
+          "cxs": 289.0,
+          "pcs": 3355.0
+        },
+        {
+          "estacao": "13",
+          "cxs": 384.0,
+          "pcs": 11238.0
+        },
+        {
+          "estacao": "14",
+          "cxs": 278.0,
+          "pcs": 3206.0
+        },
+        {
+          "estacao": "15",
+          "cxs": 348.0,
+          "pcs": 4638.0
+        },
+        {
+          "estacao": "16",
+          "cxs": 232.0,
+          "pcs": 2248.0
+        },
+        {
+          "estacao": "17",
+          "cxs": 392.0,
+          "pcs": 5490.0
+        },
+        {
+          "estacao": "18",
+          "cxs": 484.0,
+          "pcs": 6632.0
+        },
+        {
+          "estacao": "19",
+          "cxs": 594.0,
+          "pcs": 15268.0
+        },
+        {
+          "estacao": "20",
+          "cxs": 655.0,
+          "pcs": 12715.0
+        },
+        {
+          "estacao": "21",
+          "cxs": 801.0,
+          "pcs": 18634.0
+        },
+        {
+          "estacao": "22",
+          "cxs": 597.0,
+          "pcs": 14920.0
+        },
+        {
+          "estacao": "23",
+          "cxs": 896.0,
+          "pcs": 19107.0
+        },
+        {
+          "estacao": "24",
+          "cxs": 615.0,
+          "pcs": 11357.0
+        },
+        {
+          "estacao": "25",
+          "cxs": 773.0,
+          "pcs": 18117.0
+        },
+        {
+          "estacao": "26",
+          "cxs": 595.0,
+          "pcs": 8612.0
+        },
+        {
+          "estacao": "27",
+          "cxs": 582.0,
+          "pcs": 12806.0
+        },
+        {
+          "estacao": "28",
+          "cxs": 596.0,
+          "pcs": 17153.0
+        },
+        {
+          "estacao": "29",
+          "cxs": 552.0,
+          "pcs": 11134.0
+        },
+        {
+          "estacao": "30",
+          "cxs": 612.0,
+          "pcs": 13673.0
+        },
+        {
+          "estacao": "31",
+          "cxs": 733.0,
+          "pcs": 15597.0
+        },
+        {
+          "estacao": "32",
+          "cxs": 605.0,
+          "pcs": 14870.0
+        },
+        {
+          "estacao": "33",
+          "cxs": 507.0,
+          "pcs": 11387.0
+        },
+        {
+          "estacao": "34",
+          "cxs": 722.0,
+          "pcs": 17366.0
+        },
+        {
+          "estacao": "35",
+          "cxs": 122.0,
+          "pcs": 880.0
+        },
+        {
+          "estacao": "36",
+          "cxs": 517.0,
+          "pcs": 8538.0
+        },
+        {
+          "estacao": "37",
+          "cxs": 347.0,
+          "pcs": 2726.0
+        },
+        {
+          "estacao": "38",
+          "cxs": 348.0,
+          "pcs": 3309.0
+        },
+        {
+          "estacao": "39",
+          "cxs": 534.0,
+          "pcs": 5198.0
+        },
+        {
+          "estacao": "PC",
+          "cxs": 479.0,
+          "pcs": 3196.0
+        },
+        {
+          "estacao": "PD",
+          "cxs": 102.0,
+          "pcs": 895.0
+        },
+        {
+          "estacao": "SF",
+          "cxs": 539.0,
+          "pcs": 4623.0
+        }
+      ],
       "real_kit": {
         "cxs": 0,
         "pcs": 0,
