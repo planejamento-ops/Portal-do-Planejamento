@@ -1,8 +1,8 @@
 window.dadosDemandaAtual = {
   "versao_motor": "2.7",
-  "atualizado_em": "04/12/2026 11:19",
+  "atualizado_em": "04/12/2026 12:20",
   "fotografia_dia": {
-    "data_referencia": "04/12/2026 11:19 (Ao Vivo)",
+    "data_referencia": "04/12/2026 12:20 (Ao Vivo)",
     "cards_atendimentos": {
       "SPI": {
         "GERAL": {
