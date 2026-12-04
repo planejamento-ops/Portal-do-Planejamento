@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "04/12/2026 06:01",
-  "taxa_abs": 8.0,
-  "total_faltas_mes": 100,
+  "atualizado_em": "04/12/2026 07:00",
+  "taxa_abs": 8.3,
+  "total_faltas_mes": 109,
   "deficit": 6,
-  "fi_dias": 44,
-  "fj_dias": 25,
+  "fi_dias": 49,
+  "fj_dias": 26,
   "ferias": 7,
   "data_padrao_setor": "2026-12-04",
   "resumo_diario_map": {
@@ -33,11 +33,11 @@ window.dadosPD = {
       "ferias": 3
     },
     "2026-12-04": {
-      "taxa_abs": 7.5,
-      "faltas": 12,
-      "deficit": 1,
-      "fi": 8,
-      "fj": 3,
+      "taxa_abs": 9.5,
+      "faltas": 21,
+      "deficit": 2,
+      "fi": 14,
+      "fj": 5,
       "ferias": 1
     }
   },
@@ -179,16 +179,22 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        7.5
+        9.5
       ],
       "absolutos": [
-        12
+        21
       ]
     },
     "2026-12-04_1": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "BOTICARIO"
+      ],
+      "data": [
+        14.3
+      ],
+      "absolutos": [
+        9
+      ]
     },
     "2026-12-04_2": {
       "labels": [],
@@ -420,22 +426,37 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        14.7,
-        7.1,
-        5.3,
-        5.1
+        15.8,
+        8.8,
+        8.7,
+        7.9
       ],
       "absolutos": [
-        5,
+        6,
+        3,
         2,
-        1,
-        4
+        10
       ]
     },
     "2026-12-04_1": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "AMERICA",
+        "PACTUAL",
+        "MEET",
+        "CEVA"
+      ],
+      "data": [
+        25.0,
+        25.0,
+        16.7,
+        12.2
+      ],
+      "absolutos": [
+        1,
+        1,
+        1,
+        6
+      ]
     },
     "2026-12-04_2": {
       "labels": [],
@@ -909,24 +930,47 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
+        14,
         8,
         5,
-        3,
-        1,
+        2,
         1
       ],
       "data_cum": [
-        44.4,
-        72.2,
-        88.9,
-        94.4,
+        46.7,
+        73.3,
+        90.0,
+        96.7,
         100.0
       ]
     },
     "2026-12-04_1": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
+      "labels": [
+        [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
+          "FOLGA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
+        ],
+        [
+          "DESLIGADO"
+        ]
+      ],
+      "data_abs": [
+        6,
+        3,
+        2,
+        1
+      ],
+      "data_cum": [
+        50.0,
+        75.0,
+        91.7,
+        100.0
+      ]
     },
     "2026-12-04_2": {
       "labels": [],
@@ -987,11 +1031,11 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        54,
-        23,
-        19,
+        60,
+        25,
+        22,
         15,
-        9
+        10
       ]
     }
   },
@@ -1037,7 +1081,7 @@ window.dadosPD = {
           8.3,
           8.0,
           7.8,
-          7.5,
+          9.5,
           null,
           null,
           null,
@@ -1116,7 +1160,7 @@ window.dadosPD = {
           18,
           35,
           35,
-          12,
+          21,
           null,
           null,
           null,
@@ -1166,15 +1210,15 @@ window.dadosPD = {
     },
     {
       "turno": "1º Turno",
-      "faltas": 21,
-      "taxa": 6.4
+      "faltas": 30,
+      "taxa": 7.7
     }
   ],
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 100,
-      "taxa": 8.3
+      "faltas": 109,
+      "taxa": 8.5
     }
   ],
   "todos_lideres": [
@@ -1189,14 +1233,14 @@ window.dadosPD = {
       "taxa": 12.9
     },
     {
+      "lider": "EDSON SANTOS CAMPOS",
+      "faltas": 17,
+      "taxa": 18.1
+    },
+    {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
       "faltas": 11,
       "taxa": 13.3
-    },
-    {
-      "lider": "EDSON SANTOS CAMPOS",
-      "faltas": 10,
-      "taxa": 14.1
     },
     {
       "lider": "DIEGO CUNHA BOER",
@@ -1205,8 +1249,8 @@ window.dadosPD = {
     },
     {
       "lider": "MARCIO VINICIO AMANCIO JUNIOR",
-      "faltas": 5,
-      "taxa": 7.7
+      "faltas": 7,
+      "taxa": 8.2
     },
     {
       "lider": "RENAN ALVES REZENDE",
@@ -1251,7 +1295,7 @@ window.dadosPD = {
     {
       "lider": "GABRIELLY DA SILVA ALEXANDRIA",
       "faltas": 1,
-      "taxa": 2.4
+      "taxa": 1.6
     },
     {
       "lider": "MARIA GABRIELE SANTANA ALVES",
