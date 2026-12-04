@@ -1,10 +1,10 @@
 window.dadosMovimentacoes = {
-  "atualizado_em": "03/12/2026 22:18",
+  "atualizado_em": "03/12/2026 22:52",
   "total_dia": 99,
-  "pendentes_hoje": 8,
-  "pendentes_antigas": 32,
+  "pendentes_hoje": 7,
+  "pendentes_antigas": 30,
   "etiquetas_totais": 99,
-  "etiquetas_pendentes": 8,
+  "etiquetas_pendentes": 7,
   "tabela_pendentes": [
     {
       "data": "02/12",
@@ -21,14 +21,6 @@ window.dadosMovimentacoes = {
       "de": "LN-5-30-3-2-1",
       "para": "LN-5-30-3-3-4",
       "tipo_dep": "BGLE"
-    },
-    {
-      "data": "02/12",
-      "item": "54231",
-      "demanda": "SPI",
-      "de": "LN-6-38-1-1-2",
-      "para": "LN-4-33-2-3-2",
-      "tipo_dep": "BGFE"
     },
     {
       "data": "02/12",
@@ -125,6 +117,14 @@ window.dadosMovimentacoes = {
       "de": "LN-3-20-3-1-6",
       "para": "LN-3-20-4-4-4",
       "tipo_dep": "BGLD"
+    },
+    {
+      "data": "02/12",
+      "item": "51749",
+      "demanda": "SPI",
+      "de": "LN-4-23-4-2-2",
+      "para": "LN-4-23-3-3-6",
+      "tipo_dep": "BGGZ"
     }
   ],
   "tabela_ie": [],
@@ -142,7 +142,7 @@ window.dadosMovimentacoes = {
       "Balanceamento": 0,
       "Cadastro": 3,
       "Cadastro PK": 0,
-      "Limpeza Saldo": 2
+      "Limpeza Saldo": 3
     },
     "3º Turno": {
       "Agrupamento de PK": 0,
