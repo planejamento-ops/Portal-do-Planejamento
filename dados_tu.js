@@ -1,6 +1,6 @@
 window.dadosDashboard = {
-  "atualizado_em": "03/12/2026 23:57",
-  "total_tus": 70,
+  "atualizado_em": "04/12/2026 00:30",
+  "total_tus": 55,
   "caixas_total_mes": 63876,
   "caixas_ln_mes": 34228,
   "caixas_gv_mes": 29648,
@@ -1346,7 +1346,9 @@ window.dadosDashboard = {
   "atendimentos_em_andamento": [
     "SPI"
   ],
-  "alertas_atraso": [],
+  "alertas_atraso": [
+    "Atraso em SPC"
+  ],
   "proxima_carteira": {
     "carreta": "Carreta 08",
     "tu_resumida": "...3873",
