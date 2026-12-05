@@ -1,5 +1,5 @@
 window.dadosFechamento = {
-  "atualizado_em": "05/12/2026 09:18",
+  "atualizado_em": "05/12/2026 09:51",
   "progresso_geral_pct": 76,
   "total_cxs_geral": 38761,
   "total_loaded_cxs_geral": 29750,
@@ -22,8 +22,8 @@ window.dadosFechamento = {
     "CARTEIRA": {
       "SPI": {
         "total_cxs": 33919,
-        "loaded_cxs": 26184,
-        "rampa_cxs": 2143,
+        "loaded_cxs": 26210,
+        "rampa_cxs": 2117,
         "pending_cxs": 5592,
         "finalizadas_gv_cx": 14030,
         "finalizadas_fr_cx": 14297,
@@ -35,32 +35,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 12 Lona",
-      "tu": "610000013877",
-      "total_caixas": 804,
-      "caixas_carregadas": 778,
-      "caixas_rampa": 26,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 804,
-      "pct": 100,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 12",
-      "tu": "610000013908",
-      "total_caixas": 776,
-      "caixas_carregadas": 776,
-      "caixas_rampa": 0,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 776,
-      "pct": 100,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "SP",
       "atendimento": "VAREJO",
