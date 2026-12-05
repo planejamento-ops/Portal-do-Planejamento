@@ -1,9 +1,34 @@
 window.dadosDemandaAtual = {
   "versao_motor": "2.7",
-  "atualizado_em": "05/12/2026 16:19",
+  "atualizado_em": "05/12/2026 17:19",
   "fotografia_dia": {
-    "data_referencia": "05/12/2026 16:19 (Ao Vivo)",
+    "data_referencia": "05/12/2026 17:19 (Ao Vivo)",
     "cards_atendimentos": {
+      "SPC": {
+        "GERAL": {
+          "total_wms_fr_cx": 0,
+          "total_wms_gv_cx": 0,
+          "total_wms_fr_pcs": 0,
+          "total_wms_gv_pcs": 0,
+          "total_tu_fr_cx": 12296,
+          "total_tu_gv_cx": 11203,
+          "total_tu_fr_pcs": 600240,
+          "total_tu_gv_pcs": 442398,
+          "finalizadas_fr_cx": 0,
+          "pendentes_fr_cx": 12296,
+          "finalizadas_gv_cx": 0,
+          "pendentes_gv_cx": 11203,
+          "finalizadas_fr_pcs": 0,
+          "pendentes_fr_pcs": 600240,
+          "finalizadas_gv_pcs": 0,
+          "pendentes_gv_pcs": 442398,
+          "backlog_wms_fr_cx": 0,
+          "backlog_wms_gv_cx": 0,
+          "backlog_wms_fr_pcs": 0,
+          "backlog_wms_gv_pcs": 0,
+          "is_wms": false
+        }
+      },
       "SPI": {
         "GERAL": {
           "total_wms_fr_cx": 0,
@@ -52,31 +77,6 @@ window.dadosDemandaAtual = {
           "backlog_wms_fr_pcs": 0,
           "backlog_wms_gv_pcs": 0,
           "is_wms": false
-        }
-      },
-      "SPC": {
-        "GERAL": {
-          "total_wms_fr_cx": 11427,
-          "total_wms_gv_cx": 11205,
-          "total_wms_fr_pcs": 599733,
-          "total_wms_gv_pcs": 442438,
-          "total_tu_fr_cx": 0,
-          "total_tu_gv_cx": 0,
-          "total_tu_fr_pcs": 0,
-          "total_tu_gv_pcs": 0,
-          "finalizadas_fr_cx": 0,
-          "pendentes_fr_cx": 0,
-          "finalizadas_gv_cx": 0,
-          "pendentes_gv_cx": 0,
-          "finalizadas_fr_pcs": 0,
-          "pendentes_fr_pcs": 0,
-          "finalizadas_gv_pcs": 0,
-          "pendentes_gv_pcs": 0,
-          "backlog_wms_fr_cx": 11427,
-          "backlog_wms_gv_cx": 11205,
-          "backlog_wms_fr_pcs": 599733,
-          "backlog_wms_gv_pcs": 442438,
-          "is_wms": true
         }
       },
       "MGI": {
