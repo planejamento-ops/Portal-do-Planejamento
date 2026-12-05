@@ -1,7 +1,7 @@
 window.dadosPD = {
-  "atualizado_em": "05/12/2026 11:01",
-  "taxa_abs": 7.6,
-  "total_faltas_mes": 142,
+  "atualizado_em": "05/12/2026 12:00",
+  "taxa_abs": 7.5,
+  "total_faltas_mes": 143,
   "deficit": 9,
   "fi_dias": 55,
   "fj_dias": 34,
@@ -41,10 +41,10 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-05": {
-      "taxa_abs": 6.5,
-      "faltas": 16,
+      "taxa_abs": 5.8,
+      "faltas": 17,
       "deficit": 3,
-      "fi": 10,
+      "fi": 11,
       "fj": 2,
       "ferias": 1
     }
@@ -231,10 +231,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        6.5
+        5.8
       ],
       "absolutos": [
-        16
+        17
       ]
     },
     "2026-12-05_1": {
@@ -242,10 +242,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        3.3
+        2.9
       ],
       "absolutos": [
-        3
+        4
       ]
     },
     "2026-12-05_2": {
@@ -555,16 +555,16 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        10.3,
-        9.5,
-        7.4,
-        4.3
+        9.3,
+        8.3,
+        5.9,
+        4.1
       ],
       "absolutos": [
         4,
         4,
         2,
-        6
+        7
       ]
     },
     "2026-12-05_1": {
@@ -573,12 +573,12 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        14.3,
-        3.1
+        7.1,
+        3.2
       ],
       "absolutos": [
         1,
-        2
+        3
       ]
     },
     "2026-12-05_2": {
@@ -1231,7 +1231,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        10,
+        11,
         7,
         3,
         2,
@@ -1240,12 +1240,12 @@ window.dadosPD = {
         1
       ],
       "data_cum": [
-        40.0,
-        68.0,
-        80.0,
-        88.0,
-        92.0,
-        96.0,
+        42.3,
+        69.2,
+        80.8,
+        88.5,
+        92.3,
+        96.2,
         100.0
       ]
     },
@@ -1261,6 +1261,9 @@ window.dadosPD = {
           "SEM JUSTIFICATIVA"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ],
         [
@@ -1272,13 +1275,15 @@ window.dadosPD = {
         1,
         1,
         1,
+        1,
         1
       ],
       "data_cum": [
-        20.0,
-        40.0,
-        60.0,
-        80.0,
+        16.7,
+        33.3,
+        50.0,
+        66.7,
+        83.3,
         100.0
       ]
     },
@@ -1341,7 +1346,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        69,
+        70,
         33,
         32,
         16,
@@ -1392,7 +1397,7 @@ window.dadosPD = {
           8.0,
           7.3,
           7.9,
-          6.5,
+          5.8,
           null,
           null,
           null,
@@ -1471,7 +1476,7 @@ window.dadosPD = {
           35,
           35,
           36,
-          16,
+          17,
           null,
           null,
           null,
@@ -1520,15 +1525,15 @@ window.dadosPD = {
     },
     {
       "turno": "1º Turno",
-      "faltas": 40,
-      "taxa": 6.4
+      "faltas": 41,
+      "taxa": 6.1
     }
   ],
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 142,
-      "taxa": 7.8
+      "faltas": 143,
+      "taxa": 7.6
     }
   ],
   "todos_lideres": [
@@ -1553,14 +1558,14 @@ window.dadosPD = {
       "taxa": 10.8
     },
     {
+      "lider": "WALLACE BORATO AGUIAR",
+      "faltas": 10,
+      "taxa": 6.0
+    },
+    {
       "lider": "DIEGO CUNHA BOER",
       "faltas": 9,
       "taxa": 8.8
-    },
-    {
-      "lider": "WALLACE BORATO AGUIAR",
-      "faltas": 9,
-      "taxa": 7.4
     },
     {
       "lider": "MARCIO VINICIO AMANCIO JUNIOR",
@@ -1616,7 +1621,6 @@ window.dadosPD = {
   "alertas_pendentes": [
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
   ]
