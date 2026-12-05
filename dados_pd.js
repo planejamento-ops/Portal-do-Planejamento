@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "05/12/2026 08:00",
+  "atualizado_em": "05/12/2026 09:01",
   "taxa_abs": 7.6,
-  "total_faltas_mes": 140,
+  "total_faltas_mes": 142,
   "deficit": 9,
   "fi_dias": 55,
-  "fj_dias": 33,
+  "fj_dias": 34,
   "ferias": 7,
   "data_padrao_setor": "2026-12-05",
   "resumo_diario_map": {
@@ -41,11 +41,11 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-05": {
-      "taxa_abs": 6.3,
-      "faltas": 14,
+      "taxa_abs": 6.5,
+      "faltas": 16,
       "deficit": 3,
       "fi": 10,
-      "fj": 1,
+      "fj": 2,
       "ferias": 1
     }
   },
@@ -231,10 +231,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        6.3
+        6.5
       ],
       "absolutos": [
-        14
+        16
       ]
     },
     "2026-12-05_1": {
@@ -242,10 +242,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        1.6
+        3.3
       ],
       "absolutos": [
-        1
+        3
       ]
     },
     "2026-12-05_2": {
@@ -555,27 +555,30 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        11.1,
-        11.1,
-        8.3,
-        3.2
+        10.3,
+        9.5,
+        7.4,
+        4.3
       ],
       "absolutos": [
         4,
         4,
         2,
-        4
+        6
       ]
     },
     "2026-12-05_1": {
       "labels": [
-        "PACTUAL"
+        "PACTUAL",
+        "CEVA"
       ],
       "data": [
-        25.0
+        14.3,
+        3.1
       ],
       "absolutos": [
-        1
+        1,
+        2
       ]
     },
     "2026-12-05_2": {
@@ -1215,29 +1218,34 @@ window.dadosPD = {
           "DESLIGADO"
         ],
         [
+          "FALTA JUSTIFICADA"
+        ],
+        [
           "BANCO DE HORAS"
         ],
         [
-          "FÉRIAS"
+          "SEM JUSTIFICATIVA"
         ],
         [
-          "FALTA JUSTIFICADA"
+          "FÉRIAS"
         ]
       ],
       "data_abs": [
         10,
         7,
         3,
+        2,
         1,
         1,
         1
       ],
       "data_cum": [
-        43.5,
-        73.9,
-        87.0,
-        91.3,
-        95.7,
+        40.0,
+        68.0,
+        80.0,
+        88.0,
+        92.0,
+        96.0,
         100.0
       ]
     },
@@ -1250,17 +1258,27 @@ window.dadosPD = {
           "DESLIGADO"
         ],
         [
+          "SEM JUSTIFICATIVA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
+        ],
+        [
           "FOLGA"
         ]
       ],
       "data_abs": [
         1,
         1,
+        1,
+        1,
         1
       ],
       "data_cum": [
-        33.3,
-        66.7,
+        20.0,
+        40.0,
+        60.0,
+        80.0,
         100.0
       ]
     },
@@ -1324,7 +1342,7 @@ window.dadosPD = {
       ],
       "data_abs": [
         69,
-        32,
+        33,
         32,
         16,
         16
@@ -1374,7 +1392,7 @@ window.dadosPD = {
           8.0,
           7.3,
           7.9,
-          6.3,
+          6.5,
           null,
           null,
           null,
@@ -1453,7 +1471,7 @@ window.dadosPD = {
           35,
           35,
           36,
-          14,
+          16,
           null,
           null,
           null,
@@ -1502,14 +1520,14 @@ window.dadosPD = {
     },
     {
       "turno": "1º Turno",
-      "faltas": 38,
+      "faltas": 40,
       "taxa": 6.4
     }
   ],
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 140,
+      "faltas": 142,
       "taxa": 7.8
     }
   ],
@@ -1550,6 +1568,11 @@ window.dadosPD = {
       "taxa": 6.7
     },
     {
+      "lider": "DIOGO GODINHO FIGUEIREDO",
+      "faltas": 5,
+      "taxa": 3.7
+    },
+    {
       "lider": "RENAN ALVES REZENDE",
       "faltas": 5,
       "taxa": 6.0
@@ -1558,11 +1581,6 @@ window.dadosPD = {
       "lider": "FABIANE ALVES",
       "faltas": 4,
       "taxa": 57.1
-    },
-    {
-      "lider": "DIOGO GODINHO FIGUEIREDO",
-      "faltas": 3,
-      "taxa": 2.8
     },
     {
       "lider": "RICARDO EUGENIO LAURINDO",
@@ -1597,7 +1615,6 @@ window.dadosPD = {
   ],
   "alertas_pendentes": [
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
     "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
