@@ -1,9 +1,9 @@
 window.dadosPD = {
-  "atualizado_em": "05/12/2026 06:00",
-  "taxa_abs": 7.8,
-  "total_faltas_mes": 139,
+  "atualizado_em": "05/12/2026 07:01",
+  "taxa_abs": 7.7,
+  "total_faltas_mes": 141,
   "deficit": 9,
-  "fi_dias": 57,
+  "fi_dias": 58,
   "fj_dias": 32,
   "ferias": 7,
   "data_padrao_setor": "2026-12-05",
@@ -41,10 +41,10 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-05": {
-      "taxa_abs": 8.2,
-      "faltas": 13,
-      "deficit": 2,
-      "fi": 10,
+      "taxa_abs": 7.4,
+      "faltas": 15,
+      "deficit": 3,
+      "fi": 11,
       "fj": 1,
       "ferias": 1
     }
@@ -231,16 +231,22 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        8.2
+        7.4
       ],
       "absolutos": [
-        13
+        15
       ]
     },
     "2026-12-05_1": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "BOTICARIO"
+      ],
+      "data": [
+        4.5
+      ],
+      "absolutos": [
+        2
+      ]
     },
     "2026-12-05_2": {
       "labels": [],
@@ -543,28 +549,37 @@ window.dadosPD = {
     },
     "2026-12-05_GERAL": {
       "labels": [
-        "MEET",
         "AMERICA",
-        "CEVA",
-        "PACTUAL"
+        "MEET",
+        "PACTUAL",
+        "CEVA"
       ],
       "data": [
-        13.3,
-        12.5,
-        5.3,
-        5.0
+        11.4,
+        11.1,
+        8.3,
+        4.7
       ],
       "absolutos": [
         4,
         4,
-        4,
-        1
+        2,
+        5
       ]
     },
     "2026-12-05_1": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "PACTUAL",
+        "CEVA"
+      ],
+      "data": [
+        25.0,
+        3.2
+      ],
+      "absolutos": [
+        1,
+        1
+      ]
     },
     "2026-12-05_2": {
       "labels": [],
@@ -1190,24 +1205,42 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        10,
-        6,
-        2,
+        11,
+        7,
+        3,
         1,
         1
       ],
       "data_cum": [
-        50.0,
-        80.0,
-        90.0,
-        95.0,
+        47.8,
+        78.3,
+        91.3,
+        95.7,
         100.0
       ]
     },
     "2026-12-05_1": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
+      "labels": [
+        [
+          "DESLIGADO"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
+          "FOLGA"
+        ]
+      ],
+      "data_abs": [
+        1,
+        1,
+        1
+      ],
+      "data_cum": [
+        33.3,
+        66.7,
+        100.0
+      ]
     },
     "2026-12-05_2": {
       "labels": [],
@@ -1261,18 +1294,18 @@ window.dadosPD = {
           "FOLGA"
         ],
         [
-          "FÉRIAS"
+          "DESLIGADO"
         ],
         [
-          "DESLIGADO"
+          "FÉRIAS"
         ]
       ],
       "data_abs": [
-        73,
+        74,
         32,
-        31,
+        32,
         16,
-        15
+        16
       ]
     }
   },
@@ -1319,7 +1352,7 @@ window.dadosPD = {
           8.0,
           7.3,
           7.9,
-          8.2,
+          7.4,
           null,
           null,
           null,
@@ -1398,7 +1431,7 @@ window.dadosPD = {
           35,
           35,
           36,
-          13,
+          15,
           null,
           null,
           null,
@@ -1447,15 +1480,15 @@ window.dadosPD = {
     },
     {
       "turno": "1º Turno",
-      "faltas": 37,
-      "taxa": 6.9
+      "faltas": 39,
+      "taxa": 6.7
     }
   ],
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 139,
-      "taxa": 8.0
+      "faltas": 141,
+      "taxa": 7.9
     }
   ],
   "todos_lideres": [
@@ -1471,8 +1504,8 @@ window.dadosPD = {
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
-      "faltas": 16,
-      "taxa": 17.0
+      "faltas": 18,
+      "taxa": 15.5
     },
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
@@ -1532,7 +1565,7 @@ window.dadosPD = {
     {
       "lider": "GABRIELLY DA SILVA ALEXANDRIA",
       "faltas": 1,
-      "taxa": 1.2
+      "taxa": 0.9
     },
     {
       "lider": "MARIA GABRIELE SANTANA ALVES",
