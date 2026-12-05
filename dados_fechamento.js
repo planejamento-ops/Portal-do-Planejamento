@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "05/12/2026 04:18",
+  "atualizado_em": "05/12/2026 04:52",
   "progresso_geral_pct": 67,
   "total_cxs_geral": 38761,
-  "total_loaded_cxs_geral": 26024,
-  "total_pending_cxs_geral": 12737,
+  "total_loaded_cxs_geral": 26027,
+  "total_pending_cxs_geral": 12734,
   "cards_atendimentos": {
     "VAREJO": {
       "SP": {
@@ -22,13 +22,13 @@ window.dadosFechamento = {
     "CARTEIRA": {
       "SPI": {
         "total_cxs": 33919,
-        "loaded_cxs": 24209,
-        "rampa_cxs": 907,
-        "pending_cxs": 8803,
+        "loaded_cxs": 24217,
+        "rampa_cxs": 902,
+        "pending_cxs": 8800,
         "finalizadas_gv_cx": 12528,
-        "finalizadas_fr_cx": 12588,
+        "finalizadas_fr_cx": 12591,
         "pendentes_gv_cx": 2466,
-        "pendentes_fr_cx": 6337,
+        "pendentes_fr_cx": 6334,
         "pct": 74,
         "status_atend": "EM ANDAMENTO"
       }
@@ -45,19 +45,6 @@ window.dadosFechamento = {
       "caixas_rampa": 0,
       "caixas_pendentes_sap": 2,
       "caixas_processadas": 2045,
-      "pct": 99,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 09",
-      "tu": "610000013900",
-      "total_caixas": 1497,
-      "caixas_carregadas": 1489,
-      "caixas_rampa": 5,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 1494,
       "pct": 99,
       "status": "EM ANDAMENTO"
     },
