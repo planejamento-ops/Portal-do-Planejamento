@@ -1,5 +1,5 @@
 window.dadosMovimentacoes = {
-  "atualizado_em": "04/12/2026 23:50",
+  "atualizado_em": "05/12/2026 00:24",
   "total_dia": 0,
   "pendentes_hoje": 0,
   "pendentes_antigas": 37,
@@ -146,9 +146,9 @@ window.dadosMovimentacoes = {
     },
     "3º Turno": {
       "Agrupamento de PK": 0,
-      "Balanceamento": 1,
-      "Cadastro": 3,
-      "Cadastro PK": 28,
+      "Balanceamento": 0,
+      "Cadastro": 0,
+      "Cadastro PK": 0,
       "Limpeza Saldo": 0
     }
   }
