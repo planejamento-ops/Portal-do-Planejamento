@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "05/12/2026 08:11",
+  "atualizado_em": "05/12/2026 08:44",
   "progresso_geral_pct": 74,
   "total_cxs_geral": 38761,
-  "total_loaded_cxs_geral": 28752,
-  "total_pending_cxs_geral": 10009,
+  "total_loaded_cxs_geral": 28759,
+  "total_pending_cxs_geral": 10002,
   "cards_atendimentos": {
     "VAREJO": {
       "SP": {
@@ -22,58 +22,19 @@ window.dadosFechamento = {
     "CARTEIRA": {
       "SPI": {
         "total_cxs": 33919,
-        "loaded_cxs": 25639,
-        "rampa_cxs": 1751,
-        "pending_cxs": 6529,
+        "loaded_cxs": 25818,
+        "rampa_cxs": 1579,
+        "pending_cxs": 6522,
         "finalizadas_gv_cx": 13500,
-        "finalizadas_fr_cx": 13890,
+        "finalizadas_fr_cx": 13897,
         "pendentes_gv_cx": 1494,
-        "pendentes_fr_cx": 5035,
+        "pendentes_fr_cx": 5028,
         "pct": 80,
         "status_atend": "EM ANDAMENTO"
       }
     }
   },
   "tabela": [
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 10",
-      "tu": "610000013874",
-      "total_caixas": 1506,
-      "caixas_carregadas": 1487,
-      "caixas_rampa": 19,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 1506,
-      "pct": 100,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 12 Lona",
-      "tu": "610000013877",
-      "total_caixas": 804,
-      "caixas_carregadas": 694,
-      "caixas_rampa": 108,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 802,
-      "pct": 99,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 12",
-      "tu": "610000013908",
-      "total_caixas": 776,
-      "caixas_carregadas": 726,
-      "caixas_rampa": 45,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 771,
-      "pct": 99,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "SP",
       "atendimento": "VAREJO",
