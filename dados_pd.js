@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "05/12/2026 07:01",
-  "taxa_abs": 7.7,
-  "total_faltas_mes": 141,
+  "atualizado_em": "05/12/2026 08:00",
+  "taxa_abs": 7.6,
+  "total_faltas_mes": 140,
   "deficit": 9,
-  "fi_dias": 58,
-  "fj_dias": 32,
+  "fi_dias": 55,
+  "fj_dias": 33,
   "ferias": 7,
   "data_padrao_setor": "2026-12-05",
   "resumo_diario_map": {
@@ -12,39 +12,39 @@ window.dadosPD = {
       "taxa_abs": 7.9,
       "faltas": 20,
       "deficit": 3,
-      "fi": 14,
-      "fj": 3,
+      "fi": 13,
+      "fj": 4,
       "ferias": 4
     },
     "2026-12-02": {
       "taxa_abs": 8.0,
       "faltas": 35,
       "deficit": 3,
-      "fi": 19,
-      "fj": 13,
+      "fi": 18,
+      "fj": 14,
       "ferias": 7
     },
     "2026-12-03": {
       "taxa_abs": 7.3,
       "faltas": 35,
       "deficit": 3,
-      "fi": 18,
-      "fj": 14,
+      "fi": 17,
+      "fj": 15,
       "ferias": 3
     },
     "2026-12-04": {
       "taxa_abs": 7.9,
       "faltas": 36,
       "deficit": 4,
-      "fi": 20,
-      "fj": 12,
+      "fi": 19,
+      "fj": 13,
       "ferias": 1
     },
     "2026-12-05": {
-      "taxa_abs": 7.4,
-      "faltas": 15,
+      "taxa_abs": 6.3,
+      "faltas": 14,
       "deficit": 3,
-      "fi": 11,
+      "fi": 10,
       "fj": 1,
       "ferias": 1
     }
@@ -231,10 +231,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        7.4
+        6.3
       ],
       "absolutos": [
-        15
+        14
       ]
     },
     "2026-12-05_1": {
@@ -242,10 +242,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        4.5
+        1.6
       ],
       "absolutos": [
-        2
+        1
       ]
     },
     "2026-12-05_2": {
@@ -555,29 +555,26 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        11.4,
+        11.1,
         11.1,
         8.3,
-        4.7
+        3.2
       ],
       "absolutos": [
         4,
         4,
         2,
-        5
+        4
       ]
     },
     "2026-12-05_1": {
       "labels": [
-        "PACTUAL",
-        "CEVA"
+        "PACTUAL"
       ],
       "data": [
-        25.0,
-        3.2
+        25.0
       ],
       "absolutos": [
-        1,
         1
       ]
     },
@@ -627,21 +624,26 @@ window.dadosPD = {
         ],
         [
           "FALTA INJUSTIFICADA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        13,
+        12,
         4,
         3,
         3,
         2,
+        1,
         1
       ],
       "data_cum": [
-        50.0,
-        65.4,
-        76.9,
-        88.5,
+        46.2,
+        61.5,
+        73.1,
+        84.6,
+        92.3,
         96.2,
         100.0
       ]
@@ -659,15 +661,20 @@ window.dadosPD = {
         ],
         [
           "FALTA JUSTIFICADA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        4,
+        3,
+        1,
         1,
         1,
         1
       ],
       "data_cum": [
+        42.9,
         57.1,
         71.4,
         85.7,
@@ -732,13 +739,13 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
+          "FALTA JUSTIFICADA"
+        ],
+        [
           "FOLGA"
         ],
         [
           "DESLIGADO"
-        ],
-        [
-          "FALTA JUSTIFICADA"
         ],
         [
           "FALTA INJUSTIFICADA"
@@ -754,11 +761,11 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        15,
+        14,
         9,
         7,
         4,
-        3,
+        4,
         3,
         2,
         1,
@@ -766,10 +773,10 @@ window.dadosPD = {
         1
       ],
       "data_cum": [
-        32.6,
-        52.2,
-        67.4,
-        76.1,
+        30.4,
+        50.0,
+        65.2,
+        73.9,
         82.6,
         89.1,
         93.5,
@@ -781,23 +788,28 @@ window.dadosPD = {
     "2026-12-02_1": {
       "labels": [
         [
+          "DESLIGADO"
+        ],
+        [
           "FALTA INJUSTIFICADA"
         ],
         [
-          "DESLIGADO"
+          "FALTA JUSTIFICADA"
         ],
         [
           "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        3,
         2,
-        2
+        2,
+        2,
+        1
       ],
       "data_cum": [
-        42.9,
-        71.4,
+        28.6,
+        57.1,
+        85.7,
         100.0
       ]
     },
@@ -913,10 +925,10 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        16,
+        15,
         9,
         8,
-        4,
+        5,
         3,
         3,
         1,
@@ -924,9 +936,9 @@ window.dadosPD = {
         1
       ],
       "data_cum": [
-        34.8,
-        54.3,
-        71.7,
+        32.6,
+        52.2,
+        69.6,
         80.4,
         87.0,
         93.5,
@@ -944,21 +956,21 @@ window.dadosPD = {
           "FALTA JUSTIFICADA"
         ],
         [
-          "DESLIGADO"
+          "FALTA JUSTIFICADA"
         ],
         [
-          "FALTA JUSTIFICADA"
+          "DESLIGADO"
         ]
       ],
       "data_abs": [
-        4,
         3,
-        1,
+        3,
+        2,
         1
       ],
       "data_cum": [
-        44.4,
-        77.8,
+        33.3,
+        66.7,
         88.9,
         100.0
       ]
@@ -1069,19 +1081,19 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        19,
+        18,
         11,
         10,
         4,
-        2,
+        3,
         1,
         1
       ],
       "data_cum": [
-        39.6,
-        62.5,
-        83.3,
-        91.7,
+        37.5,
+        60.4,
+        81.2,
+        89.6,
         95.8,
         97.9,
         100.0
@@ -1100,17 +1112,22 @@ window.dadosPD = {
         ],
         [
           "DESLIGADO"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        11,
+        10,
         3,
         2,
+        1,
         1
       ],
       "data_cum": [
-        64.7,
-        82.4,
+        58.8,
+        76.5,
+        88.2,
         94.1,
         100.0
       ]
@@ -1198,6 +1215,9 @@ window.dadosPD = {
           "DESLIGADO"
         ],
         [
+          "BANCO DE HORAS"
+        ],
+        [
           "FÉRIAS"
         ],
         [
@@ -1205,15 +1225,17 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        11,
+        10,
         7,
         3,
+        1,
         1,
         1
       ],
       "data_cum": [
-        47.8,
-        78.3,
+        43.5,
+        73.9,
+        87.0,
         91.3,
         95.7,
         100.0
@@ -1222,10 +1244,10 @@ window.dadosPD = {
     "2026-12-05_1": {
       "labels": [
         [
-          "DESLIGADO"
+          "BANCO DE HORAS"
         ],
         [
-          "FALTA INJUSTIFICADA"
+          "DESLIGADO"
         ],
         [
           "FOLGA"
@@ -1301,7 +1323,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        74,
+        69,
         32,
         32,
         16,
@@ -1352,7 +1374,7 @@ window.dadosPD = {
           8.0,
           7.3,
           7.9,
-          7.4,
+          6.3,
           null,
           null,
           null,
@@ -1431,7 +1453,7 @@ window.dadosPD = {
           35,
           35,
           36,
-          15,
+          14,
           null,
           null,
           null,
@@ -1480,15 +1502,15 @@ window.dadosPD = {
     },
     {
       "turno": "1º Turno",
-      "faltas": 39,
-      "taxa": 6.7
+      "faltas": 38,
+      "taxa": 6.4
     }
   ],
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 141,
-      "taxa": 7.9
+      "faltas": 140,
+      "taxa": 7.8
     }
   ],
   "todos_lideres": [
@@ -1504,8 +1526,8 @@ window.dadosPD = {
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
-      "faltas": 18,
-      "taxa": 15.5
+      "faltas": 17,
+      "taxa": 14.7
     },
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
@@ -1525,7 +1547,7 @@ window.dadosPD = {
     {
       "lider": "MARCIO VINICIO AMANCIO JUNIOR",
       "faltas": 7,
-      "taxa": 8.2
+      "taxa": 6.7
     },
     {
       "lider": "RENAN ALVES REZENDE",
@@ -1574,6 +1596,10 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
+    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
+    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
+    "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
+    "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
   ]
