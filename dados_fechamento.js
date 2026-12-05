@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "05/12/2026 18:45",
-  "progresso_geral_pct": 55,
+  "atualizado_em": "05/12/2026 19:19",
+  "progresso_geral_pct": 58,
   "total_cxs_geral": 62365,
-  "total_loaded_cxs_geral": 34923,
-  "total_pending_cxs_geral": 27442,
+  "total_loaded_cxs_geral": 36272,
+  "total_pending_cxs_geral": 26093,
   "cards_atendimentos": {
     "VAREJO": {
       "SP": {
@@ -22,15 +22,15 @@ window.dadosFechamento = {
     "CARTEIRA": {
       "SPI": {
         "total_cxs": 33919,
-        "loaded_cxs": 31943,
-        "rampa_cxs": 627,
-        "pending_cxs": 1349,
-        "finalizadas_gv_cx": 14992,
-        "finalizadas_fr_cx": 17578,
-        "pendentes_gv_cx": 2,
-        "pendentes_fr_cx": 1347,
-        "pct": 96,
-        "status_atend": "EM ANDAMENTO"
+        "loaded_cxs": 33919,
+        "rampa_cxs": 0,
+        "pending_cxs": 0,
+        "finalizadas_gv_cx": 14994,
+        "finalizadas_fr_cx": 18925,
+        "pendentes_gv_cx": 0,
+        "pendentes_fr_cx": 0,
+        "pct": 100,
+        "status_atend": "FINALIZADO"
       },
       "SPC": {
         "total_cxs": 23499,
@@ -61,58 +61,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 15",
-      "tu": "610000013910",
-      "total_caixas": 1321,
-      "caixas_carregadas": 1049,
-      "caixas_rampa": 218,
-      "caixas_pendentes_sap": 2,
-      "caixas_processadas": 1267,
-      "pct": 95,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 16",
-      "tu": "610000013849",
-      "total_caixas": 1507,
-      "caixas_carregadas": 1280,
-      "caixas_rampa": 56,
-      "caixas_pendentes_sap": 3,
-      "caixas_processadas": 1336,
-      "pct": 88,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 17",
-      "tu": "610000013879",
-      "total_caixas": 1922,
-      "caixas_carregadas": 1406,
-      "caixas_rampa": 178,
-      "caixas_pendentes_sap": 16,
-      "caixas_processadas": 1584,
-      "pct": 82,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 18",
-      "tu": "610000013882",
-      "total_caixas": 2128,
-      "caixas_carregadas": 1167,
-      "caixas_rampa": 175,
-      "caixas_pendentes_sap": 20,
-      "caixas_processadas": 1342,
-      "pct": 63,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "SP",
       "atendimento": "VAREJO",
