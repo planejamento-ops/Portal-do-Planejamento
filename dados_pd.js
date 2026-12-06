@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "05/12/2026 23:01",
+  "atualizado_em": "06/12/2026 00:01",
   "taxa_abs": 7.5,
   "total_faltas_mes": 157,
   "deficit": 12,
@@ -1662,9 +1662,5 @@ window.dadosPD = {
       "taxa": 1.8
     }
   ],
-  "alertas_pendentes": [
-    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
-  ]
+  "alertas_pendentes": []
 };
