@@ -1,5 +1,5 @@
 window.dadosFechamento = {
-  "atualizado_em": "07/12/2026 11:44",
+  "atualizado_em": "07/12/2026 12:17",
   "progresso_geral_pct": 73,
   "total_cxs_geral": 62150,
   "total_loaded_cxs_geral": 45899,
@@ -34,8 +34,8 @@ window.dadosFechamento = {
     "VAREJO": {
       "SP": {
         "total_cxs": 5736,
-        "loaded_cxs": 1139,
-        "rampa_cxs": 123,
+        "loaded_cxs": 1141,
+        "rampa_cxs": 121,
         "pending_cxs": 4474,
         "finalizadas_gv_cx": 58,
         "finalizadas_fr_cx": 1204,
@@ -57,19 +57,6 @@ window.dadosFechamento = {
       "caixas_rampa": 0,
       "caixas_pendentes_sap": 9,
       "caixas_processadas": 991,
-      "pct": 100,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 35",
-      "tu": "610000013892",
-      "total_caixas": 514,
-      "caixas_carregadas": 512,
-      "caixas_rampa": 2,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 514,
       "pct": 100,
       "status": "EM ANDAMENTO"
     },
