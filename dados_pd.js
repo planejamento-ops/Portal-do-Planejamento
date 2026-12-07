@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "07/12/2026 15:10",
+  "atualizado_em": "07/12/2026 16:00",
   "taxa_abs": 7.8,
-  "total_faltas_mes": 188,
+  "total_faltas_mes": 190,
   "deficit": 12,
-  "fi_dias": 70,
-  "fj_dias": 39,
+  "fi_dias": 71,
+  "fj_dias": 40,
   "ferias": 9,
   "data_padrao_setor": "2026-12-07",
   "resumo_diario_map": {
@@ -57,11 +57,11 @@ window.dadosPD = {
       "ferias": 0
     },
     "2026-12-07": {
-      "taxa_abs": 10.4,
-      "faltas": 30,
+      "taxa_abs": 9.8,
+      "faltas": 32,
       "deficit": 3,
-      "fi": 18,
-      "fj": 8,
+      "fi": 19,
+      "fj": 9,
       "ferias": 4
     }
   },
@@ -323,10 +323,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        10.4
+        9.8
       ],
       "absolutos": [
-        30
+        32
       ]
     },
     "2026-12-07_1": {
@@ -345,10 +345,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        0.0
+        4.7
       ],
       "absolutos": [
-        0
+        2
       ]
     },
     "2026-12-07_3": {
@@ -754,21 +754,21 @@ window.dadosPD = {
     "2026-12-07_GERAL": {
       "labels": [
         "AMERICA",
+        "MEET",
         "PACTUAL",
-        "CEVA",
-        "MEET"
+        "CEVA"
       ],
       "data": [
-        18.6,
-        9.7,
-        9.0,
-        8.2
+        19.6,
+        9.6,
+        8.1,
+        7.9
       ],
       "absolutos": [
-        8,
+        9,
+        5,
         3,
-        15,
-        4
+        15
       ]
     },
     "2026-12-07_1": {
@@ -792,9 +792,18 @@ window.dadosPD = {
       ]
     },
     "2026-12-07_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "AMERICA",
+        "MEET"
+      ],
+      "data": [
+        33.3,
+        25.0
+      ],
+      "absolutos": [
+        1,
+        1
+      ]
     },
     "2026-12-07_3": {
       "labels": [
@@ -1616,19 +1625,19 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        18,
-        13,
-        8,
+        19,
+        17,
+        9,
         4,
         3,
         1
       ],
       "data_cum": [
-        38.3,
-        66.0,
-        83.0,
-        91.5,
-        97.9,
+        35.8,
+        67.9,
+        84.9,
+        92.5,
+        98.1,
         100.0
       ]
     },
@@ -1666,9 +1675,27 @@ window.dadosPD = {
       ]
     },
     "2026-12-07_2": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
+      "labels": [
+        [
+          "FOLGA"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
+        ]
+      ],
+      "data_abs": [
+        4,
+        1,
+        1
+      ],
+      "data_cum": [
+        66.7,
+        83.3,
+        100.0
+      ]
     },
     "2026-12-07_3": {
       "labels": [
@@ -1729,9 +1756,9 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        95,
-        47,
-        45,
+        96,
+        51,
+        46,
         23,
         21
       ]
@@ -1782,7 +1809,7 @@ window.dadosPD = {
           7.9,
           6.6,
           4.5,
-          10.4,
+          9.8,
           null,
           null,
           null,
@@ -1861,7 +1888,7 @@ window.dadosPD = {
           36,
           31,
           1,
-          30,
+          32,
           null,
           null,
           null,
@@ -1903,8 +1930,8 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 59,
-      "taxa": 7.6
+      "faltas": 61,
+      "taxa": 7.5
     },
     {
       "turno": "1º Turno",
@@ -1915,8 +1942,8 @@ window.dadosPD = {
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 188,
-      "taxa": 8.0
+      "faltas": 190,
+      "taxa": 7.9
     }
   ],
   "todos_lideres": [
@@ -1986,6 +2013,11 @@ window.dadosPD = {
       "taxa": 2.8
     },
     {
+      "lider": "FLAVIO MARTINS RUFINO",
+      "faltas": 2,
+      "taxa": 1.9
+    },
+    {
       "lider": "MARIA GABRIELE SANTANA ALVES",
       "faltas": 2,
       "taxa": 2.9
@@ -1998,7 +2030,7 @@ window.dadosPD = {
     {
       "lider": "EDMILSON BERTOLDO",
       "faltas": 1,
-      "taxa": 1.2
+      "taxa": 1.0
     },
     {
       "lider": "GABRIELLY DA SILVA ALEXANDRIA",
