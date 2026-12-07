@@ -1,7 +1,7 @@
 window.dadosPD = {
-  "atualizado_em": "07/12/2026 19:00",
+  "atualizado_em": "07/12/2026 20:01",
   "taxa_abs": 7.7,
-  "total_faltas_mes": 191,
+  "total_faltas_mes": 195,
   "deficit": 12,
   "fi_dias": 71,
   "fj_dias": 40,
@@ -57,11 +57,11 @@ window.dadosPD = {
       "ferias": 0
     },
     "2026-12-07": {
-      "taxa_abs": 9.6,
-      "faltas": 33,
-      "deficit": 3,
-      "fi": 20,
-      "fj": 9,
+      "taxa_abs": 9.2,
+      "faltas": 37,
+      "deficit": 5,
+      "fi": 21,
+      "fj": 10,
       "ferias": 4
     }
   },
@@ -323,10 +323,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        9.6
+        9.2
       ],
       "absolutos": [
-        33
+        37
       ]
     },
     "2026-12-07_1": {
@@ -345,10 +345,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        4.8
+        5.9
       ],
       "absolutos": [
-        3
+        7
       ]
     },
     "2026-12-07_3": {
@@ -755,20 +755,20 @@ window.dadosPD = {
       "labels": [
         "AMERICA",
         "MEET",
-        "PACTUAL",
-        "CEVA"
+        "CEVA",
+        "PACTUAL"
       ],
       "data": [
-        20.4,
-        9.4,
-        8.1,
-        7.3
+        19.0,
+        8.8,
+        7.6,
+        6.2
       ],
       "absolutos": [
-        10,
+        11,
         5,
-        3,
-        15
+        18,
+        3
       ]
     },
     "2026-12-07_1": {
@@ -794,15 +794,18 @@ window.dadosPD = {
     "2026-12-07_2": {
       "labels": [
         "AMERICA",
-        "MEET"
+        "MEET",
+        "CEVA"
       ],
       "data": [
-        33.3,
-        20.0
+        20.0,
+        11.1,
+        3.8
       ],
       "absolutos": [
-        2,
-        1
+        3,
+        1,
+        3
       ]
     },
     "2026-12-07_3": {
@@ -1606,38 +1609,38 @@ window.dadosPD = {
     "2026-12-07_GERAL": {
       "labels": [
         [
-          "FALTA INJUSTIFICADA"
+          "FOLGA"
         ],
         [
-          "FOLGA"
+          "FALTA INJUSTIFICADA"
         ],
         [
           "FALTA JUSTIFICADA"
         ],
         [
-          "FÉRIAS"
+          "DESLIGADO"
         ],
         [
-          "DESLIGADO"
+          "FÉRIAS"
         ],
         [
           "SEM JUSTIFICATIVA"
         ]
       ],
       "data_abs": [
-        20,
-        20,
-        9,
+        22,
+        21,
+        10,
+        5,
         4,
-        3,
         1
       ],
       "data_cum": [
-        35.1,
-        70.2,
-        86.0,
-        93.0,
-        98.2,
+        34.9,
+        68.3,
+        84.1,
+        92.1,
+        98.4,
         100.0
       ]
     },
@@ -1683,17 +1686,22 @@ window.dadosPD = {
           "FALTA INJUSTIFICADA"
         ],
         [
+          "DESLIGADO"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        7,
+        9,
+        3,
         2,
-        1
+        2
       ],
       "data_cum": [
-        70.0,
-        90.0,
+        56.2,
+        75.0,
+        87.5,
         100.0
       ]
     },
@@ -1756,10 +1764,10 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        97,
-        54,
-        46,
-        23,
+        98,
+        56,
+        47,
+        25,
         21
       ]
     }
@@ -1809,7 +1817,7 @@ window.dadosPD = {
           7.9,
           6.6,
           4.5,
-          9.6,
+          9.2,
           null,
           null,
           null,
@@ -1888,7 +1896,7 @@ window.dadosPD = {
           36,
           31,
           1,
-          33,
+          37,
           null,
           null,
           null,
@@ -1930,7 +1938,7 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 62,
+      "faltas": 66,
       "taxa": 7.2
     },
     {
@@ -1942,15 +1950,15 @@ window.dadosPD = {
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 191,
+      "faltas": 195,
       "taxa": 7.8
     }
   ],
   "todos_lideres": [
     {
       "lider": "LUIS PAULO REIS",
-      "faltas": 43,
-      "taxa": 14.8
+      "faltas": 47,
+      "taxa": 13.5
     },
     {
       "lider": "JAQUELINE RODRIGUES DE CARVALHO",
@@ -2043,7 +2051,6 @@ window.dadosPD = {
     "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T2</strong>: FABIANE ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
     "<strong style='color:#ffffff;'>T2</strong>: RENAN ALVES REZENDE",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
   ]
