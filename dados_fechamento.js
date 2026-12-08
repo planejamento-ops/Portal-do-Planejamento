@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "08/12/2026 10:45",
-  "progresso_geral_pct": 84,
-  "total_cxs_geral": 25969,
+  "atualizado_em": "08/12/2026 11:17",
+  "progresso_geral_pct": 53,
+  "total_cxs_geral": 40951,
   "total_loaded_cxs_geral": 21883,
-  "total_pending_cxs_geral": 4086,
+  "total_pending_cxs_geral": 19068,
   "cards_atendimentos": {
     "CARTEIRA": {
       "SPC": {
@@ -17,6 +17,18 @@ window.dadosFechamento = {
         "pendentes_fr_cx": 1662,
         "pct": 92,
         "status_atend": "EM ANDAMENTO"
+      },
+      "MGI": {
+        "total_cxs": 14982,
+        "loaded_cxs": 0,
+        "rampa_cxs": 0,
+        "pending_cxs": 14982,
+        "finalizadas_gv_cx": 0,
+        "finalizadas_fr_cx": 0,
+        "pendentes_gv_cx": 6773,
+        "pendentes_fr_cx": 8209,
+        "pct": 0,
+        "status_atend": "PENDENTE"
       }
     },
     "VAREJO": {
@@ -151,6 +163,149 @@ window.dadosFechamento = {
       "caixas_processadas": 13,
       "pct": 2,
       "status": "EM RAMPA"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 02",
+      "tu": "610000013896",
+      "total_caixas": 812,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 812,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 02",
+      "tu": "610000013897",
+      "total_caixas": 1206,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1206,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 04",
+      "tu": "610000013898",
+      "total_caixas": 1907,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1907,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 05",
+      "tu": "610000013899",
+      "total_caixas": 1834,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1834,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 01",
+      "tu": "610000013923",
+      "total_caixas": 1741,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1741,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 03",
+      "tu": "610000013924",
+      "total_caixas": 1915,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1915,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 07",
+      "tu": "610000013925",
+      "total_caixas": 1868,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1868,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 06",
+      "tu": "610000013926",
+      "total_caixas": 1309,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1309,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 08",
+      "tu": "610000013927",
+      "total_caixas": 1418,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1418,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "PRIORIDADE",
+      "tu": "610000013936",
+      "total_caixas": 358,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 358,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 06",
+      "tu": "610000013950",
+      "total_caixas": 614,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 614,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
     },
     {
       "uf": "SP",
