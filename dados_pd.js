@@ -1,6 +1,6 @@
 window.dadosPD = {
-  "atualizado_em": "07/12/2026 21:00",
-  "taxa_abs": 7.7,
+  "atualizado_em": "07/12/2026 22:01",
+  "taxa_abs": 7.6,
   "total_faltas_mes": 195,
   "deficit": 12,
   "fi_dias": 71,
@@ -57,7 +57,7 @@ window.dadosPD = {
       "ferias": 0
     },
     "2026-12-07": {
-      "taxa_abs": 9.2,
+      "taxa_abs": 8.8,
       "faltas": 37,
       "deficit": 5,
       "fi": 21,
@@ -323,7 +323,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        9.2
+        8.8
       ],
       "absolutos": [
         37
@@ -345,7 +345,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        5.9
+        5.0
       ],
       "absolutos": [
         7
@@ -759,10 +759,10 @@ window.dadosPD = {
         "PACTUAL"
       ],
       "data": [
-        19.0,
-        8.8,
-        7.6,
-        6.2
+        16.4,
+        8.3,
+        7.3,
+        6.0
       ],
       "absolutos": [
         11,
@@ -798,9 +798,9 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        20.0,
-        11.1,
-        3.8
+        12.5,
+        8.3,
+        3.5
       ],
       "absolutos": [
         3,
@@ -1628,7 +1628,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        22,
+        25,
         21,
         10,
         5,
@@ -1636,11 +1636,11 @@ window.dadosPD = {
         1
       ],
       "data_cum": [
-        34.9,
-        68.3,
-        84.1,
-        92.1,
-        98.4,
+        37.9,
+        69.7,
+        84.8,
+        92.4,
+        98.5,
         100.0
       ]
     },
@@ -1693,15 +1693,15 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        9,
+        12,
         3,
         2,
         2
       ],
       "data_cum": [
-        56.2,
-        75.0,
-        87.5,
+        63.2,
+        78.9,
+        89.5,
         100.0
       ]
     },
@@ -1765,7 +1765,7 @@ window.dadosPD = {
       ],
       "data_abs": [
         98,
-        56,
+        59,
         47,
         25,
         21
@@ -1817,7 +1817,7 @@ window.dadosPD = {
           7.9,
           6.6,
           4.5,
-          9.2,
+          8.8,
           null,
           null,
           null,
@@ -1939,7 +1939,7 @@ window.dadosPD = {
     {
       "turno": "2º Turno",
       "faltas": 66,
-      "taxa": 7.2
+      "taxa": 7.1
     },
     {
       "turno": "1º Turno",
@@ -1993,7 +1993,7 @@ window.dadosPD = {
     {
       "lider": "RENAN ALVES REZENDE",
       "faltas": 7,
-      "taxa": 5.3
+      "taxa": 4.7
     },
     {
       "lider": "RICARDO EUGENIO LAURINDO",
@@ -2008,7 +2008,7 @@ window.dadosPD = {
     {
       "lider": "FABIANE ALVES",
       "faltas": 5,
-      "taxa": 55.6
+      "taxa": 45.5
     },
     {
       "lider": "GEOVANI PAULO PAULINO JUNIOR",
@@ -2050,8 +2050,6 @@ window.dadosPD = {
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: FABIANE ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: RENAN ALVES REZENDE",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
   ]
 };
