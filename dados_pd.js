@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "09/12/2026 15:00",
-  "taxa_abs": 8.6,
-  "total_faltas_mes": 253,
+  "atualizado_em": "09/12/2026 16:00",
+  "taxa_abs": 8.7,
+  "total_faltas_mes": 258,
   "deficit": 14,
   "fi_dias": 79,
-  "fj_dias": 50,
+  "fj_dias": 54,
   "ferias": 9,
   "data_padrao_setor": "2026-12-09",
   "resumo_diario_map": {
@@ -73,11 +73,11 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-09": {
-      "taxa_abs": 16.0,
-      "faltas": 33,
+      "taxa_abs": 15.4,
+      "faltas": 38,
       "deficit": 3,
       "fi": 8,
-      "fj": 8,
+      "fj": 13,
       "ferias": 4
     }
   },
@@ -415,10 +415,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        16.0
+        15.4
       ],
       "absolutos": [
-        33
+        38
       ]
     },
     "2026-12-09_1": {
@@ -437,10 +437,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        3.8
+        9.0
       ],
       "absolutos": [
-        1
+        6
       ]
     },
     "2026-12-09_3": {
@@ -972,14 +972,14 @@ window.dadosPD = {
         "PACTUAL"
       ],
       "data": [
-        19.4,
-        16.8,
-        14.3,
-        5.9
+        19.5,
+        15.7,
+        13.8,
+        5.6
       ],
       "absolutos": [
-        7,
-        21,
+        8,
+        25,
         4,
         1
       ]
@@ -1006,12 +1006,15 @@ window.dadosPD = {
     },
     "2026-12-09_2": {
       "labels": [
-        "CEVA"
+        "CEVA",
+        "AMERICA"
       ],
       "data": [
-        9.1
+        11.1,
+        7.7
       ],
       "absolutos": [
+        5,
         1
       ]
     },
@@ -2058,16 +2061,16 @@ window.dadosPD = {
     "2026-12-09_GERAL": {
       "labels": [
         [
-          "SEM JUSTIFICATIVA"
-        ],
-        [
-          "FALTA INJUSTIFICADA"
-        ],
-        [
           "FALTA JUSTIFICADA"
         ],
         [
+          "SEM JUSTIFICATIVA"
+        ],
+        [
           "FOLGA"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
         ],
         [
           "FÉRIAS"
@@ -2081,20 +2084,20 @@ window.dadosPD = {
       ],
       "data_abs": [
         13,
-        8,
-        8,
+        13,
+        9,
         8,
         4,
         3,
         1
       ],
       "data_cum": [
-        28.9,
-        46.7,
-        64.4,
-        82.2,
-        91.1,
-        97.8,
+        25.5,
+        51.0,
+        68.6,
+        84.3,
+        92.2,
+        98.0,
         100.0
       ]
     },
@@ -2134,18 +2137,18 @@ window.dadosPD = {
     "2026-12-09_2": {
       "labels": [
         [
-          "FOLGA"
+          "FALTA JUSTIFICADA"
         ],
         [
-          "FALTA JUSTIFICADA"
+          "FOLGA"
         ]
       ],
       "data_abs": [
-        3,
-        1
+        6,
+        4
       ],
       "data_cum": [
-        75.0,
+        60.0,
         100.0
       ]
     },
@@ -2199,8 +2202,8 @@ window.dadosPD = {
       ],
       "data_abs": [
         115,
-        71,
-        61,
+        72,
+        66,
         31,
         26
       ]
@@ -2253,7 +2256,7 @@ window.dadosPD = {
           4.5,
           9.4,
           14.0,
-          16.0,
+          15.4,
           null,
           null,
           null,
@@ -2332,7 +2335,7 @@ window.dadosPD = {
           1,
           40,
           22,
-          33,
+          38,
           null,
           null,
           null,
@@ -2372,8 +2375,8 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 69,
-      "taxa": 7.2
+      "faltas": 74,
+      "taxa": 7.4
     },
     {
       "turno": "1º Turno",
@@ -2384,7 +2387,7 @@ window.dadosPD = {
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 253,
+      "faltas": 258,
       "taxa": 8.8
     }
   ],
@@ -2435,19 +2438,24 @@ window.dadosPD = {
       "taxa": 4.7
     },
     {
+      "lider": "FABIANE ALVES",
+      "faltas": 6,
+      "taxa": 46.2
+    },
+    {
       "lider": "DIOGO GODINHO FIGUEIREDO",
       "faltas": 5,
       "taxa": 3.7
     },
     {
-      "lider": "FABIANE ALVES",
+      "lider": "GEOVANI PAULO PAULINO JUNIOR",
       "faltas": 5,
-      "taxa": 45.5
+      "taxa": 3.3
     },
     {
-      "lider": "GEOVANI PAULO PAULINO JUNIOR",
+      "lider": "EDMILSON BERTOLDO",
       "faltas": 4,
-      "taxa": 3.1
+      "taxa": 3.3
     },
     {
       "lider": "CLEITON MAGNO SILVA JUVENTINO",
@@ -2473,11 +2481,6 @@ window.dadosPD = {
       "lider": "GABRIELLY DA SILVA ALEXANDRIA",
       "faltas": 2,
       "taxa": 1.4
-    },
-    {
-      "lider": "EDMILSON BERTOLDO",
-      "faltas": 1,
-      "taxa": 1.0
     }
   ],
   "alertas_pendentes": [
