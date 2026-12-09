@@ -1,12 +1,12 @@
 window.dadosPD = {
-  "atualizado_em": "08/12/2026 23:00",
-  "taxa_abs": 8.1,
-  "total_faltas_mes": 220,
+  "atualizado_em": "09/12/2026 00:00",
+  "taxa_abs": 8.5,
+  "total_faltas_mes": 235,
   "deficit": 13,
   "fi_dias": 73,
   "fj_dias": 45,
   "ferias": 9,
-  "data_padrao_setor": "2026-12-08",
+  "data_padrao_setor": "2026-12-09",
   "resumo_diario_map": {
     "2026-12-01": {
       "taxa_abs": 7.2,
@@ -70,6 +70,14 @@ window.dadosPD = {
       "deficit": 3,
       "fi": 13,
       "fj": 6,
+      "ferias": 1
+    },
+    "2026-12-09": {
+      "taxa_abs": 27.8,
+      "faltas": 15,
+      "deficit": 1,
+      "fi": 0,
+      "fj": 0,
       "ferias": 1
     }
   },
@@ -400,6 +408,38 @@ window.dadosPD = {
       ],
       "absolutos": [
         22
+      ]
+    },
+    "2026-12-09_GERAL": {
+      "labels": [
+        "BOTICARIO"
+      ],
+      "data": [
+        27.8
+      ],
+      "absolutos": [
+        15
+      ]
+    },
+    "2026-12-09_1": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-12-09_2": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-12-09_3": {
+      "labels": [
+        "BOTICARIO"
+      ],
+      "data": [
+        27.8
+      ],
+      "absolutos": [
+        15
       ]
     }
   },
@@ -910,6 +950,44 @@ window.dadosPD = {
         5,
         13,
         4
+      ]
+    },
+    "2026-12-09_GERAL": {
+      "labels": [
+        "CEVA",
+        "AMERICA"
+      ],
+      "data": [
+        34.6,
+        31.6
+      ],
+      "absolutos": [
+        9,
+        6
+      ]
+    },
+    "2026-12-09_1": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-12-09_2": {
+      "labels": [],
+      "data": [],
+      "absolutos": []
+    },
+    "2026-12-09_3": {
+      "labels": [
+        "CEVA",
+        "AMERICA"
+      ],
+      "data": [
+        34.6,
+        31.6
+      ],
+      "absolutos": [
+        9,
+        6
       ]
     }
   },
@@ -1867,20 +1945,25 @@ window.dadosPD = {
           "DESLIGADO"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FÉRIAS"
         ]
       ],
       "data_abs": [
-        13,
+        11,
         6,
         4,
         3,
+        2,
         1
       ],
       "data_cum": [
-        48.1,
-        70.4,
-        85.2,
+        40.7,
+        63.0,
+        77.8,
+        88.9,
         96.3,
         100.0
       ]
@@ -1910,21 +1993,92 @@ window.dadosPD = {
           "DESLIGADO"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FÉRIAS"
         ]
       ],
       "data_abs": [
-        13,
+        11,
         6,
         4,
         3,
+        2,
         1
       ],
       "data_cum": [
-        48.1,
-        70.4,
-        85.2,
+        40.7,
+        63.0,
+        77.8,
+        88.9,
         96.3,
+        100.0
+      ]
+    },
+    "2026-12-09_GERAL": {
+      "labels": [
+        [
+          "SEM JUSTIFICATIVA"
+        ],
+        [
+          "DESLIGADO"
+        ],
+        [
+          "FÉRIAS"
+        ],
+        [
+          "SEM JUSTIFICATIVA"
+        ]
+      ],
+      "data_abs": [
+        13,
+        1,
+        1,
+        1
+      ],
+      "data_cum": [
+        81.2,
+        87.5,
+        93.8,
+        100.0
+      ]
+    },
+    "2026-12-09_1": {
+      "labels": [],
+      "data_abs": [],
+      "data_cum": []
+    },
+    "2026-12-09_2": {
+      "labels": [],
+      "data_abs": [],
+      "data_cum": []
+    },
+    "2026-12-09_3": {
+      "labels": [
+        [
+          "SEM JUSTIFICATIVA"
+        ],
+        [
+          "DESLIGADO"
+        ],
+        [
+          "FÉRIAS"
+        ],
+        [
+          "SEM JUSTIFICATIVA"
+        ]
+      ],
+      "data_abs": [
+        13,
+        1,
+        1,
+        1
+      ],
+      "data_cum": [
+        81.2,
+        87.5,
+        93.8,
         100.0
       ]
     }
@@ -1949,11 +2103,11 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        109,
+        107,
         63,
         53,
-        28,
-        22
+        29,
+        23
       ]
     }
   },
@@ -2004,7 +2158,7 @@ window.dadosPD = {
           4.5,
           9.4,
           14.0,
-          null,
+          27.8,
           null,
           null,
           null,
@@ -2083,7 +2237,7 @@ window.dadosPD = {
           1,
           40,
           22,
-          null,
+          15,
           null,
           null,
           null,
@@ -2118,8 +2272,8 @@ window.dadosPD = {
   "tabela_turnos": [
     {
       "turno": "3º Turno",
-      "faltas": 102,
-      "taxa": 10.6
+      "faltas": 117,
+      "taxa": 11.5
     },
     {
       "turno": "2º Turno",
@@ -2135,8 +2289,8 @@ window.dadosPD = {
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 220,
-      "taxa": 8.2
+      "faltas": 235,
+      "taxa": 8.6
     }
   ],
   "todos_lideres": [
@@ -2152,13 +2306,18 @@ window.dadosPD = {
     },
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
-      "faltas": 23,
-      "taxa": 13.8
+      "faltas": 29,
+      "taxa": 14.8
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
       "faltas": 20,
       "taxa": 14.5
+    },
+    {
+      "lider": "RICARDO EUGENIO LAURINDO",
+      "faltas": 18,
+      "taxa": 11.8
     },
     {
       "lider": "DIEGO CUNHA BOER",
@@ -2169,11 +2328,6 @@ window.dadosPD = {
       "lider": "WALLACE BORATO AGUIAR",
       "faltas": 14,
       "taxa": 5.8
-    },
-    {
-      "lider": "RICARDO EUGENIO LAURINDO",
-      "faltas": 10,
-      "taxa": 7.8
     },
     {
       "lider": "MARCIO VINICIO AMANCIO JUNIOR",
@@ -2201,6 +2355,11 @@ window.dadosPD = {
       "taxa": 3.1
     },
     {
+      "lider": "CLEITON MAGNO SILVA JUVENTINO",
+      "faltas": 3,
+      "taxa": 23.1
+    },
+    {
       "lider": "FLAVIO MARTINS RUFINO",
       "faltas": 3,
       "taxa": 2.3
@@ -2209,11 +2368,6 @@ window.dadosPD = {
       "lider": "MARCONDES DOS SANTOS",
       "faltas": 3,
       "taxa": 2.3
-    },
-    {
-      "lider": "CLEITON MAGNO SILVA JUVENTINO",
-      "faltas": 2,
-      "taxa": 18.2
     },
     {
       "lider": "MARIA GABRIELE SANTANA ALVES",
@@ -2231,23 +2385,5 @@ window.dadosPD = {
       "taxa": 0.8
     }
   ],
-  "alertas_pendentes": [
-    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
-    "<strong style='color:#ffffff;'>T1</strong>: EDSON SANTOS CAMPOS",
-    "<strong style='color:#ffffff;'>T1</strong>: GABRIELLY DA SILVA ALEXANDRIA",
-    "<strong style='color:#ffffff;'>T1</strong>: MARCIO VINICIO AMANCIO JUNIOR",
-    "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
-    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: EDMILSON BERTOLDO",
-    "<strong style='color:#ffffff;'>T2</strong>: FABIANE ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: FLAVIO MARTINS RUFINO",
-    "<strong style='color:#ffffff;'>T2</strong>: GEOVANI PAULO PAULINO JUNIOR",
-    "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
-    "<strong style='color:#ffffff;'>T2</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: RENAN ALVES REZENDE",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
-  ]
+  "alertas_pendentes": []
 };
