@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "09/12/2026 00:00",
+  "atualizado_em": "09/12/2026 01:01",
   "taxa_abs": 8.5,
   "total_faltas_mes": 235,
   "deficit": 13,
@@ -2385,5 +2385,11 @@ window.dadosPD = {
       "taxa": 0.8
     }
   ],
-  "alertas_pendentes": []
+  "alertas_pendentes": [
+    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
+    "<strong style='color:#ffffff;'>T3</strong>: DIEGO CUNHA BOER",
+    "<strong style='color:#ffffff;'>T3</strong>: JAQUELINE RODRIGUES DE CARVALHO",
+    "<strong style='color:#ffffff;'>T3</strong>: MARCONDES DOS SANTOS",
+    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
+  ]
 };
