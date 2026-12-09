@@ -1,9 +1,9 @@
 window.dadosPD = {
-  "atualizado_em": "09/12/2026 18:00",
+  "atualizado_em": "09/12/2026 19:01",
   "taxa_abs": 8.7,
-  "total_faltas_mes": 258,
+  "total_faltas_mes": 259,
   "deficit": 14,
-  "fi_dias": 79,
+  "fi_dias": 80,
   "fj_dias": 54,
   "ferias": 9,
   "data_padrao_setor": "2026-12-09",
@@ -73,10 +73,10 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-09": {
-      "taxa_abs": 15.4,
-      "faltas": 38,
+      "taxa_abs": 14.3,
+      "faltas": 39,
       "deficit": 3,
-      "fi": 8,
+      "fi": 9,
       "fj": 13,
       "ferias": 4
     }
@@ -415,10 +415,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        15.4
+        14.3
       ],
       "absolutos": [
-        38
+        39
       ]
     },
     "2026-12-09_1": {
@@ -437,10 +437,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        9.0
+        7.6
       ],
       "absolutos": [
-        6
+        7
       ]
     },
     "2026-12-09_3": {
@@ -972,13 +972,13 @@ window.dadosPD = {
         "PACTUAL"
       ],
       "data": [
-        19.5,
-        15.7,
-        13.8,
-        5.6
+        20.0,
+        15.0,
+        10.8,
+        4.3
       ],
       "absolutos": [
-        8,
+        9,
         25,
         4,
         1
@@ -1006,16 +1006,16 @@ window.dadosPD = {
     },
     "2026-12-09_2": {
       "labels": [
-        "CEVA",
-        "AMERICA"
+        "AMERICA",
+        "CEVA"
       ],
       "data": [
-        11.1,
-        7.7
+        11.8,
+        9.4
       ],
       "absolutos": [
-        5,
-        1
+        2,
+        5
       ]
     },
     "2026-12-09_3": {
@@ -2067,10 +2067,10 @@ window.dadosPD = {
           "SEM JUSTIFICATIVA"
         ],
         [
-          "FOLGA"
+          "FALTA INJUSTIFICADA"
         ],
         [
-          "FALTA INJUSTIFICADA"
+          "FOLGA"
         ],
         [
           "FÉRIAS"
@@ -2086,18 +2086,18 @@ window.dadosPD = {
         13,
         13,
         9,
-        8,
+        9,
         4,
         3,
         1
       ],
       "data_cum": [
-        25.5,
-        51.0,
-        68.6,
-        84.3,
-        92.2,
-        98.0,
+        25.0,
+        50.0,
+        67.3,
+        84.6,
+        92.3,
+        98.1,
         100.0
       ]
     },
@@ -2141,14 +2141,19 @@ window.dadosPD = {
         ],
         [
           "FOLGA"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
         ]
       ],
       "data_abs": [
         6,
-        4
+        4,
+        1
       ],
       "data_cum": [
-        60.0,
+        54.5,
+        90.9,
         100.0
       ]
     },
@@ -2201,7 +2206,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        115,
+        116,
         72,
         66,
         31,
@@ -2256,7 +2261,7 @@ window.dadosPD = {
           4.5,
           9.4,
           14.0,
-          15.4,
+          14.3,
           null,
           null,
           null,
@@ -2335,7 +2340,7 @@ window.dadosPD = {
           1,
           40,
           22,
-          38,
+          39,
           null,
           null,
           null,
@@ -2375,8 +2380,8 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 74,
-      "taxa": 7.4
+      "faltas": 75,
+      "taxa": 7.3
     },
     {
       "turno": "1º Turno",
@@ -2387,7 +2392,7 @@ window.dadosPD = {
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 258,
+      "faltas": 259,
       "taxa": 8.8
     }
   ],
@@ -2458,14 +2463,14 @@ window.dadosPD = {
       "taxa": 3.3
     },
     {
+      "lider": "FLAVIO MARTINS RUFINO",
+      "faltas": 4,
+      "taxa": 2.5
+    },
+    {
       "lider": "CLEITON MAGNO SILVA JUVENTINO",
       "faltas": 3,
       "taxa": 23.1
-    },
-    {
-      "lider": "FLAVIO MARTINS RUFINO",
-      "faltas": 3,
-      "taxa": 2.3
     },
     {
       "lider": "MARCONDES DOS SANTOS",
@@ -2487,7 +2492,6 @@ window.dadosPD = {
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: FLAVIO MARTINS RUFINO",
     "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T3</strong>: DIEGO CUNHA BOER",
