@@ -1,6 +1,6 @@
 window.dadosDashboard = {
-  "atualizado_em": "09/12/2026 12:28",
-  "total_tus": 39,
+  "atualizado_em": "09/12/2026 13:03",
+  "total_tus": 43,
   "caixas_total_mes": 113293,
   "caixas_ln_mes": 64999,
   "caixas_gv_mes": 48294,
@@ -1341,13 +1341,13 @@ window.dadosDashboard = {
   "pecas_pendentes": 128231,
   "pecas_ln_pend": 68849,
   "pecas_gv_pend": 59382,
-  "carretas_pendentes": 2,
+  "carretas_pendentes": 6,
   "progresso_pct": 81,
   "atendimentos_em_andamento": [
-    "MGI"
+    "MGI",
+    "MGC"
   ],
   "alertas_atraso": [
-    "Atraso em MGC",
     "Atraso em SPI"
   ],
   "proxima_carteira": {
@@ -1359,7 +1359,7 @@ window.dadosDashboard = {
   "proxima_estojo": null,
   "pendencias_por_canal": {
     "varejo": 0,
-    "carteira": 2,
+    "carteira": 6,
     "estojo": 0,
     "outras": 0
   },
