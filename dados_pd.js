@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "09/12/2026 22:01",
+  "atualizado_em": "09/12/2026 23:01",
   "taxa_abs": 8.6,
   "total_faltas_mes": 262,
   "deficit": 14,
@@ -73,7 +73,7 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-09": {
-      "taxa_abs": 13.1,
+      "taxa_abs": 12.8,
       "faltas": 42,
       "deficit": 4,
       "fi": 10,
@@ -415,7 +415,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        13.1
+        12.8
       ],
       "absolutos": [
         42
@@ -437,7 +437,7 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        7.1
+        6.7
       ],
       "absolutos": [
         10
@@ -972,10 +972,10 @@ window.dadosPD = {
         "PACTUAL"
       ],
       "data": [
-        19.2,
-        13.5,
-        9.8,
-        5.7
+        18.5,
+        13.3,
+        9.1,
+        5.6
       ],
       "absolutos": [
         10,
@@ -1011,9 +1011,9 @@ window.dadosPD = {
         "PACTUAL"
       ],
       "data": [
-        12.5,
-        7.7,
-        5.0
+        11.5,
+        7.4,
+        4.8
       ],
       "absolutos": [
         3,
@@ -2269,7 +2269,7 @@ window.dadosPD = {
           4.5,
           9.4,
           14.0,
-          13.1,
+          12.8,
           null,
           null,
           null,
@@ -2408,7 +2408,7 @@ window.dadosPD = {
     {
       "lider": "LUIS PAULO REIS",
       "faltas": 51,
-      "taxa": 12.9
+      "taxa": 12.6
     },
     {
       "lider": "JAQUELINE RODRIGUES DE CARVALHO",
