@@ -1,7 +1,7 @@
 window.dadosPD = {
-  "atualizado_em": "10/12/2026 09:00",
-  "taxa_abs": 8.6,
-  "total_faltas_mes": 284,
+  "atualizado_em": "10/12/2026 10:00",
+  "taxa_abs": 8.7,
+  "total_faltas_mes": 285,
   "deficit": 15,
   "fi_dias": 89,
   "fj_dias": 57,
@@ -81,10 +81,10 @@ window.dadosPD = {
       "ferias": 4
     },
     "2026-12-10": {
-      "taxa_abs": 9.0,
-      "faltas": 22,
+      "taxa_abs": 9.4,
+      "faltas": 23,
       "deficit": 2,
-      "fi": 17,
+      "fi": 18,
       "fj": 2,
       "ferias": 3
     }
@@ -467,10 +467,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        9.0
+        9.4
       ],
       "absolutos": [
-        22
+        23
       ]
     },
     "2026-12-10_1": {
@@ -478,10 +478,10 @@ window.dadosPD = {
         "BOTICARIO"
       ],
       "data": [
-        8.0
+        9.1
       ],
       "absolutos": [
-        7
+        8
       ]
     },
     "2026-12-10_2": {
@@ -1085,20 +1085,20 @@ window.dadosPD = {
       "labels": [
         "PACTUAL",
         "AMERICA",
-        "CEVA",
-        "MEET"
+        "MEET",
+        "CEVA"
       ],
       "data": [
         20.7,
         15.0,
-        5.8,
-        5.1
+        7.7,
+        5.8
       ],
       "absolutos": [
         6,
         6,
-        8,
-        2
+        3,
+        8
       ]
     },
     "2026-12-10_1": {
@@ -1109,12 +1109,12 @@ window.dadosPD = {
       ],
       "data": [
         37.5,
-        7.7,
+        15.4,
         5.0
       ],
       "absolutos": [
         3,
-        1,
+        2,
         3
       ]
     },
@@ -2343,7 +2343,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        17,
+        18,
         9,
         3,
         2,
@@ -2351,10 +2351,10 @@ window.dadosPD = {
         1
       ],
       "data_cum": [
-        50.0,
-        76.5,
-        85.3,
-        91.2,
+        51.4,
+        77.1,
+        85.7,
+        91.4,
         97.1,
         100.0
       ]
@@ -2375,15 +2375,15 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        5,
+        6,
         4,
         2,
         2
       ],
       "data_cum": [
-        38.5,
-        69.2,
-        84.6,
+        42.9,
+        71.4,
+        85.7,
         100.0
       ]
     },
@@ -2446,7 +2446,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        132,
+        133,
         83,
         69,
         34,
@@ -2502,7 +2502,7 @@ window.dadosPD = {
           9.4,
           14.0,
           12.8,
-          9.0,
+          9.4,
           null,
           null,
           null,
@@ -2581,7 +2581,7 @@ window.dadosPD = {
           40,
           22,
           42,
-          22,
+          23,
           null,
           null,
           null,
@@ -2625,15 +2625,15 @@ window.dadosPD = {
     },
     {
       "turno": "1º Turno",
-      "faltas": 74,
-      "taxa": 7.2
+      "faltas": 75,
+      "taxa": 7.3
     }
   ],
   "todos_setores": [
     {
       "setor": "BOTICARIO",
-      "faltas": 284,
-      "taxa": 8.7
+      "faltas": 285,
+      "taxa": 8.8
     }
   ],
   "todos_lideres": [
@@ -2654,8 +2654,8 @@ window.dadosPD = {
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
-      "faltas": 27,
-      "taxa": 14.6
+      "faltas": 28,
+      "taxa": 15.1
     },
     {
       "lider": "WALLACE BORATO AGUIAR",
