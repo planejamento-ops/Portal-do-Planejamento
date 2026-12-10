@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "10/12/2026 04:12",
-  "progresso_geral_pct": 42,
-  "total_cxs_geral": 51956,
+  "atualizado_em": "10/12/2026 04:46",
+  "progresso_geral_pct": 40,
+  "total_cxs_geral": 53396,
   "total_loaded_cxs_geral": 21883,
-  "total_pending_cxs_geral": 30073,
+  "total_pending_cxs_geral": 31513,
   "cards_atendimentos": {
     "CARTEIRA": {
       "SPC": {
@@ -45,15 +45,15 @@ window.dadosFechamento = {
     },
     "VAREJO": {
       "SP": {
-        "total_cxs": 6993,
+        "total_cxs": 8433,
         "loaded_cxs": 680,
         "rampa_cxs": 378,
-        "pending_cxs": 5935,
+        "pending_cxs": 7375,
         "finalizadas_gv_cx": 240,
         "finalizadas_fr_cx": 818,
-        "pendentes_gv_cx": 188,
-        "pendentes_fr_cx": 5747,
-        "pct": 15,
+        "pendentes_gv_cx": 247,
+        "pendentes_fr_cx": 7128,
+        "pct": 12,
         "status_atend": "EM ANDAMENTO"
       }
     }
@@ -484,6 +484,58 @@ window.dadosFechamento = {
       "caixas_carregadas": 0,
       "caixas_rampa": 0,
       "caixas_pendentes_sap": 446,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
+      "carreta": "Carreta 41",
+      "tu": "610000013978",
+      "total_caixas": 431,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 431,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
+      "carreta": "Carreta 41",
+      "tu": "610000013979",
+      "total_caixas": 364,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 364,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
+      "carreta": "Carreta 41",
+      "tu": "610000013980",
+      "total_caixas": 284,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 284,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
+      "carreta": "Carreta 41",
+      "tu": "610000014002",
+      "total_caixas": 361,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 361,
       "caixas_processadas": 0,
       "pct": 0,
       "status": "PENDENTE"
