@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "10/12/2026 02:05",
+  "atualizado_em": "10/12/2026 03:01",
   "taxa_abs": 8.6,
   "total_faltas_mes": 277,
   "deficit": 14,
   "fi_dias": 86,
-  "fj_dias": 55,
+  "fj_dias": 56,
   "ferias": 9,
   "data_padrao_setor": "2026-12-10",
   "resumo_diario_map": {
@@ -44,8 +44,8 @@ window.dadosPD = {
       "taxa_abs": 6.6,
       "faltas": 31,
       "deficit": 7,
-      "fi": 18,
-      "fj": 5,
+      "fi": 17,
+      "fj": 6,
       "ferias": 2
     },
     "2026-12-06": {
@@ -1747,22 +1747,27 @@ window.dadosPD = {
         ],
         [
           "SEM JUSTIFICATIVA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        18,
+        17,
         9,
         7,
         5,
         2,
         1,
+        1,
         1
       ],
       "data_cum": [
-        41.9,
-        62.8,
-        79.1,
-        90.7,
+        39.5,
+        60.5,
+        76.7,
+        88.4,
+        93.0,
         95.3,
         97.7,
         100.0
@@ -1850,19 +1855,24 @@ window.dadosPD = {
         ],
         [
           "FALTA JUSTIFICADA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        10,
+        9,
         6,
         2,
         2,
+        1,
         1
       ],
       "data_cum": [
-        47.6,
-        76.2,
-        85.7,
+        42.9,
+        71.4,
+        81.0,
+        90.5,
         95.2,
         100.0
       ]
@@ -2380,7 +2390,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        129,
+        128,
         79,
         69,
         32,
@@ -2663,7 +2673,6 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
-    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
   ]
