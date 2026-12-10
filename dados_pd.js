@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "10/12/2026 11:00",
+  "atualizado_em": "10/12/2026 17:37",
   "taxa_abs": 8.7,
-  "total_faltas_mes": 285,
-  "deficit": 15,
-  "fi_dias": 89,
-  "fj_dias": 57,
+  "total_faltas_mes": 305,
+  "deficit": 19,
+  "fi_dias": 92,
+  "fj_dias": 58,
   "ferias": 9,
   "data_padrao_setor": "2026-12-10",
   "resumo_diario_map": {
@@ -73,7 +73,7 @@ window.dadosPD = {
       "ferias": 1
     },
     "2026-12-09": {
-      "taxa_abs": 12.8,
+      "taxa_abs": 12.7,
       "faltas": 42,
       "deficit": 4,
       "fi": 9,
@@ -81,12 +81,12 @@ window.dadosPD = {
       "ferias": 4
     },
     "2026-12-10": {
-      "taxa_abs": 9.4,
-      "faltas": 23,
-      "deficit": 2,
-      "fi": 18,
-      "fj": 2,
-      "ferias": 3
+      "taxa_abs": 9.5,
+      "faltas": 43,
+      "deficit": 11,
+      "fi": 23,
+      "fj": 8,
+      "ferias": 4
     }
   },
   "grafico_setor_map": {
@@ -420,13 +420,16 @@ window.dadosPD = {
     },
     "2026-12-09_GERAL": {
       "labels": [
-        "BOTICARIO"
+        "BOTICARIO",
+        "BOTICÁRIO"
       ],
       "data": [
-        12.8
+        12.8,
+        0.0
       ],
       "absolutos": [
-        42
+        42,
+        0
       ]
     },
     "2026-12-09_1": {
@@ -442,13 +445,16 @@ window.dadosPD = {
     },
     "2026-12-09_2": {
       "labels": [
-        "BOTICARIO"
+        "BOTICARIO",
+        "BOTICÁRIO"
       ],
       "data": [
-        6.7
+        6.7,
+        0.0
       ],
       "absolutos": [
-        10
+        10,
+        0
       ]
     },
     "2026-12-09_3": {
@@ -464,40 +470,55 @@ window.dadosPD = {
     },
     "2026-12-10_GERAL": {
       "labels": [
+        "BOTICÁRIO",
         "BOTICARIO"
       ],
       "data": [
+        9.7,
         9.4
       ],
       "absolutos": [
+        20,
         23
       ]
     },
     "2026-12-10_1": {
       "labels": [
-        "BOTICARIO"
+        "BOTICARIO",
+        "BOTICÁRIO"
       ],
       "data": [
-        9.1
+        9.1,
+        6.2
       ],
       "absolutos": [
-        8
+        8,
+        4
       ]
     },
     "2026-12-10_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "BOTICÁRIO"
+      ],
+      "data": [
+        11.4
+      ],
+      "absolutos": [
+        16
+      ]
     },
     "2026-12-10_3": {
       "labels": [
-        "BOTICARIO"
+        "BOTICARIO",
+        "BOTICÁRIO"
       ],
       "data": [
-        9.6
+        9.6,
+        0.0
       ],
       "absolutos": [
-        15
+        15,
+        0
       ]
     }
   },
@@ -1020,7 +1041,7 @@ window.dadosPD = {
       "data": [
         18.5,
         13.3,
-        9.1,
+        8.9,
         5.6
       ],
       "absolutos": [
@@ -1083,22 +1104,22 @@ window.dadosPD = {
     },
     "2026-12-10_GERAL": {
       "labels": [
-        "PACTUAL",
         "AMERICA",
-        "MEET",
-        "CEVA"
+        "PACTUAL",
+        "CEVA",
+        "MEET"
       ],
       "data": [
-        20.7,
-        15.0,
-        7.7,
-        5.8
+        15.7,
+        15.4,
+        7.6,
+        6.1
       ],
       "absolutos": [
-        6,
-        6,
-        3,
-        8
+        11,
+        8,
+        20,
+        4
       ]
     },
     "2026-12-10_1": {
@@ -1108,20 +1129,35 @@ window.dadosPD = {
         "CEVA"
       ],
       "data": [
-        37.5,
-        15.4,
-        5.0
+        28.6,
+        7.7,
+        5.9
       ],
       "absolutos": [
-        3,
+        4,
         2,
-        3
+        6
       ]
     },
     "2026-12-10_2": {
-      "labels": [],
-      "data": [],
-      "absolutos": []
+      "labels": [
+        "AMERICA",
+        "CEVA",
+        "MEET",
+        "PACTUAL"
+      ],
+      "data": [
+        20.0,
+        10.7,
+        7.1,
+        5.9
+      ],
+      "absolutos": [
+        5,
+        9,
+        1,
+        1
+      ]
     },
     "2026-12-10_3": {
       "labels": [
@@ -1133,7 +1169,7 @@ window.dadosPD = {
       "data": [
         18.2,
         14.3,
-        6.6,
+        6.5,
         3.8
       ],
       "absolutos": [
@@ -2330,32 +2366,32 @@ window.dadosPD = {
           "FOLGA"
         ],
         [
-          "FÉRIAS"
-        ],
-        [
           "DESLIGADO"
         ],
         [
           "FALTA JUSTIFICADA"
         ],
         [
+          "FÉRIAS"
+        ],
+        [
           "SEM JUSTIFICATIVA"
         ]
       ],
       "data_abs": [
-        18,
-        9,
-        3,
-        2,
-        2,
+        23,
+        14,
+        11,
+        8,
+        4,
         1
       ],
       "data_cum": [
-        51.4,
-        77.1,
-        85.7,
-        91.4,
-        97.1,
+        37.7,
+        60.7,
+        78.7,
+        91.8,
+        98.4,
         100.0
       ]
     },
@@ -2372,25 +2408,53 @@ window.dadosPD = {
         ],
         [
           "FÉRIAS"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        6,
+        9,
         4,
         2,
-        2
+        2,
+        1
       ],
       "data_cum": [
-        42.9,
-        71.4,
-        85.7,
+        50.0,
+        72.2,
+        83.3,
+        94.4,
         100.0
       ]
     },
     "2026-12-10_2": {
-      "labels": [],
-      "data_abs": [],
-      "data_cum": []
+      "labels": [
+        [
+          "DESLIGADO"
+        ],
+        [
+          "FALTA JUSTIFICADA"
+        ],
+        [
+          "FOLGA"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
+        ]
+      ],
+      "data_abs": [
+        9,
+        5,
+        5,
+        2
+      ],
+      "data_cum": [
+        42.9,
+        66.7,
+        90.5,
+        100.0
+      ]
     },
     "2026-12-10_3": {
       "labels": [
@@ -2401,10 +2465,10 @@ window.dadosPD = {
           "FOLGA"
         ],
         [
-          "FALTA JUSTIFICADA"
+          "FÉRIAS"
         ],
         [
-          "FÉRIAS"
+          "FALTA JUSTIFICADA"
         ],
         [
           "SEM JUSTIFICATIVA"
@@ -2414,14 +2478,14 @@ window.dadosPD = {
         12,
         5,
         2,
-        1,
+        2,
         1
       ],
       "data_cum": [
-        57.1,
-        81.0,
-        90.5,
-        95.2,
+        54.5,
+        77.3,
+        86.4,
+        95.5,
         100.0
       ]
     }
@@ -2446,11 +2510,11 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        133,
-        83,
-        69,
-        34,
-        29
+        138,
+        88,
+        75,
+        43,
+        30
       ]
     }
   },
@@ -2501,8 +2565,8 @@ window.dadosPD = {
           4.5,
           9.4,
           14.0,
-          12.8,
-          9.4,
+          12.7,
+          9.5,
           null,
           null,
           null,
@@ -2581,7 +2645,7 @@ window.dadosPD = {
           40,
           22,
           42,
-          23,
+          43,
           null,
           null,
           null,
@@ -2620,13 +2684,13 @@ window.dadosPD = {
     },
     {
       "turno": "2º Turno",
-      "faltas": 78,
-      "taxa": 7.2
+      "faltas": 94,
+      "taxa": 7.7
     },
     {
       "turno": "1º Turno",
-      "faltas": 75,
-      "taxa": 7.3
+      "faltas": 79,
+      "taxa": 7.2
     }
   ],
   "todos_setores": [
@@ -2634,18 +2698,23 @@ window.dadosPD = {
       "setor": "BOTICARIO",
       "faltas": 285,
       "taxa": 8.8
+    },
+    {
+      "setor": "BOTICÁRIO",
+      "faltas": 20,
+      "taxa": 9.7
     }
   ],
   "todos_lideres": [
     {
+      "lider": "LUIS PAULO REIS",
+      "faltas": 61,
+      "taxa": 13.3
+    },
+    {
       "lider": "JAQUELINE RODRIGUES DE CARVALHO",
       "faltas": 59,
       "taxa": 14.3
-    },
-    {
-      "lider": "LUIS PAULO REIS",
-      "faltas": 51,
-      "taxa": 12.6
     },
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
@@ -2659,8 +2728,8 @@ window.dadosPD = {
     },
     {
       "lider": "WALLACE BORATO AGUIAR",
-      "faltas": 22,
-      "taxa": 7.3
+      "faltas": 25,
+      "taxa": 6.9
     },
     {
       "lider": "RICARDO EUGENIO LAURINDO",
@@ -2684,18 +2753,23 @@ window.dadosPD = {
     },
     {
       "lider": "RENAN ALVES REZENDE",
-      "faltas": 8,
-      "taxa": 4.7
-    },
-    {
-      "lider": "FABIANE ALVES",
-      "faltas": 6,
-      "taxa": 46.2
+      "faltas": 9,
+      "taxa": 4.8
     },
     {
       "lider": "GEOVANI PAULO PAULINO JUNIOR",
+      "faltas": 8,
+      "taxa": 4.6
+    },
+    {
+      "lider": "FABIANE ALVES",
+      "faltas": 7,
+      "taxa": 50.0
+    },
+    {
+      "lider": "FLAVIO MARTINS RUFINO",
       "faltas": 5,
-      "taxa": 3.3
+      "taxa": 2.8
     },
     {
       "lider": "CLEITON MAGNO SILVA JUVENTINO",
@@ -2705,22 +2779,17 @@ window.dadosPD = {
     {
       "lider": "EDMILSON BERTOLDO",
       "faltas": 4,
-      "taxa": 3.3
+      "taxa": 2.9
     },
     {
-      "lider": "FLAVIO MARTINS RUFINO",
+      "lider": "MARIA GABRIELE SANTANA ALVES",
       "faltas": 4,
-      "taxa": 2.5
+      "taxa": 4.1
     },
     {
       "lider": "MARCONDES DOS SANTOS",
       "faltas": 3,
       "taxa": 2.0
-    },
-    {
-      "lider": "MARIA GABRIELE SANTANA ALVES",
-      "faltas": 3,
-      "taxa": 3.6
     },
     {
       "lider": "GABRIELLY DA SILVA ALEXANDRIA",
@@ -2730,9 +2799,7 @@ window.dadosPD = {
   ],
   "alertas_pendentes": [
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
+    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
+    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
   ]
 };
