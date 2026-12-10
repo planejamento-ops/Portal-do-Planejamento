@@ -1,5 +1,5 @@
 window.dadosDemandaWMS = {
-  "atualizado_em": "10/12/2026 00:17",
+  "atualizado_em": "10/12/2026 00:50",
   "ondas": [
     {
       "onda_atual": "VAREJO",
