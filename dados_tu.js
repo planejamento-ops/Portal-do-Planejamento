@@ -1,6 +1,6 @@
 window.dadosDashboard = {
-  "atualizado_em": "10/12/2026 12:29",
-  "total_tus": 72,
+  "atualizado_em": "10/12/2026 13:03",
+  "total_tus": 73,
   "caixas_total_mes": 123928,
   "caixas_ln_mes": 71160,
   "caixas_gv_mes": 52768,
@@ -1342,7 +1342,7 @@ window.dadosDashboard = {
   "pecas_ln_pend": 0,
   "pecas_gv_pend": 0,
   "carretas_pendentes": 21,
-  "progresso_pct": 8,
+  "progresso_pct": 7,
   "atendimentos_em_andamento": [
     "SPI"
   ],
@@ -1358,7 +1358,7 @@ window.dadosDashboard = {
     "varejo": 0,
     "carteira": 21,
     "estojo": 0,
-    "outras": 2
+    "outras": 3
   },
   "perfis_geral": {
     "varejo_ln": {
