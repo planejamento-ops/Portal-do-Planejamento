@@ -245,6 +245,19 @@
         .pilar-text strong { color: #ffffff; display: block; font-size: 0.76rem; letter-spacing: 0.3px; }
         .rodape { opacity: 1; text-align: left; margin-top: 2px; }
         .rodape p { color: #ffffff; font-size: 0.72rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+
+        /* SUB-ABAS INTERNAS DO PD DIGITAL (ABSENTEÍSMO VS HORAS DISPONÍVEIS REAIS) */
+        .pd-sub-toggles { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .btn-pd-sub { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); color: #8a99ad; padding: 6px 16px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.25s ease; }
+        .btn-pd-sub .material-symbols-outlined { font-size: 16px; }
+        .btn-pd-sub:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; transform: translateY(-1px); }
+        .btn-pd-sub.active-abs { background: rgba(230, 67, 67, 0.16); color: #ff6b6b; border-color: rgba(230, 67, 67, 0.55); box-shadow: 0 0 12px rgba(230, 67, 67, 0.18); }
+        .btn-pd-sub.active-horas { background: rgba(0, 210, 255, 0.16); color: #00d2ff; border-color: rgba(0, 210, 255, 0.55); box-shadow: 0 0 12px rgba(0, 210, 255, 0.18); }
+        .btn-escopo-horas { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.12); color: #8a99ad; padding: 5px 12px; border-radius: 16px; font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+        .btn-escopo-horas:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+        .btn-escopo-horas.active { background: rgba(0, 176, 155, 0.18); color: #34d399; border-color: rgba(0, 176, 155, 0.55); box-shadow: 0 0 10px rgba(0, 176, 155, 0.15); }
+        .pd-sub-panel { display: none; flex-direction: column; gap: 16px; width: 100%; }
+        .pd-sub-panel.active { display: flex; }
     </style>
 </head>
 <body>
@@ -927,9 +940,17 @@
 
                 <!-- ABA 5: PD DIGITAL -->
                 <div id="tab-pd" class="tab-panel">
-                    <div class="tu-header">
+                    <div class="tu-header" style="flex-wrap: wrap; gap: 10px;">
                         <div class="tu-title-group">
-                            <h2><span class="material-symbols-outlined" style="color: #e64343;">group</span> Controle de Absenteísmo e Capacidade (PD Digital)</h2>
+                            <h2><span class="material-symbols-outlined" style="color: #e64343;">group</span> Controle de Absenteísmo e Horas Disponíveis (PD Digital)</h2>
+                        </div>
+                        <div class="pd-sub-toggles">
+                            <button class="btn-pd-sub active-abs" id="btn-pd-sub-abs" onclick="mudarSubAbaPD('ABS')">
+                                <span class="material-symbols-outlined">person_off</span> ABSENTEÍSMO
+                            </button>
+                            <button class="btn-pd-sub" id="btn-pd-sub-horas" onclick="mudarSubAbaPD('HORAS')">
+                                <span class="material-symbols-outlined">schedule</span> HORAS DISPONÍVEIS
+                            </button>
                         </div>
                         <div class="header-badges">
                             <span class="tu-status-badge" style="color: #e64343; border-color: rgba(230,67,67,0.35); background: rgba(230,67,67,0.1);">
@@ -948,6 +969,8 @@
                         </div>
                     </div>
 
+                    <!-- SUB-ABA 1: ABSENTEÍSMO -->
+                    <div id="pd-sub-absenteismo" class="pd-sub-panel active">
                     <!-- ========================================== -->
                     <!-- GRANDE BLOCO: VISÃO DIÁRIA                 -->
                     <!-- ========================================== -->
@@ -973,7 +996,7 @@
                                 </div>
                                 <div class="date-picker-wrapper" title="Selecione o Dia para o Gráfico de Setores" style="padding: 4px 10px; background: rgba(0, 210, 255, 0.08);">
                                     <span class="material-symbols-outlined" style="font-size: 16px; color: #00d2ff;">calendar_today</span>
-                                    <input type="date" id="filtro-data-setor" onchange="atualizarGraficoSetorDia()" style="font-size: 0.75rem;">
+                                    <input type="date" id="filtro-data-setor" onchange="const ih=document.getElementById('filtro-data-horas'); if(ih) ih.value=this.value; atualizarGraficoSetorDia();" style="font-size: 0.75rem;">
                                 </div>
                             </div>
                         </div>
@@ -1189,6 +1212,168 @@
                             </div>
                         </div>
                     </div> <!-- FIM BLOCO MENSAL -->
+                    </div> <!-- FIM SUB-ABA 1: ABSENTEÍSMO -->
+
+                    <!-- SUB-ABA 2: HORAS DISPONÍVEIS (100% BASE REAL PD DIGITAL) -->
+                    <div id="pd-sub-horas" class="pd-sub-panel">
+                        <!-- BLOCO DIÁRIO: HORAS REAIS APONTADAS NO PD -->
+                        <div style="background: rgba(15, 23, 42, 0.3); border: 1px solid rgba(0, 210, 255, 0.18); border-left: 4px solid #00d2ff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.03);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <h4 style="color: #ffffff; font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+                                    <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 24px;">schedule</span>
+                                    Horas Disponíveis na Operação (Base Real PD)
+                                    <small style="color: #00d2ff; font-size: 0.65rem; font-weight: 600; padding-left: 10px; border-left: 1px solid rgba(0,210,255,0.3); margin-left: 4px;">T1: 7,10h • T2: 6,98h • T3: 5,83h</small>
+                                </h4>
+
+                                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                    <div style="display: flex; gap: 6px; background: rgba(15, 23, 42, 0.5); padding: 3px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08);">
+                                        <button class="btn-escopo-horas active" id="btn-horas-direto" onclick="mudarEscopoHorasPD('DIRETO')">OPERAÇÃO DIRETA</button>
+                                        <button class="btn-escopo-horas" id="btn-horas-total" onclick="mudarEscopoHorasPD('TOTAL')">TODOS OS SETORES</button>
+                                    </div>
+                                    <div class="date-picker-wrapper" title="Filtrar por Turno" style="padding: 4px 10px; background: rgba(0, 210, 255, 0.08);">
+                                        <span class="material-symbols-outlined" style="font-size: 16px; color: #00d2ff;">schedule</span>
+                                        <select id="filtro-turno-horas" onchange="atualizarPainelHorasPD(true)" style="background: transparent; border: none; color: #ffffff; font-size: 0.75rem; font-weight: 700; outline: none; cursor: pointer;">
+                                            <option value="GERAL" style="background: #0f172a; color: #fff;">Todos os Turnos</option>
+                                            <option value="1" style="background: #0f172a; color: #fff;">1º Turno (7,10h)</option>
+                                            <option value="2" style="background: #0f172a; color: #fff;">2º Turno (6,98h)</option>
+                                            <option value="3" style="background: #0f172a; color: #fff;">3º Turno (5,83h)</option>
+                                        </select>
+                                    </div>
+                                    <div class="date-picker-wrapper" title="Selecione o Dia Operacional" style="padding: 4px 10px; background: rgba(0, 210, 255, 0.08);">
+                                        <span class="material-symbols-outlined" style="font-size: 16px; color: #00d2ff;">calendar_today</span>
+                                        <input type="date" id="filtro-data-horas" onchange="sincronizarDataHorasPD()" style="font-size: 0.75rem;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5 CARDS DIÁRIOS 100% REAIS -->
+                            <div class="tu-grid-main" style="grid-template-columns: repeat(5, 1fr);">
+                                <div class="tu-card card-cyan">
+                                    <span class="material-symbols-outlined icon">assignment_ind</span>
+                                    <div class="tu-info">
+                                        <span class="label">Horas Escaladas (PD)</span>
+                                        <h3 id="pd-h-esc-base">-- h</h3>
+                                        <small id="pd-sub-h-esc-base">-- colaboradores escalados</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-green card-progress" style="border-color: rgba(0, 176, 155, 0.45);">
+                                    <div class="card-progress-content">
+                                        <span class="material-symbols-outlined icon">check_circle</span>
+                                        <div class="tu-info">
+                                            <span class="label">Horas Disponíveis (Real)</span>
+                                            <h3 id="pd-h-disp">-- h</h3>
+                                            <small id="pd-sub-h-disp">--% de aproveitamento • -- presentes</small>
+                                        </div>
+                                    </div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill" id="bar-pd-horas-fill"></div></div>
+                                </div>
+                                <div class="tu-card card-red">
+                                    <span class="material-symbols-outlined icon">person_off</span>
+                                    <div class="tu-info">
+                                        <span class="label">Perda Total Absenteísmo</span>
+                                        <h3 id="pd-h-abs">-- h</h3>
+                                        <small id="pd-sub-h-abs">-- faltas na escala</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-yellow">
+                                    <span class="material-symbols-outlined icon">engineering</span>
+                                    <div class="tu-info">
+                                        <span class="label">Perda Injustificadas (FI)</span>
+                                        <h3 id="pd-h-fi">-- h</h3>
+                                        <small id="pd-sub-h-fi">-- faltas sem justificativa</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-purple">
+                                    <span class="material-symbols-outlined icon">fact_check</span>
+                                    <div class="tu-info">
+                                        <span class="label">Perda Justificadas (FJ)</span>
+                                        <h3 id="pd-h-fj">-- h</h3>
+                                        <small id="pd-sub-h-fj">-- atestados • Férias/Folga: --h</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GRÁFICOS POR SETOR E DISTRIBUIÇÃO -->
+                            <div class="tu-details-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
+                                <div class="tu-detail-box" style="display:flex; flex-direction:column; height: 280px; border-color: rgba(0, 210, 255, 0.15);">
+                                    <h4><span class="material-symbols-outlined">bar_chart</span> Horas Disponíveis vs. Horas Perdidas por Setor (h)</h4>
+                                    <div style="flex:1; position:relative;"><canvas id="chartHorasSetor"></canvas></div>
+                                </div>
+                                <div class="tu-detail-box" style="display:flex; flex-direction:column; height: 280px; overflow: hidden; border-color: rgba(0, 210, 255, 0.15);">
+                                    <h4><span class="material-symbols-outlined">donut_large</span> Composição das Horas Escaladas (Dia)</h4>
+                                    <div style="flex:1; position:relative; min-height: 0;"><canvas id="chartCapacidadeSetor"></canvas></div>
+                                </div>
+                            </div>
+
+                            <!-- TABELA EXECUTIVA POR SETOR (BASE REAL) -->
+                            <div>
+                                <table class="tabela-demanda" style="margin-bottom: 0;">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align: left; padding-left: 16px; width: 22%;">SETOR OPERACIONAL</th>
+                                            <th style="width: 11%;">HC ESCALADO</th>
+                                            <th style="width: 11%;">HC PRESENTE</th>
+                                            <th style="width: 12%;">HORAS ESCALADAS</th>
+                                            <th style="width: 11%;">PERDA FI (h)</th>
+                                            <th style="width: 11%;">PERDA FJ (h)</th>
+                                            <th style="width: 12%;">HORAS DISPONÍVEIS</th>
+                                            <th style="width: 10%;">% APROVEIT.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-pd-horas-areas">
+                                        <tr><td colspan="8" style="text-align:center; padding: 18px; color: #a0aab5;">Carregando horas reais do PD Digital...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- BLOCO MENSAL: ACUMULADO E EVOLUÇÃO DIÁRIA DE HORAS REAIS -->
+                        <div style="background: rgba(15, 23, 42, 0.3); border: 1px solid rgba(246, 185, 59, 0.18); border-left: 4px solid #f6b93b; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 20px rgba(246, 185, 59, 0.02);">
+                            <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0;">
+                                <span class="material-symbols-outlined" style="color: #f6b93b; font-size: 22px;">date_range</span>
+                                Acumulado &amp; Evolução Diária de Horas no Mês (Base Real PD)
+                            </h4>
+
+                            <div class="tu-grid-main" style="grid-template-columns: repeat(4, 1fr);">
+                                <div class="tu-card card-cyan">
+                                    <span class="material-symbols-outlined icon">calendar_month</span>
+                                    <div class="tu-info">
+                                        <span class="label">Horas Escaladas (Mês)</span>
+                                        <h3 id="pd-mes-h-esc">-- h</h3>
+                                        <small id="pd-mes-sub-esc">Acumulado apontado no mês</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-green">
+                                    <span class="material-symbols-outlined icon">bolt</span>
+                                    <div class="tu-info">
+                                        <span class="label">Horas Disponíveis (Mês)</span>
+                                        <h3 id="pd-mes-h-disp">-- h</h3>
+                                        <small id="pd-mes-sub-disp">--% de aproveitamento médio</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-red">
+                                    <span class="material-symbols-outlined icon">trending_down</span>
+                                    <div class="tu-info">
+                                        <span class="label">Horas Perdidas Faltas (Mês)</span>
+                                        <h3 id="pd-mes-h-abs">-- h</h3>
+                                        <small id="pd-mes-sub-abs">FI: --h | FJ: --h</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-purple">
+                                    <span class="material-symbols-outlined icon">flight_takeoff</span>
+                                    <div class="tu-info">
+                                        <span class="label">Férias / Folgas / BH (Mês)</span>
+                                        <h3 id="pd-mes-h-folga">-- h</h3>
+                                        <small id="pd-mes-sub-folga">Fora da base escalada</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tu-detail-box" style="display:flex; flex-direction:column; height: 270px; border-color: rgba(246, 185, 59, 0.15);">
+                                <div style="flex:1; position:relative;"><canvas id="chartHorasDiario"></canvas></div>
+                            </div>
+                        </div>
+                    </div> <!-- FIM SUB-ABA 2: HORAS DISPONÍVEIS -->
                 </div>
 
             </div>
@@ -1273,7 +1458,7 @@
                                 let sufixo = '%';
                                 if (chart.canvas.id === 'chartPdDiario' && pdVisaoDiarioAtual === 'ABS') sufixo = ''; 
                                 else if (chart.canvas.id && (chart.canvas.id.includes('chartCaixas') || chart.canvas.id.includes('chartPecas') || chart.canvas.id.includes('chartPdPareto'))) sufixo = '';
-                                else if (chart.canvas.id === 'chartHorasSetor' || chart.canvas.id === 'chartCapacidadeSetor') return; 
+                                else if (chart.canvas.id === 'chartHorasSetor' || chart.canvas.id === 'chartCapacidadeSetor' || chart.canvas.id === 'chartHorasDiario') return; 
 
                                 ctx.fillStyle = '#ffffff'; 
                                 ctx.font = 'bold 12px "Plus Jakarta Sans"';
@@ -1931,18 +2116,328 @@
             }
         }
 
+        let pdSubAbaAtual = 'ABS';
+        let pdEscopoHorasAtual = 'DIRETO';
+
+        function formatarHorasBR(val) {
+            if (val === null || val === undefined || isNaN(val)) return '0,0';
+            return Number(val).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        }
+
+        function mudarSubAbaPD(subAba) {
+            pdSubAbaAtual = subAba;
+            const painelAbs = document.getElementById('pd-sub-absenteismo');
+            const painelHoras = document.getElementById('pd-sub-horas');
+            const btnAbs = document.getElementById('btn-pd-sub-abs');
+            const btnHoras = document.getElementById('btn-pd-sub-horas');
+
+            if (subAba === 'HORAS') {
+                if (painelAbs) painelAbs.classList.remove('active');
+                if (painelHoras) painelHoras.classList.add('active');
+                if (btnAbs) btnAbs.classList.remove('active-abs');
+                if (btnHoras) btnHoras.classList.add('active-horas');
+
+                const inAbs = document.getElementById('filtro-data-setor');
+                const inHor = document.getElementById('filtro-data-horas');
+                if (inHor && !inHor.value && inAbs && inAbs.value) inHor.value = inAbs.value;
+                atualizarPainelHorasPD(true);
+            } else {
+                if (painelHoras) painelHoras.classList.remove('active');
+                if (painelAbs) painelAbs.classList.add('active');
+                if (btnHoras) btnHoras.classList.remove('active-horas');
+                if (btnAbs) btnAbs.classList.add('active-abs');
+                atualizarGraficoSetorDia();
+                mudarVisaoGraficoDiario(pdVisaoDiarioAtual);
+            }
+        }
+
+        function mudarEscopoHorasPD(escopo) {
+            pdEscopoHorasAtual = escopo;
+            const btnDir = document.getElementById('btn-horas-direto');
+            const btnTot = document.getElementById('btn-horas-total');
+            if (btnDir) btnDir.classList.toggle('active', escopo === 'DIRETO');
+            if (btnTot) btnTot.classList.toggle('active', escopo === 'TOTAL');
+            atualizarPainelHorasPD(true);
+        }
+
+        function sincronizarDataHorasPD() {
+            const inHor = document.getElementById('filtro-data-horas');
+            const inAbs = document.getElementById('filtro-data-setor');
+            if (inHor && inAbs && inHor.value) inAbs.value = inHor.value;
+            atualizarPainelHorasPD(false);
+        }
+
+        function normalizarBlocoHorasReal(rawBloco) {
+            if (!rawBloco || !rawBloco.resumo) return null;
+            const r = rawBloco.resumo;
+            // Suporta nativamente horas_reais_map e também converte caso exista um dados_pd.js da versão anterior
+            const hDisp = Number(r.h_disp || 0);
+            const hFi = Number(r.h_fi || 0);
+            const hFj = Number(r.h_fj || 0);
+            const hAbs = Number(r.h_abs !== undefined ? r.h_abs : (hFi + hFj));
+            const hEscalada = Number(r.h_escalada !== undefined ? r.h_escalada : (hDisp + hAbs));
+            const hcPres = Number(r.hc_pres || 0);
+            const hcFi = Number(r.hc_fi || 0);
+            const hcFj = Number(r.hc_fj || 0);
+            const hcAbs = Number(r.hc_abs !== undefined ? r.hc_abs : (hcFi + hcFj));
+            const hcEscalado = Number(r.hc_escalado !== undefined ? r.hc_escalado : (hcPres + hcAbs));
+            const hEsc = Number(r.h_esc || 0);
+            const hcEsc = Number(r.hc_esc || 0);
+            const pctDisp = hEscalada > 0 ? Number(((hDisp / hEscalada) * 100).toFixed(1)) : 0;
+
+            const areas = (rawBloco.areas || []).map(a => {
+                const aDisp = Number(a.h_disp || 0);
+                const aFi = Number(a.h_fi || 0);
+                const aFj = Number(a.h_fj || 0);
+                const aAbs = Number(a.h_abs !== undefined ? a.h_abs : (aFi + aFj));
+                const aEscalada = Number(a.h_escalada !== undefined ? a.h_escalada : (aDisp + aAbs));
+                const aHcPres = Number(a.hc_pres || 0);
+                const aHcAbs = Number(a.hc_abs || 0);
+                const aHcEscalado = Number(a.hc_escalado !== undefined ? a.hc_escalado : (aHcPres + aHcAbs));
+                const aPct = aEscalada > 0 ? Number(((aDisp / aEscalada) * 100).toFixed(1)) : 0;
+                return {
+                    area: a.area,
+                    hc_escalado: aHcEscalado,
+                    hc_pres: aHcPres,
+                    h_escalada: aEscalada,
+                    h_disp: aDisp,
+                    h_fi: aFi,
+                    h_fj: aFj,
+                    h_abs: aAbs,
+                    pct_disp: aPct
+                };
+            }).filter(a => a.hc_escalado > 0);
+
+            return {
+                resumo: {
+                    hc_escalado: hcEscalado, hc_pres: hcPres, hc_fi: hcFi, hc_fj: hcFj,
+                    hc_abs: hcAbs, hc_esc: hcEsc, h_escalada: hEscalada, h_disp: hDisp,
+                    h_fi: hFi, h_fj: hFj, h_abs: hAbs, h_esc: hEsc, pct_disp: pctDisp
+                },
+                areas: areas
+            };
+        }
+
+        function atualizarPainelHorasPD(redesenharEvolucao = false) {
+            if (typeof dadosPD === 'undefined') return;
+            const inHor = document.getElementById('filtro-data-horas');
+            const selTurno = document.getElementById('filtro-turno-horas');
+            const dataSel = inHor ? inHor.value : '';
+            const turnoSel = selTurno ? selTurno.value : 'GERAL';
+            const chaveEscopoTurno = `${pdEscopoHorasAtual}_${turnoSel}`;
+            const chaveDia = `${dataSel}_${chaveEscopoTurno}`;
+
+            const mapaFonte = dadosPD.horas_reais_map || dadosPD.capacidade_horas_map || {};
+            const bloco = normalizarBlocoHorasReal(mapaFonte[chaveDia]);
+
+            if (!bloco || bloco.resumo.hc_escalado === 0) {
+                setTextoSeguro('pd-h-esc-base', '-- h');
+                setTextoSeguro('pd-sub-h-esc-base', 'Sem apontamentos no filtro selecionado');
+                setTextoSeguro('pd-h-disp', '-- h');
+                setTextoSeguro('pd-sub-h-disp', '--% de aproveitamento');
+                setEstiloSeguro('bar-pd-horas-fill', 'width', '0%');
+                setTextoSeguro('pd-h-abs', '-- h');
+                setTextoSeguro('pd-sub-h-abs', '--');
+                setTextoSeguro('pd-h-fi', '-- h');
+                setTextoSeguro('pd-sub-h-fi', '--');
+                setTextoSeguro('pd-h-fj', '-- h');
+                setTextoSeguro('pd-sub-h-fj', '--');
+                setHtmlSeguro('tbody-pd-horas-areas', `<tr><td colspan="8" style="text-align:center; padding: 18px; color: #a0aab5;">Nenhum colaborador apontado no PD Digital para esta data/turno.</td></tr>`);
+                if (chartHorasSetor) chartHorasSetor.destroy();
+                if (chartCapacidadeSetor) chartCapacidadeSetor.destroy();
+            } else {
+                const r = bloco.resumo;
+                const pctPerda = (100 - r.pct_disp).toFixed(1);
+
+                setTextoSeguro('pd-h-esc-base', `${formatarHorasBR(r.h_escalada)} h`);
+                setTextoSeguro('pd-sub-h-esc-base', `${formatarNumeroInteiro(r.hc_escalado)} colaboradores escalados no PD`);
+
+                setTextoSeguro('pd-h-disp', `${formatarHorasBR(r.h_disp)} h`);
+                setTextoSeguro('pd-sub-h-disp', `${r.pct_disp}% das horas escaladas • ${formatarNumeroInteiro(r.hc_pres)} presentes`);
+                setEstiloSeguro('bar-pd-horas-fill', 'width', `${Math.min(100, Math.max(0, r.pct_disp))}%`);
+
+                setTextoSeguro('pd-h-abs', r.h_abs > 0 ? `-${formatarHorasBR(r.h_abs)} h` : '0,0 h');
+                setTextoSeguro('pd-sub-h-abs', `${formatarNumeroInteiro(r.hc_abs)} faltas (${pctPerda}% das horas)`);
+
+                setTextoSeguro('pd-h-fi', r.h_fi > 0 ? `-${formatarHorasBR(r.h_fi)} h` : '0,0 h');
+                setTextoSeguro('pd-sub-h-fi', `${formatarNumeroInteiro(r.hc_fi)} faltas sem justificativa`);
+
+                setTextoSeguro('pd-h-fj', r.h_fj > 0 ? `-${formatarHorasBR(r.h_fj)} h` : '0,0 h');
+                setTextoSeguro('pd-sub-h-fj', `${formatarNumeroInteiro(r.hc_fj)} FJ • Férias/Folga: ${formatarHorasBR(r.h_esc)}h (${r.hc_esc})`);
+
+                const areas = bloco.areas || [];
+                let htmlRows = '';
+                areas.forEach(a => {
+                    const corPct = a.pct_disp >= 95 ? '#34d399' : (a.pct_disp >= 90 ? '#00d2ff' : '#fbbf24');
+                    htmlRows += `
+                        <tr style="background: rgba(15, 23, 42, 0.45); color: #ffffff;">
+                            <td style="font-weight: 800; color: #ffffff;">${a.area}</td>
+                            <td style="color: #cbd5e1; font-weight: 700;">${formatarNumeroInteiro(a.hc_escalado)}</td>
+                            <td style="color: #34d399; font-weight: 800;">${formatarNumeroInteiro(a.hc_pres)}</td>
+                            <td style="color: #00d2ff; font-weight: 700;">${formatarHorasBR(a.h_escalada)} h</td>
+                            <td style="color: ${a.h_fi > 0 ? '#fbbf24' : '#64748b'}; font-weight: 700;">${a.h_fi > 0 ? '-' + formatarHorasBR(a.h_fi) + ' h' : '0,0 h'}</td>
+                            <td style="color: ${a.h_fj > 0 ? '#c084fc' : '#64748b'}; font-weight: 700;">${a.h_fj > 0 ? '-' + formatarHorasBR(a.h_fj) + ' h' : '0,0 h'}</td>
+                            <td style="color: #34d399; font-weight: 800;">${formatarHorasBR(a.h_disp)} h</td>
+                            <td><span style="color: ${corPct}; font-weight: 800;">${a.pct_disp}%</span></td>
+                        </tr>`;
+                });
+
+                htmlRows += `
+                    <tr class="row-total">
+                        <td style="text-align: left; padding-left: 16px;">TOTAL APONTADO (${pdEscopoHorasAtual === 'DIRETO' ? 'OPERAÇÃO DIRETA' : 'TODOS OS SETORES'})</td>
+                        <td>${formatarNumeroInteiro(r.hc_escalado)}</td>
+                        <td style="color: #6ee7b7;">${formatarNumeroInteiro(r.hc_pres)}</td>
+                        <td>${formatarHorasBR(r.h_escalada)} h</td>
+                        <td style="color: #fde68a;">${r.h_fi > 0 ? '-' + formatarHorasBR(r.h_fi) + ' h' : '0,0 h'}</td>
+                        <td style="color: #e9d5ff;">${r.h_fj > 0 ? '-' + formatarHorasBR(r.h_fj) + ' h' : '0,0 h'}</td>
+                        <td style="color: #6ee7b7;">${formatarHorasBR(r.h_disp)} h</td>
+                        <td style="color: #ffffff;">${r.pct_disp}%</td>
+                    </tr>`;
+                setHtmlSeguro('tbody-pd-horas-areas', htmlRows);
+
+                // Gráfico 1: Horas Disponíveis vs Horas Perdidas por Setor
+                const elHS = document.getElementById('chartHorasSetor');
+                if (elHS) {
+                    if (chartHorasSetor) chartHorasSetor.destroy();
+                    chartHorasSetor = new Chart(elHS.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: areas.map(a => a.area),
+                            datasets: [
+                                {
+                                    label: 'Horas Disponíveis (h)',
+                                    data: areas.map(a => a.h_disp),
+                                    backgroundColor: 'rgba(0, 176, 155, 0.8)',
+                                    borderColor: 'rgba(52, 211, 153, 1)',
+                                    borderWidth: 1,
+                                    borderRadius: 4
+                                },
+                                {
+                                    label: 'Perda Absenteísmo (h)',
+                                    data: areas.map(a => a.h_abs),
+                                    backgroundColor: 'rgba(230, 67, 67, 0.8)',
+                                    borderColor: 'rgba(230, 67, 67, 1)',
+                                    borderWidth: 1,
+                                    borderRadius: 4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'top', labels: { color: '#cbd5e1', font: { size: 11 }, boxWidth: 12 } },
+                                tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatarHorasBR(c.raw)} h` } }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0aab5', font: { size: 10 } } },
+                                x: { grid: { display: false }, ticks: { color: '#ffffff', font: { size: 10, weight: 'bold' } } }
+                            }
+                        }
+                    });
+                }
+
+                // Gráfico 2: Rosca de Composição das Horas Escaladas Reais
+                const elCS = document.getElementById('chartCapacidadeSetor');
+                if (elCS) {
+                    if (chartCapacidadeSetor) chartCapacidadeSetor.destroy();
+                    chartCapacidadeSetor = new Chart(elCS.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Horas Disponíveis', 'Faltas Injustificadas (FI)', 'Ausências Justificadas (FJ)'],
+                            datasets: [{
+                                data: [Math.max(0, r.h_disp), Math.max(0, r.h_fi), Math.max(0, r.h_fj)],
+                                backgroundColor: ['rgba(0, 176, 155, 0.82)', 'rgba(246, 185, 59, 0.85)', 'rgba(155, 89, 182, 0.85)'],
+                                borderColor: 'rgba(15, 23, 42, 1)',
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '62%',
+                            plugins: {
+                                legend: { position: 'right', labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 12 } },
+                                tooltip: { callbacks: { label: c => `${c.label}: ${formatarHorasBR(c.raw)} h` } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Cards de Acumulado Mensal de Horas Reais
+            const resMesMap = dadosPD.resumo_horas_mes || {};
+            const rm = resMesMap[chaveEscopoTurno];
+            if (rm) {
+                setTextoSeguro('pd-mes-h-esc', `${formatarHorasBR(rm.h_escalada)} h`);
+                setTextoSeguro('pd-mes-sub-esc', `${formatarNumeroInteiro(rm.hc_escalado)} diárias escaladas no mês`);
+                setTextoSeguro('pd-mes-h-disp', `${formatarHorasBR(rm.h_disp)} h`);
+                setTextoSeguro('pd-mes-sub-disp', `${rm.pct_disp}% de aproveitamento acumulado`);
+                setTextoSeguro('pd-mes-h-abs', rm.h_abs > 0 ? `-${formatarHorasBR(rm.h_abs)} h` : '0,0 h');
+                setTextoSeguro('pd-mes-sub-abs', `FI: ${formatarHorasBR(rm.h_fi)}h | FJ: ${formatarHorasBR(rm.h_fj)}h`);
+                setTextoSeguro('pd-mes-h-folga', `${formatarHorasBR(rm.h_esc)} h`);
+                setTextoSeguro('pd-mes-sub-folga', `${formatarNumeroInteiro(rm.hc_esc)} diárias de férias / folga / BH`);
+            }
+
+            // Gráfico 3: Evolução Diária de Horas Disponíveis vs Perda no Mês (100% Real, sem linha S&OP)
+            if (redesenharEvolucao || !chartHorasDiario) {
+                const elHD = document.getElementById('chartHorasDiario');
+                const ev = (dadosPD.evolucao_horas_mes || {})[chaveEscopoTurno];
+                if (elHD && ev) {
+                    if (chartHorasDiario) chartHorasDiario.destroy();
+                    chartHorasDiario = new Chart(elHD.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ev.labels,
+                            datasets: [
+                                {
+                                    label: 'Horas Disponíveis (h)',
+                                    data: ev.h_disp,
+                                    backgroundColor: 'rgba(0, 176, 155, 0.78)',
+                                    borderColor: 'rgba(52, 211, 153, 1)',
+                                    borderWidth: 1,
+                                    borderRadius: 4
+                                },
+                                {
+                                    label: 'Perda Absenteísmo (h)',
+                                    data: ev.h_abs,
+                                    backgroundColor: 'rgba(230, 67, 67, 0.78)',
+                                    borderColor: 'rgba(230, 67, 67, 1)',
+                                    borderWidth: 1,
+                                    borderRadius: 4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'top', labels: { color: '#cbd5e1', font: { size: 11 }, usePointStyle: true, boxWidth: 10 } },
+                                tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatarHorasBR(c.raw)} h` } }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0aab5', font: { size: 10 } } },
+                                x: { stacked: true, grid: { display: false }, ticks: { color: '#a0aab5', font: { size: 10 } } }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
         function desenharGraficosPD() {
             try {
                 const elInput = document.getElementById('filtro-data-setor');
-                if (elInput && dadosPD && dadosPD.data_padrao_setor && !elInput.value) {
-                    elInput.value = formatarDataParaInput(dadosPD.data_padrao_setor);
-                }
+                const elInputHoras = document.getElementById('filtro-data-horas');
+                const dtPadrao = (dadosPD && dadosPD.data_padrao_setor) ? formatarDataParaInput(dadosPD.data_padrao_setor) : '';
+                if (elInput && dtPadrao && !elInput.value) elInput.value = dtPadrao;
+                if (elInputHoras && dtPadrao && !elInputHoras.value) elInputHoras.value = dtPadrao;
                 atualizarGraficoSetorDia();
             } catch(e) { console.error("Erro ao atualizar gráficos do dia:", e); }
-            
-            try {
-                mudarVisaoGraficoDiario('PCT');
-            } catch(e) { console.error("Erro ao desenhar Evolução Diária:", e); }
+
+            try { mudarVisaoGraficoDiario('PCT'); } catch(e) { console.error("Erro ao desenhar Evolução Diária:", e); }
+
+            try { if (pdSubAbaAtual === 'HORAS') atualizarPainelHorasPD(true); } catch(e) { console.error("Erro ao atualizar Horas Disponíveis:", e); }
         }
 
         function carregarDados() {
