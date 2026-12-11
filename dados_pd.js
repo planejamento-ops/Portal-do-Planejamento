@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "11/12/2026 00:00",
+  "atualizado_em": "11/12/2026 01:01",
   "taxa_abs": 8.4,
-  "total_faltas_mes": 301,
+  "total_faltas_mes": 302,
   "deficit": 22,
   "fi_dias": 94,
-  "fj_dias": 60,
+  "fj_dias": 61,
   "ferias": 9,
   "data_padrao_setor": "2026-12-11",
   "resumo_diario_map": {
@@ -89,11 +89,11 @@ window.dadosPD = {
       "ferias": 4
     },
     "2026-12-11": {
-      "taxa_abs": 9.2,
-      "faltas": 14,
+      "taxa_abs": 9.8,
+      "faltas": 15,
       "deficit": 3,
       "fi": 8,
-      "fj": 2,
+      "fj": 3,
       "ferias": 1
     }
   },
@@ -1026,22 +1026,22 @@ window.dadosPD = {
     },
     "2026-12-11_GERAL": {
       "labels": [
+        "PICKING GV + REWORK",
         "PICKING LINHA",
         "CARGA E DESCARGA",
-        "PICKING GV + REWORK",
         "REABASTECIMENTO",
         "RECEBIMENTO"
       ],
       "data": [
+        15.4,
         14.0,
-        11.5,
         11.5,
         0.0,
         0.0
       ],
       "absolutos": [
+        4,
         8,
-        3,
         3,
         0,
         0
@@ -1059,22 +1059,22 @@ window.dadosPD = {
     },
     "2026-12-11_3": {
       "labels": [
+        "PICKING GV + REWORK",
         "PICKING LINHA",
         "CARGA E DESCARGA",
-        "PICKING GV + REWORK",
         "REABASTECIMENTO",
         "RECEBIMENTO"
       ],
       "data": [
+        15.4,
         14.0,
-        11.5,
         11.5,
         0.0,
         0.0
       ],
       "absolutos": [
+        4,
         8,
-        3,
         3,
         0,
         0
@@ -1742,20 +1742,20 @@ window.dadosPD = {
       "labels": [
         "PACTUAL",
         "AMERICA",
-        "MEET",
-        "CEVA"
+        "CEVA",
+        "MEET"
       ],
       "data": [
         20.0,
         12.5,
         6.9,
-        5.6
+        6.9
       ],
       "absolutos": [
         4,
         4,
-        2,
-        4
+        5,
+        2
       ]
     },
     "2026-12-11_1": {
@@ -1772,20 +1772,20 @@ window.dadosPD = {
       "labels": [
         "PACTUAL",
         "AMERICA",
-        "MEET",
-        "CEVA"
+        "CEVA",
+        "MEET"
       ],
       "data": [
         20.0,
         12.5,
         6.9,
-        5.6
+        6.9
       ],
       "absolutos": [
         4,
         4,
-        2,
-        4
+        5,
+        2
       ]
     }
   },
@@ -3123,16 +3123,16 @@ window.dadosPD = {
         8,
         5,
         3,
-        2,
+        3,
         1,
         1
       ],
       "data_cum": [
-        40.0,
-        65.0,
-        80.0,
-        90.0,
-        95.0,
+        38.1,
+        61.9,
+        76.2,
+        90.5,
+        95.2,
         100.0
       ]
     },
@@ -3171,16 +3171,16 @@ window.dadosPD = {
         8,
         5,
         3,
-        2,
+        3,
         1,
         1
       ],
       "data_cum": [
-        40.0,
-        65.0,
-        80.0,
-        90.0,
-        95.0,
+        38.1,
+        61.9,
+        76.2,
+        90.5,
+        95.2,
         100.0
       ]
     }
@@ -3207,7 +3207,7 @@ window.dadosPD = {
       "data_abs": [
         146,
         93,
-        77,
+        78,
         46,
         31
       ]
@@ -3262,7 +3262,7 @@ window.dadosPD = {
           14.1,
           9.1,
           9.5,
-          9.2,
+          9.8,
           null,
           null,
           null,
@@ -3341,7 +3341,7 @@ window.dadosPD = {
           22,
           29,
           43,
-          14,
+          15,
           null,
           null,
           null,
@@ -3374,8 +3374,8 @@ window.dadosPD = {
   "tabela_turnos": [
     {
       "turno": "3º Turno",
-      "faltas": 131,
-      "taxa": 10.1
+      "faltas": 132,
+      "taxa": 10.2
     },
     {
       "turno": "2º Turno",
@@ -3396,8 +3396,8 @@ window.dadosPD = {
     },
     {
       "setor": "PICKING GV + REWORK",
-      "faltas": 67,
-      "taxa": 10.9
+      "faltas": 68,
+      "taxa": 11.0
     },
     {
       "setor": "CARGA E DESCARGA",
@@ -3433,8 +3433,8 @@ window.dadosPD = {
     },
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
-      "faltas": 30,
-      "taxa": 12.3
+      "faltas": 31,
+      "taxa": 12.7
     },
     {
       "lider": "EDSON SANTOS CAMPOS",
@@ -3512,7 +3512,10 @@ window.dadosPD = {
       "taxa": 1.2
     }
   ],
-  "alertas_pendentes": [],
+  "alertas_pendentes": [
+    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES",
+    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
+  ],
   "parametros_sop": {
     "horas_turno": {
       "1": 7.1,
@@ -15472,23 +15475,23 @@ window.dadosPD = {
       "resumo": {
         "hc_sop": 479,
         "hc_apont": 159,
-        "hc_pres": 139,
+        "hc_pres": 138,
         "hc_fi": 9,
-        "hc_fj": 2,
-        "hc_abs": 11,
+        "hc_fj": 3,
+        "hc_abs": 12,
         "hc_esc": 6,
         "hc_desl": 3,
         "hc_pend_pd": 321,
         "h_sop": 3181.0,
-        "h_disp": 810.4,
+        "h_disp": 804.5,
         "h_fi": 52.5,
-        "h_fj": 11.7,
-        "h_abs": 64.1,
+        "h_fj": 17.5,
+        "h_abs": 70.0,
         "h_esc": 35.0,
         "h_desl": 17.5,
         "h_pend_pd": 2259.9,
         "h_gap_quadro": 11.7,
-        "pct_disp": 25.5
+        "pct_disp": 25.3
       },
       "areas": [
         {
@@ -15534,19 +15537,19 @@ window.dadosPD = {
           "tipo": "DIRETO",
           "hc_sop": 84,
           "hc_apont": 26,
-          "hc_pres": 23,
-          "hc_abs": 3,
+          "hc_pres": 22,
+          "hc_abs": 4,
           "hc_esc": 0,
           "hc_pend_pd": 56,
           "h_sop": 557.5,
-          "h_disp": 134.1,
+          "h_disp": 128.3,
           "h_fi": 11.7,
-          "h_fj": 5.8,
-          "h_abs": 17.5,
+          "h_fj": 11.7,
+          "h_abs": 23.3,
           "h_esc": 0.0,
           "h_pend_pd": 394.2,
           "h_gap": 11.7,
-          "pct_disp": 24.1
+          "pct_disp": 23.0
         },
         {
           "area": "REABASTECIMENTO",
@@ -15592,23 +15595,23 @@ window.dadosPD = {
       "resumo": {
         "hc_sop": 514,
         "hc_apont": 159,
-        "hc_pres": 139,
+        "hc_pres": 138,
         "hc_fi": 9,
-        "hc_fj": 2,
-        "hc_abs": 11,
+        "hc_fj": 3,
+        "hc_abs": 12,
         "hc_esc": 6,
         "hc_desl": 3,
         "hc_pend_pd": 350,
         "h_sop": 3414.1,
-        "h_disp": 810.4,
+        "h_disp": 804.5,
         "h_fi": 52.5,
-        "h_fj": 11.7,
-        "h_abs": 64.1,
+        "h_fj": 17.5,
+        "h_abs": 70.0,
         "h_esc": 35.0,
         "h_desl": 17.5,
         "h_pend_pd": 2453.2,
         "h_gap_quadro": 51.5,
-        "pct_disp": 23.7
+        "pct_disp": 23.6
       },
       "areas": [
         {
@@ -15654,19 +15657,19 @@ window.dadosPD = {
           "tipo": "DIRETO",
           "hc_sop": 84,
           "hc_apont": 26,
-          "hc_pres": 23,
-          "hc_abs": 3,
+          "hc_pres": 22,
+          "hc_abs": 4,
           "hc_esc": 0,
           "hc_pend_pd": 56,
           "h_sop": 557.5,
-          "h_disp": 134.1,
+          "h_disp": 128.3,
           "h_fi": 11.7,
-          "h_fj": 5.8,
-          "h_abs": 17.5,
+          "h_fj": 11.7,
+          "h_abs": 23.3,
           "h_esc": 0.0,
           "h_pend_pd": 394.2,
           "h_gap": 11.7,
-          "pct_disp": 24.1
+          "pct_disp": 23.0
         },
         {
           "area": "REABASTECIMENTO",
@@ -16363,23 +16366,23 @@ window.dadosPD = {
       "resumo": {
         "hc_sop": 158,
         "hc_apont": 159,
-        "hc_pres": 139,
+        "hc_pres": 138,
         "hc_fi": 9,
-        "hc_fj": 2,
-        "hc_abs": 11,
+        "hc_fj": 3,
+        "hc_abs": 12,
         "hc_esc": 6,
         "hc_desl": 3,
         "hc_pend_pd": 0,
         "h_sop": 921.1,
-        "h_disp": 810.4,
+        "h_disp": 804.5,
         "h_fi": 52.5,
-        "h_fj": 11.7,
-        "h_abs": 64.1,
+        "h_fj": 17.5,
+        "h_abs": 70.0,
         "h_esc": 35.0,
         "h_desl": 17.5,
         "h_pend_pd": 0.0,
         "h_gap_quadro": 11.7,
-        "pct_disp": 88.0
+        "pct_disp": 87.3
       },
       "areas": [
         {
@@ -16425,19 +16428,19 @@ window.dadosPD = {
           "tipo": "DIRETO",
           "hc_sop": 28,
           "hc_apont": 26,
-          "hc_pres": 23,
-          "hc_abs": 3,
+          "hc_pres": 22,
+          "hc_abs": 4,
           "hc_esc": 0,
           "hc_pend_pd": 0,
           "h_sop": 163.2,
-          "h_disp": 134.1,
+          "h_disp": 128.3,
           "h_fi": 11.7,
-          "h_fj": 5.8,
-          "h_abs": 17.5,
+          "h_fj": 11.7,
+          "h_abs": 23.3,
           "h_esc": 0.0,
           "h_pend_pd": 0.0,
           "h_gap": 11.7,
-          "pct_disp": 82.1
+          "pct_disp": 78.6
         },
         {
           "area": "REABASTECIMENTO",
@@ -16483,23 +16486,23 @@ window.dadosPD = {
       "resumo": {
         "hc_sop": 169,
         "hc_apont": 159,
-        "hc_pres": 139,
+        "hc_pres": 138,
         "hc_fi": 9,
-        "hc_fj": 2,
-        "hc_abs": 11,
+        "hc_fj": 3,
+        "hc_abs": 12,
         "hc_esc": 6,
         "hc_desl": 3,
         "hc_pend_pd": 9,
         "h_sop": 985.3,
-        "h_disp": 810.4,
+        "h_disp": 804.5,
         "h_fi": 52.5,
-        "h_fj": 11.7,
-        "h_abs": 64.1,
+        "h_fj": 17.5,
+        "h_abs": 70.0,
         "h_esc": 35.0,
         "h_desl": 17.5,
         "h_pend_pd": 52.5,
         "h_gap_quadro": 23.3,
-        "pct_disp": 82.2
+        "pct_disp": 81.7
       },
       "areas": [
         {
@@ -16545,19 +16548,19 @@ window.dadosPD = {
           "tipo": "DIRETO",
           "hc_sop": 28,
           "hc_apont": 26,
-          "hc_pres": 23,
-          "hc_abs": 3,
+          "hc_pres": 22,
+          "hc_abs": 4,
           "hc_esc": 0,
           "hc_pend_pd": 0,
           "h_sop": 163.2,
-          "h_disp": 134.1,
+          "h_disp": 128.3,
           "h_fi": 11.7,
-          "h_fj": 5.8,
-          "h_abs": 17.5,
+          "h_fj": 11.7,
+          "h_abs": 23.3,
           "h_esc": 0.0,
           "h_pend_pd": 0.0,
           "h_gap": 11.7,
-          "pct_disp": 82.1
+          "pct_disp": 78.6
         },
         {
           "area": "REABASTECIMENTO",
@@ -16736,7 +16739,7 @@ window.dadosPD = {
         781.2,
         1894.1,
         2605.6,
-        810.4,
+        804.5,
         null,
         null,
         null,
@@ -16769,7 +16772,7 @@ window.dadosPD = {
         110.8,
         168.0,
         200.2,
-        64.1,
+        70.0,
         null,
         null,
         null,
@@ -17237,7 +17240,7 @@ window.dadosPD = {
         781.2,
         227.4,
         816.2,
-        810.4,
+        804.5,
         null,
         null,
         null,
@@ -17270,7 +17273,7 @@ window.dadosPD = {
         110.8,
         5.8,
         87.5,
-        64.1,
+        70.0,
         null,
         null,
         null,
@@ -17404,7 +17407,7 @@ window.dadosPD = {
         781.2,
         1984.3,
         2695.8,
-        810.4,
+        804.5,
         null,
         null,
         null,
@@ -17437,7 +17440,7 @@ window.dadosPD = {
         110.8,
         175.1,
         207.3,
-        64.1,
+        70.0,
         null,
         null,
         null,
@@ -17905,7 +17908,7 @@ window.dadosPD = {
         781.2,
         233.2,
         822.0,
-        810.4,
+        804.5,
         null,
         null,
         null,
@@ -17938,7 +17941,7 @@ window.dadosPD = {
         110.8,
         5.8,
         87.5,
-        64.1,
+        70.0,
         null,
         null,
         null,
