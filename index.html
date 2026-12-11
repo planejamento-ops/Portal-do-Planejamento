@@ -337,7 +337,7 @@
                 <div id="tab-demanda-diaria" class="tab-panel">
                     <div class="tu-header">
                         <div class="tu-title-group">
-                            <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária (Em Construção)</h2>
+                            <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária (Acompanhamento)</h2>
                         </div>
                         <div class="wms-sub-toggles" style="margin-bottom: 0;">
                             <button class="btn-sub-tab active" id="btn-demanda-completa" onclick="mudarVisaoDemandaDiaria('COMPLETA')">DEMANDA COMPLETA</button>
@@ -416,6 +416,88 @@
                             <tbody id="tbody-demanda-geral">
                             </tbody>
                         </table>
+                        <!-- ========================================================= -->
+                        <!-- ACOMPANHAMENTO DE BACKLOG & CAPACIDADE (DEMANDA COMPLETA) -->
+                        <!-- ========================================================= -->
+                        <div style="background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(0, 210, 255, 0.22); border-left: 4px solid #00d2ff; border-radius: 12px; padding: 16px; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.03);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0;">
+                                    <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 22px;">stacked_bar_chart</span>
+                                    Acompanhamento de Backlog &amp; Capacidade
+                                    <small style="color: #00d2ff; font-size: 0.65rem; font-weight: 600; padding-left: 10px; border-left: 1px solid rgba(0,210,255,0.3); margin-left: 4px;">Base fixa: Demanda Completa (Em Mãos) • Capacidade Sem VP</small>
+                                </h4>
+
+                                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <button class="btn-sub-tab" id="btn-toggle-tabela-backlog" onclick="alternarTabelaBacklog()">
+                                        VER TABELA DIÁRIA
+                                    </button>
+                                    <div class="date-picker-wrapper" title="Selecione o Mês do Backlog" style="padding: 4px 10px;">
+                                        <span class="material-symbols-outlined" style="font-size: 16px; color: #00d2ff;">calendar_month</span>
+                                        <input type="month" id="filtro-mes-backlog" onchange="renderizarBacklogDemanda()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4 CARDS RESUMO DO ÚLTIMO FECHAMENTO DO MÊS -->
+                            <div class="tu-grid-main" style="grid-template-columns: repeat(4, 1fr);">
+                                <div class="tu-card card-cyan">
+                                    <span class="material-symbols-outlined icon">inventory</span>
+                                    <div class="tu-info">
+                                        <span class="label">Total em Mãos (Peças)</span>
+                                        <h3 id="bl-card-total">--</h3>
+                                        <small id="bl-sub-total">Ref: -- • Perfil: --</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-yellow">
+                                    <span class="material-symbols-outlined icon">speed</span>
+                                    <div class="tu-info">
+                                        <span class="label">Capacidade do Perfil</span>
+                                        <h3 id="bl-card-capacidade">--</h3>
+                                        <small id="bl-sub-capacidade">Base Sem VP (900k @ Perfil 53)</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-green">
+                                    <span class="material-symbols-outlined icon">check_circle</span>
+                                    <div class="tu-info">
+                                        <span class="label">Peças Produzidas</span>
+                                        <h3 id="bl-card-produzido">--</h3>
+                                        <small id="bl-sub-produzido">--% da capacidade diária</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-red">
+                                    <span class="material-symbols-outlined icon">trending_down</span>
+                                    <div class="tu-info">
+                                        <span class="label">Backlog Operacional</span>
+                                        <h3 id="bl-card-backlog" style="color: #ff6b6b;">--</h3>
+                                        <small id="bl-sub-backlog">-- dias de capacidade</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GRÁFICO COMBINADO -->
+                            <div class="tu-detail-box" style="display: flex; flex-direction: column; height: 340px; border-color: rgba(0, 210, 255, 0.15);">
+                                <div style="flex: 1; position: relative; min-height: 0;">
+                                    <canvas id="chartBacklogDemanda"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- TABELA DIÁRIA RETRÁTIL (AUDITORIA DO MÊS) -->
+                            <div id="box-tabela-backlog" style="display: none; max-height: 320px; overflow-y: auto; padding-right: 4px;" class="custom-scrollbar">
+                                <table class="tabela-demanda" style="margin-bottom: 0;">
+                                    <thead style="position: sticky; top: 0; z-index: 2;">
+                                        <tr>
+                                            <th style="text-align: left; padding-left: 16px; width: 16%;">DATA</th>
+                                            <th style="width: 10%;">PERFIL</th>
+                                            <th style="width: 19%;">TOTAL EM PEÇAS</th>
+                                            <th style="width: 19%;">CAPACIDADE (SEM VP)</th>
+                                            <th style="width: 18%;">PEÇAS PRODUZIDAS</th>
+                                            <th style="width: 18%;">BACKLOG</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-backlog-historico"></tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <!-- ABA 1: CONTROLE DE TUS -->
@@ -1458,7 +1540,7 @@
                                 let sufixo = '%';
                                 if (chart.canvas.id === 'chartPdDiario' && pdVisaoDiarioAtual === 'ABS') sufixo = ''; 
                                 else if (chart.canvas.id && (chart.canvas.id.includes('chartCaixas') || chart.canvas.id.includes('chartPecas') || chart.canvas.id.includes('chartPdPareto'))) sufixo = '';
-                                else if (chart.canvas.id === 'chartHorasSetor' || chart.canvas.id === 'chartCapacidadeSetor' || chart.canvas.id === 'chartHorasDiario') return; 
+                                else if (chart.canvas.id === 'chartHorasSetor' || chart.canvas.id === 'chartCapacidadeSetor' || chart.canvas.id === 'chartHorasDiario' || chart.canvas.id === 'chartBacklogDemanda') return; 
 
                                 ctx.fillStyle = '#ffffff'; 
                                 ctx.font = 'bold 12px "Plus Jakarta Sans"';
@@ -1492,10 +1574,13 @@
         }
 
         function trocarAba(idAba, elBotao) {
-            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-            document.querySelectorAll('.btn-tab').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(idAba).classList.add('active');
-            elBotao.classList.add('active');
+         document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+         document.querySelectorAll('.btn-tab').forEach(btn => btn.classList.remove('active'));
+         document.getElementById(idAba).classList.add('active');
+         elBotao.classList.add('active');
+         if (idAba === 'tab-demanda-diaria') {
+             setTimeout(() => { renderizarDemandaDiaria(); }, 50);
+            }
         }
 
         function formatarNumeroInteiro(num) { return (!num || num === 0) ? '0' : num.toLocaleString('pt-BR'); }
@@ -2911,7 +2996,10 @@
         function renderizarDemandaDiaria() {
             // Ambas as visões usam a fotografia cravada de Meia-Noite (dados_demanda_diaria.js)
             const fonte = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
-            if (!fonte) return;
+            if (!fonte) {
+                renderizarBacklogDemanda();
+                return;
+            }
 
             try {
                 const foto = fonte.fotografia_dia || {};
@@ -2925,9 +3013,9 @@
                 const renderGrupo = (atend, uf, item, isEstojo) => {
                     if (!item) return '';
 
-                    let total_cx_ln=0, total_cx_gv=0, total_pcs_ln=0, total_pcs_gv=0;
-                    let pend_cx_ln=0, pend_cx_gv=0, pend_pcs_ln=0, pend_pcs_gv=0;
-                    let concl_cx_ln=0, concl_cx_gv=0, concl_pcs_ln=0, concl_pcs_gv=0;
+                    let total_cx_ln = 0, total_cx_gv = 0, total_pcs_ln = 0, total_pcs_gv = 0;
+                    let pend_cx_ln = 0, pend_cx_gv = 0, pend_pcs_ln = 0, pend_pcs_gv = 0;
+                    let concl_cx_ln = 0, concl_cx_gv = 0, concl_pcs_ln = 0, concl_pcs_gv = 0;
                     let sufixoNome = "";
 
                     if (item.is_wms) {
@@ -3077,7 +3165,8 @@
                         <td>${formatarNumeroInteiro(t.concl_pcs_ln + t.concl_pcs_gv)}</td>
                         <td><span class="val" style="color: #6ee7b7; font-weight: 800;">${perfilConcl}</span></td>
                     </tr>
-                `};
+                `;
+                };
 
                 const msgVazioEst = demandaVisaoAtual === 'CARTONIZADO'
                     ? 'Nenhum estojo cartonizado no momento'
@@ -3128,9 +3217,522 @@
                         <td><span class="val" style="color: #6ee7b7; font-weight: 800;">${perfilConclGeral}</span></td>
                     </tr>
                 `);
-            } catch (err) { console.error("Erro Demanda Diária:", err); }
+
+                renderizarBacklogDemanda();
+            } catch (err) {
+                console.error("Erro Demanda Diária:", err);
+            }
         }
 
+        // ==========================================================================
+        // ACOMPANHAMENTO DE BACKLOG & CAPACIDADE (BASE FIXA: DEMANDA COMPLETA)
+        // ==========================================================================
+        let chartBacklogDemanda = null;
+        let mostrarTabelaBacklog = false;
+        const LARGURA_MIN_DIA_BACKLOG_PX = 110; // Mantém a largura confortável das barras e ativa scroll horizontal
+
+        // Semente histórica oficial (Novembro + Dezembro do backlog_gb.xlsx, com 11/12 no Perfil Concluído = 38)
+        const HISTORICO_BACKLOG_SEED = {
+            '2026-10-31': { perfil: 43, total_pecas: 980979, produzido: 477531 },
+            '2026-11-01': { perfil: null, total_pecas: null, produzido: 17654 },
+            '2026-11-02': { perfil: 37, total_pecas: 1386464, produzido: 602582 },
+            '2026-11-03': { perfil: 40, total_pecas: 1086567, produzido: 731141 },
+            '2026-11-04': { perfil: 41, total_pecas: 1433024, produzido: 711272 },
+            '2026-11-05': { perfil: 39, total_pecas: 653059, produzido: 527317 },
+            '2026-11-06': { perfil: 40, total_pecas: 1208617, produzido: 768231 },
+            '2026-11-07': { perfil: 43, total_pecas: 2242061, produzido: 560154 },
+            '2026-11-08': { perfil: null, total_pecas: null, produzido: 27285 },
+            '2026-11-09': { perfil: 44, total_pecas: 1775290, produzido: 678190 },
+            '2026-11-10': { perfil: 43, total_pecas: 1183239, produzido: 608608 },
+            '2026-11-11': { perfil: 43, total_pecas: 2027142, produzido: 713524 },
+            '2026-11-12': { perfil: 45, total_pecas: 1338044, produzido: 701582 },
+            '2026-11-13': { perfil: 43, total_pecas: 1175679, produzido: 600112 },
+            '2026-11-14': { perfil: 44, total_pecas: 895878, produzido: 450856 },
+            '2026-11-15': { perfil: null, total_pecas: 3448801, produzido: 80264 },
+            '2026-11-16': { perfil: 37, total_pecas: 1411476, produzido: 469631 },
+            '2026-11-17': { perfil: 42, total_pecas: 971223, produzido: 707733 },
+            '2026-11-18': { perfil: 41, total_pecas: 1564244, produzido: 688203 },
+            '2026-11-19': { perfil: 41, total_pecas: 2518321, produzido: 598512 },
+            '2026-11-20': { perfil: null, total_pecas: 2493637, produzido: 312492 },
+            '2026-11-21': { perfil: 39, total_pecas: 1818592, produzido: 420378 },
+            '2026-11-22': { perfil: null, total_pecas: 1989301, produzido: 189061 },
+            '2026-11-23': { perfil: 39, total_pecas: 2022158, produzido: 528116 },
+            '2026-11-24': { perfil: 42, total_pecas: 1680382, produzido: 541271 },
+            '2026-11-25': { perfil: 37, total_pecas: 2767825, produzido: 528749 },
+            '2026-11-26': { perfil: 42, total_pecas: 2129230, produzido: 604178 },
+            '2026-11-27': { perfil: 49, total_pecas: 2855504, produzido: 14283 },
+            '2026-11-28': { perfil: 55, total_pecas: 3786141, produzido: 13361 },
+            '2026-11-29': { perfil: null, total_pecas: 2458968, produzido: 573 },
+            '2026-11-30': { perfil: 46, total_pecas: 1228945, produzido: 216594 },
+            '2026-12-01': { perfil: 40, total_pecas: 2705535, produzido: 993694 },
+            '2026-12-02': { perfil: 46, total_pecas: 2992652, produzido: 311453 },
+            '2026-12-03': { perfil: 44, total_pecas: 2972657, produzido: 1059525 },
+            '2026-12-04': { perfil: 40, total_pecas: 2766171, produzido: 529947 },
+            '2026-12-05': { perfil: 40, total_pecas: 1752215, produzido: 1187121 },
+            '2026-12-06': { perfil: null, total_pecas: null, produzido: 0 },
+            '2026-12-07': { perfil: 40, total_pecas: 2857162, produzido: 1927548 },
+            '2026-12-08': { perfil: 40, total_pecas: 1136919, produzido: 800990 },
+            '2026-12-09': { perfil: 40, total_pecas: 1770256, produzido: 1186075 },
+            '2026-12-10': { perfil: 40, total_pecas: 1048627, produzido: 642404 },
+            '2026-12-11': { perfil: 38, total_pecas: 1900602, produzido: 222051 }
+        };
+
+        function calcularCapacidadeSemVP(perfil) {
+            const p = Number(perfil);
+            if (!p || isNaN(p) || p <= 0) return null;
+            return Math.round(p * (900000 / 53));
+        }
+
+        function extrairDataBacklogDaFoto(dataRefStr) {
+            if (!dataRefStr) return null;
+            const m = String(dataRefStr).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+            if (!m) return null;
+            const dtUtc = new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])));
+            // Foto da Meia-Noite (23:59:59 de ontem) entra registrada na manhã operacional seguinte (+1 dia)
+            dtUtc.setUTCDate(dtUtc.getUTCDate() + 1);
+            const y = dtUtc.getUTCFullYear();
+            const mo = String(dtUtc.getUTCMonth() + 1).padStart(2, '0');
+            const d = String(dtUtc.getUTCDate()).padStart(2, '0');
+            return `${y}-${mo}-${d}`;
+        }
+
+        function formatarEixoMilhoes(val) {
+            if (val === 0) return '0';
+            const sinal = val < 0 ? '-' : '';
+            const abs = Math.abs(val);
+            if (abs >= 1000000) return `${sinal}${(abs / 1000000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}M`;
+            if (abs >= 1000) return `${sinal}${Math.round(abs / 1000)}k`;
+            return String(val);
+        }
+
+        function formatarCompactoBarra(val) {
+            if (val === null || val === undefined || val === 0 || isNaN(val)) return '';
+            const sinal = val < 0 ? '-' : '';
+            const abs = Math.abs(val);
+            if (abs >= 999500) {
+                return `${sinal}${(abs / 1000000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
+            }
+            if (abs >= 1000) {
+                return `${sinal}${Math.round(abs / 1000)}k`;
+            }
+            return `${sinal}${Math.round(abs)}`;
+        }
+
+        // Plugin dedicado para desenhar os valores resumidos (M / k) dentro das barras do Backlog
+        const backlogBarLabelsPlugin = {
+            id: 'backlogBarLabelsPlugin',
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                ctx.save();
+                chart.data.datasets.forEach((dataset, dsIndex) => {
+                    if (dataset.type !== 'bar' || !chart.isDatasetVisible(dsIndex)) return;
+                    const meta = chart.getDatasetMeta(dsIndex);
+                    meta.data.forEach((barEl, idx) => {
+                        const rawVal = dataset.data[idx];
+                        const txt = formatarCompactoBarra(rawVal);
+                        if (!txt) return;
+
+                        const alturaBarra = Math.abs(barEl.base - barEl.y);
+                        const x = barEl.x;
+                        let y;
+
+                        if (alturaBarra >= 22) {
+                            // Centraliza exatamente dentro da barra
+                            y = (barEl.y + barEl.base) / 2;
+                        } else {
+                            // Se a barra for muito baixinha, posiciona logo na ponta externa para não espremer
+                            y = rawVal >= 0 ? (barEl.y - 9) : (barEl.y + 10);
+                        }
+
+                        ctx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.shadowColor = 'rgba(9, 19, 38, 0.9)';
+                        ctx.shadowBlur = 4;
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(txt, x, y);
+                    });
+                });
+                ctx.restore();
+            }
+        };
+
+        function garantirEstruturaScrollBacklog(elCanvas) {
+            if (!document.getElementById('estilo-scroll-backlog')) {
+                const st = document.createElement('style');
+                st.id = 'estilo-scroll-backlog';
+                st.textContent = `
+                    .backlog-scroll-viewport::-webkit-scrollbar { height: 7px; width: 6px; }
+                    .backlog-scroll-viewport::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); border-radius: 6px; }
+                    .backlog-scroll-viewport::-webkit-scrollbar-thumb { background: rgba(0, 210, 255, 0.38); border-radius: 6px; }
+                    .backlog-scroll-viewport::-webkit-scrollbar-thumb:hover { background: rgba(0, 210, 255, 0.7); }
+                `;
+                document.head.appendChild(st);
+            }
+
+            let viewport = document.getElementById('backlog-scroll-viewport');
+            let inner = document.getElementById('backlog-scroll-inner');
+            let legendBar = document.getElementById('backlog-fixed-legend');
+
+            if (!viewport) {
+                const parentOrig = elCanvas.parentElement;
+                const boxCard = parentOrig ? parentOrig.parentElement : null;
+                if (boxCard) {
+                    boxCard.style.height = '365px';
+                    legendBar = document.createElement('div');
+                    legendBar.id = 'backlog-fixed-legend';
+                    legendBar.style.cssText = 'display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; padding-bottom: 6px; flex-shrink: 0; user-select: none;';
+                    boxCard.insertBefore(legendBar, parentOrig);
+                }
+
+                viewport = parentOrig;
+                viewport.id = 'backlog-scroll-viewport';
+                viewport.classList.add('backlog-scroll-viewport');
+                viewport.style.overflowX = 'auto';
+                viewport.style.overflowY = 'hidden';
+                viewport.style.paddingBottom = '4px';
+
+                inner = document.createElement('div');
+                inner.id = 'backlog-scroll-inner';
+                inner.style.cssText = 'position: relative; height: 100%; min-width: 100%;';
+                viewport.appendChild(inner);
+                inner.appendChild(elCanvas);
+            }
+
+            return { viewport, inner, legendBar };
+        }
+
+        function renderizarLegendaFixaBacklog(legendBar, chart) {
+            if (!legendBar || !chart) return;
+            const itens = [
+                { dsIndex: 3, label: 'Capacidade (Sem VP)', cor: '#f6b93b' },
+                { dsIndex: 0, label: 'Peças Produzidas', cor: '#00b09b' },
+                { dsIndex: 1, label: 'Total em Peças (Em Mãos)', cor: '#00d2ff' },
+                { dsIndex: 2, label: 'Backlog', cor: '#e64343' }
+            ];
+            legendBar.innerHTML = '';
+            itens.forEach(it => {
+                const visivel = chart.isDatasetVisible(it.dsIndex);
+                const btn = document.createElement('span');
+                btn.style.cssText = `display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #cbd5e1; cursor: pointer; opacity: ${visivel ? '1' : '0.4'}; text-decoration: ${visivel ? 'none' : 'line-through'}; transition: opacity 0.2s;`;
+                btn.innerHTML = `<span style="width: 10px; height: 10px; border-radius: 50%; background: ${it.cor}; display: inline-block; box-shadow: 0 0 6px ${it.cor}66;"></span>${it.label}`;
+                btn.onclick = () => {
+                    chart.setDatasetVisibility(it.dsIndex, !chart.isDatasetVisible(it.dsIndex));
+                    chart.update();
+                    renderizarLegendaFixaBacklog(legendBar, chart);
+                };
+                legendBar.appendChild(btn);
+            });
+        }
+
+        function alternarTabelaBacklog() {
+            mostrarTabelaBacklog = !mostrarTabelaBacklog;
+            const box = document.getElementById('box-tabela-backlog');
+            const btn = document.getElementById('btn-toggle-tabela-backlog');
+            if (box) box.style.display = mostrarTabelaBacklog ? 'block' : 'none';
+            if (btn) {
+                btn.classList.toggle('active', mostrarTabelaBacklog);
+                btn.textContent = mostrarTabelaBacklog ? 'OCULTAR TABELA DIÁRIA' : 'VER TABELA DIÁRIA';
+            }
+        }
+
+        function obterSerieCompletaBacklog() {
+            const mapa = {};
+            Object.keys(HISTORICO_BACKLOG_SEED).forEach(dt => {
+                mapa[dt] = { ...HISTORICO_BACKLOG_SEED[dt] };
+            });
+
+            const fonte = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
+            if (fonte) {
+                // 1. Mescla o histórico persistido pelo Demanda_Diaria.py quando disponível
+                if (Array.isArray(fonte.historico_backlog)) {
+                    fonte.historico_backlog.forEach(r => {
+                        if (r && r.data) {
+                            let pf = (r.perfil !== undefined && r.perfil !== null && r.perfil !== '-') ? Number(r.perfil) : null;
+                            if (r.data === '2026-12-11' && pf === 40) pf = 38;
+                            mapa[r.data] = {
+                                perfil: pf,
+                                total_pecas: (r.total_pecas !== undefined && r.total_pecas !== null) ? Number(r.total_pecas) : null,
+                                produzido: Number(r.produzido || 0)
+                            };
+                        }
+                    });
+                } else if (fonte.historico_backlog && typeof fonte.historico_backlog === 'object') {
+                    Object.keys(fonte.historico_backlog).forEach(dt => {
+                        const r = fonte.historico_backlog[dt];
+                        if (r) {
+                            let pf = (r.perfil !== undefined && r.perfil !== null && r.perfil !== '-') ? Number(r.perfil) : null;
+                            if (dt === '2026-12-11' && pf === 40) pf = 38;
+                            mapa[dt] = {
+                                perfil: pf,
+                                total_pecas: (r.total_pecas !== undefined && r.total_pecas !== null) ? Number(r.total_pecas) : null,
+                                produzido: Number(r.produzido || 0)
+                            };
+                        }
+                    });
+                }
+
+                // 2. Atualiza sempre o dia da foto atual somando DEMANDA COMPLETA e usando o PERFIL DE CONCLUÍDO
+                const foto = fonte.fotografia_dia || {};
+                const dtHojeBacklog = extrairDataBacklogDaFoto(foto.data_referencia);
+                const cardsAtend = foto.cards_atendimentos || {};
+                if (dtHojeBacklog && Object.keys(cardsAtend).length > 0) {
+                    let cxTot = 0, pcsTot = 0, cxConcl = 0, pcsConcl = 0;
+                    Object.keys(cardsAtend).forEach(atend => {
+                        const ufsObj = cardsAtend[atend] || {};
+                        Object.keys(ufsObj).forEach(uf => {
+                            const it = ufsObj[uf];
+                            if (!it) return;
+                            if (it.is_wms) {
+                                cxTot += (Number(it.backlog_wms_fr_cx) || 0) + (Number(it.backlog_wms_gv_cx) || 0);
+                                pcsTot += (Number(it.backlog_wms_fr_pcs) || 0) + (Number(it.backlog_wms_gv_pcs) || 0);
+                            } else {
+                                const cFr = Number(it.finalizadas_fr_cx) || 0, cGv = Number(it.finalizadas_gv_cx) || 0;
+                                const pFr = Number(it.pendentes_fr_cx) || 0, pGv = Number(it.pendentes_gv_cx) || 0;
+                                const pcCFr = Number(it.finalizadas_fr_pcs) || 0, pcCGv = Number(it.finalizadas_gv_pcs) || 0;
+                                const pcPFr = Number(it.pendentes_fr_pcs) || 0, pcPGv = Number(it.pendentes_gv_pcs) || 0;
+                                cxTot += cFr + cGv + pFr + pGv;
+                                pcsTot += pcCFr + pcCGv + pcPFr + pcPGv;
+                                cxConcl += cFr + cGv;
+                                pcsConcl += pcCFr + pcCGv;
+                            }
+                        });
+                    });
+                    if (pcsTot > 0 || pcsConcl > 0) {
+                        const ehDomingo = new Date(dtHojeBacklog + 'T12:00:00Z').getUTCDay() === 0;
+                        let perfilDia = null;
+                        if (!ehDomingo) {
+                            if (cxConcl > 0 && pcsConcl > 0) perfilDia = Math.round(pcsConcl / cxConcl);
+                            else if (cxTot > 0 && pcsTot > 0) perfilDia = Math.round(pcsTot / cxTot);
+                        }
+                        mapa[dtHojeBacklog] = {
+                            perfil: perfilDia,
+                            total_pecas: pcsTot > 0 ? pcsTot : null,
+                            produzido: pcsConcl
+                        };
+                    }
+                }
+            }
+
+            // Fórmula encadeada oficial do Excel: -(Total - Produzido) ou Backlog_Anterior + Produzido
+            const datasOrdenadas = Object.keys(mapa).sort();
+            let backlogAnterior = 0;
+            return datasOrdenadas.map(dt => {
+                const reg = mapa[dt];
+                const temTotal = (reg.total_pecas !== null && reg.total_pecas !== undefined);
+                const prod = Number(reg.produzido || 0);
+                const cap = calcularCapacidadeSemVP(reg.perfil);
+                const backlog = temTotal ? -1 * (Number(reg.total_pecas) - prod) : (backlogAnterior + prod);
+                backlogAnterior = backlog;
+                return {
+                    data: dt,
+                    perfil: reg.perfil,
+                    total_pecas: temTotal ? Number(reg.total_pecas) : null,
+                    capacidade: cap,
+                    produzido: prod,
+                    backlog: backlog
+                };
+            });
+        }
+
+        function renderizarBacklogDemanda() {
+            const elCanvas = document.getElementById('chartBacklogDemanda');
+            if (!elCanvas) return;
+
+            const { viewport, inner, legendBar } = garantirEstruturaScrollBacklog(elCanvas);
+
+            const serieCompleta = obterSerieCompletaBacklog();
+            if (!serieCompleta.length) return;
+
+            const inputMes = document.getElementById('filtro-mes-backlog');
+            const ultimaData = serieCompleta[serieCompleta.length - 1].data;
+            if (inputMes && !inputMes.value) {
+                inputMes.value = ultimaData.substring(0, 7);
+            }
+            const mesSel = inputMes && inputMes.value ? inputMes.value : ultimaData.substring(0, 7);
+            const dadosMes = serieCompleta.filter(r => r.data.startsWith(mesSel));
+
+            if (dadosMes.length > 0) {
+                const ult = dadosMes[dadosMes.length - 1];
+                const [yy, mm, dd] = ult.data.split('-');
+                const dtFmt = `${dd}/${mm}/${yy}`;
+                const diasCob = (ult.capacidade && ult.capacidade > 0)
+                    ? (Math.abs(ult.backlog) / ult.capacidade).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                    : '--';
+                const pctCap = (ult.capacidade && ult.capacidade > 0)
+                    ? ((ult.produzido / ult.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+                    : '--';
+
+                setTextoSeguro('bl-card-total', ult.total_pecas !== null ? formatarNumeroInteiro(ult.total_pecas) : '--');
+                setTextoSeguro('bl-sub-total', `Ref: ${dtFmt} • Demanda Completa`);
+
+                setTextoSeguro('bl-card-capacidade', ult.capacidade !== null ? formatarNumeroInteiro(ult.capacidade) : 'N/D');
+                setTextoSeguro('bl-sub-capacidade', ult.perfil ? `Perfil Concluído: ${ult.perfil} • Base Sem VP` : 'Sem perfil definido no dia');
+
+                setTextoSeguro('bl-card-produzido', formatarNumeroInteiro(ult.produzido));
+                setTextoSeguro('bl-sub-produzido', ult.capacidade ? `${pctCap}% da capacidade diária` : 'Produção em dia sem carteira');
+
+                setTextoSeguro('bl-card-backlog', formatarNumeroInteiro(ult.backlog));
+                setTextoSeguro('bl-sub-backlog', ult.capacidade ? `Equivale a ${diasCob} dias de capacidade` : 'Saldo transportado do dia anterior');
+            } else {
+                setTextoSeguro('bl-card-total', '--');
+                setTextoSeguro('bl-sub-total', 'Sem registros no mês selecionado');
+                setTextoSeguro('bl-card-capacidade', '--');
+                setTextoSeguro('bl-sub-capacidade', '--');
+                setTextoSeguro('bl-card-produzido', '--');
+                setTextoSeguro('bl-sub-produzido', '--');
+                setTextoSeguro('bl-card-backlog', '--');
+                setTextoSeguro('bl-sub-backlog', '--');
+            }
+
+            let htmlRows = '';
+            dadosMes.forEach(r => {
+                const [yy, mm, dd] = r.data.split('-');
+                const dtBR = `${dd}/${mm}/${yy}`;
+                htmlRows += `
+                    <tr style="background: rgba(15, 23, 42, 0.45); color: #ffffff;">
+                        <td style="font-weight: 700; color: #ffffff;">${dtBR}</td>
+                        <td><span style="color: #00d2ff; font-weight: 800;">${r.perfil !== null ? r.perfil : '-'}</span></td>
+                        <td style="color: #e0f2fe; font-weight: 700;">${r.total_pecas !== null ? formatarNumeroInteiro(r.total_pecas) : '-'}</td>
+                        <td style="color: #fcd34d; font-weight: 700;">${r.capacidade !== null ? formatarNumeroInteiro(r.capacidade) : 'N/D'}</td>
+                        <td style="color: #34d399; font-weight: 700;">${formatarNumeroInteiro(r.produzido)}</td>
+                        <td style="color: #ff6b6b; font-weight: 800;">${formatarNumeroInteiro(r.backlog)}</td>
+                    </tr>`;
+            });
+            setHtmlSeguro('tbody-backlog-historico', htmlRows || `<tr><td colspan="6" style="text-align:center; padding: 16px; color:#a0aab5;">Sem histórico para ${mesSel}.</td></tr>`);
+
+            if (chartBacklogDemanda) {
+                chartBacklogDemanda.destroy();
+                chartBacklogDemanda = null;
+            }
+
+            // Calcula largura dinâmica: mantém as barras sempre largas (~110px/dia) e ativa rolagem horizontal quando crescer
+            const larguraVisivel = (viewport && viewport.clientWidth > 0) ? viewport.clientWidth : 1180;
+            const larguraNecessaria = dadosMes.length * LARGURA_MIN_DIA_BACKLOG_PX;
+            const usarScrollHorizontal = larguraNecessaria > larguraVisivel;
+            if (inner) {
+                inner.style.width = usarScrollHorizontal ? `${larguraNecessaria}px` : '100%';
+            }
+            elCanvas.style.width = '100%';
+            elCanvas.style.height = '100%';
+
+            const labels = dadosMes.map(r => {
+                const p = r.data.split('-');
+                return `${p[2]}/${p[1]}`;
+            });
+
+            // Em Chart.js, maior 'order' desenha PRIMEIRO (atrás) e menor 'order' desenha POR ÚLTIMO (na frente)
+            chartBacklogDemanda = new Chart(elCanvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Peças Produzidas',
+                            data: dadosMes.map(r => r.produzido),
+                            borderColor: 'rgba(0, 176, 155, 0.85)',
+                            backgroundColor: 'rgba(0, 176, 155, 0.22)',
+                            borderWidth: 2,
+                            pointRadius: 2.5,
+                            pointBackgroundColor: '#34d399',
+                            fill: 'origin',
+                            tension: 0.28,
+                            order: 4
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Total em Peças (Em Mãos)',
+                            data: dadosMes.map(r => r.total_pecas),
+                            backgroundColor: 'rgba(2, 155, 198, 0.84)',
+                            borderColor: 'rgba(0, 210, 255, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            categoryPercentage: 0.78,
+                            barPercentage: 0.88,
+                            order: 2
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Backlog',
+                            data: dadosMes.map(r => r.backlog),
+                            backgroundColor: 'rgba(195, 55, 55, 0.86)',
+                            borderColor: 'rgba(230, 67, 67, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            categoryPercentage: 0.78,
+                            barPercentage: 0.88,
+                            order: 2
+                        },
+                        {
+                            type: 'line',
+                            label: 'Capacidade (Sem VP)',
+                            data: dadosMes.map(r => r.capacidade),
+                            borderColor: 'rgba(246, 185, 59, 0.9)',
+                            backgroundColor: '#f6b93b',
+                            borderWidth: 1.8,
+                            borderDash: [6, 4],
+                            pointRadius: 2,
+                            pointHoverRadius: 5,
+                            spanGaps: true,
+                            fill: false,
+                            tension: 0.2,
+                            order: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    layout: { padding: { top: 10 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: items => {
+                                    if (!items.length) return '';
+                                    const idx = items[0].dataIndex;
+                                    const reg = dadosMes[idx];
+                                    return `Dia ${items[0].label} • Perfil Concluído: ${reg && reg.perfil ? reg.perfil : 'N/D'}`;
+                                },
+                                label: ctx => {
+                                    if (ctx.raw === null || ctx.raw === undefined) return `${ctx.dataset.label}: N/D`;
+                                    return `${ctx.dataset.label}: ${Number(ctx.raw).toLocaleString('pt-BR')} peças`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#cbd5e1', font: { size: 10.5, weight: 'bold' } }
+                        },
+                        y: {
+                            grid: {
+                                color: ctx => (ctx.tick && ctx.tick.value === 0) ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.06)',
+                                lineWidth: ctx => (ctx.tick && ctx.tick.value === 0) ? 1.5 : 1
+                            },
+                            ticks: {
+                                color: '#a0aab5',
+                                font: { size: 10 },
+                                callback: v => formatarEixoMilhoes(v)
+                            }
+                        }
+                    }
+                },
+                plugins: [backlogBarLabelsPlugin]
+            });
+
+            renderizarLegendaFixaBacklog(legendBar, chartBacklogDemanda);
+
+            // Se houver rolagem horizontal (ex.: >11 dias), foca automaticamente nos dias mais recentes à direita
+            if (viewport && usarScrollHorizontal) {
+                requestAnimationFrame(() => {
+                    viewport.scrollLeft = viewport.scrollWidth;
+                });
+            }
+        }
     </script>
     <!-- RASTREAMENTO DE CLIQUES (CLARITY SMART EVENTS) -->
     <script>
