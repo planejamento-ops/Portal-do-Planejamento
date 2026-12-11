@@ -414,9 +414,9 @@ window.dadosDemandaDiaria = {
     },
     {
       "data": "2026-12-11",
-      "perfil": 40,
+      "perfil": 38,
       "total_pecas": 1900602,
-      "capacidade": 679245,
+      "capacidade": 645283,
       "produzido": 222051,
       "backlog": -1678551
     }
