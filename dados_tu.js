@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "12/12/2026 11:15",
+  "atualizado_em": "12/12/2026 11:49",
   "total_tus": 61,
   "caixas_total_mes": 161377,
   "caixas_ln_mes": 91372,
@@ -1298,14 +1298,14 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "carteira_ln": {
-          "perfil": 47,
-          "cx": 3018,
-          "pcs": 141925
+          "perfil": 46,
+          "cx": 2408,
+          "pcs": 111510
         },
         "carteira_gv": {
-          "perfil": 38,
-          "cx": 3585,
-          "pcs": 135264
+          "perfil": 37,
+          "cx": 2692,
+          "pcs": 100836
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1318,31 +1318,31 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "outras_ln": {
-          "perfil": 8,
-          "cx": 2,
-          "pcs": 17
+          "perfil": 0,
+          "cx": 0,
+          "pcs": 0
         },
         "outras_gv": {
-          "perfil": 19,
-          "cx": 42,
-          "pcs": 783
+          "perfil": 0,
+          "cx": 0,
+          "pcs": 0
         },
         "total_geral": {
-          "cx": 6647,
-          "pcs": 277989,
+          "cx": 5100,
+          "pcs": 212346,
           "perfil": 42
         }
       }
     }
   },
-  "caixas_pendentes": 6647,
-  "caixas_ln_pend": 3020,
-  "caixas_gv_pend": 3627,
-  "pecas_pendentes": 277989,
-  "pecas_ln_pend": 141942,
-  "pecas_gv_pend": 136047,
-  "carretas_pendentes": 5,
-  "progresso_pct": 76,
+  "caixas_pendentes": 5100,
+  "caixas_ln_pend": 2408,
+  "caixas_gv_pend": 2692,
+  "pecas_pendentes": 212346,
+  "pecas_ln_pend": 111510,
+  "pecas_gv_pend": 100836,
+  "carretas_pendentes": 4,
+  "progresso_pct": 84,
   "atendimentos_em_andamento": [
     "SPI"
   ],
@@ -1350,17 +1350,17 @@ window.dadosDashboard = {
     "Atraso em SPC"
   ],
   "proxima_carteira": {
-    "carreta": "Carreta 18",
-    "tu_resumida": "...3964",
+    "carreta": "Carreta 19 LONA",
+    "tu_resumida": "...3943",
     "uf": "SPI"
   },
   "proxima_varejo": null,
   "proxima_estojo": null,
   "pendencias_por_canal": {
     "varejo": 0,
-    "carteira": 5,
+    "carteira": 4,
     "estojo": 0,
-    "outras": 1
+    "outras": 0
   },
   "perfis_geral": {
     "varejo_ln": {
@@ -1421,14 +1421,14 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "carteira_ln": {
-      "perfil": 47,
-      "cx": 3018,
-      "pcs": 141925
+      "perfil": 46,
+      "cx": 2408,
+      "pcs": 111510
     },
     "carteira_gv": {
-      "perfil": 38,
-      "cx": 3585,
-      "pcs": 135264
+      "perfil": 37,
+      "cx": 2692,
+      "pcs": 100836
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1441,18 +1441,18 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "outras_ln": {
-      "perfil": 8,
-      "cx": 2,
-      "pcs": 17
+      "perfil": 0,
+      "cx": 0,
+      "pcs": 0
     },
     "outras_gv": {
-      "perfil": 19,
-      "cx": 42,
-      "pcs": 783
+      "perfil": 0,
+      "cx": 0,
+      "pcs": 0
     },
     "total_geral": {
-      "cx": 6647,
-      "pcs": 277989,
+      "cx": 5100,
+      "pcs": 212346,
       "perfil": 42
     }
   }
