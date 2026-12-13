@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "13/12/2026 12:01",
+  "atualizado_em": "13/12/2026 13:00",
   "taxa_abs": 8.2,
   "total_faltas_mes": 352,
   "deficit": 22,
