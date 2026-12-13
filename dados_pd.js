@@ -1,12 +1,12 @@
 window.dadosPD = {
-  "atualizado_em": "12/12/2026 23:01",
-  "taxa_abs": 8.3,
+  "atualizado_em": "13/12/2026 00:01",
+  "taxa_abs": 8.2,
   "total_faltas_mes": 352,
   "deficit": 22,
   "fi_dias": 102,
   "fj_dias": 68,
   "ferias": 9,
-  "data_padrao_setor": "2026-12-12",
+  "data_padrao_setor": "2026-12-13",
   "resumo_diario_map": {
     "2026-12-01": {
       "taxa_abs": 7.7,
@@ -3953,7 +3953,7 @@ window.dadosPD = {
     {
       "turno": "3º Turno",
       "faltas": 151,
-      "taxa": 10.4
+      "taxa": 10.1
     },
     {
       "turno": "2º Turno",
@@ -3975,7 +3975,7 @@ window.dadosPD = {
     {
       "setor": "PICKING GV + REWORK",
       "faltas": 76,
-      "taxa": 10.6
+      "taxa": 10.3
     },
     {
       "setor": "CARGA E DESCARGA",
@@ -3985,7 +3985,7 @@ window.dadosPD = {
     {
       "setor": "RECEBIMENTO",
       "faltas": 31,
-      "taxa": 5.0
+      "taxa": 4.8
     },
     {
       "setor": "REABASTECIMENTO",
@@ -4012,7 +4012,7 @@ window.dadosPD = {
     {
       "lider": "TARCISIO RICARDO MARTINS CLARO",
       "faltas": 33,
-      "taxa": 12.2
+      "taxa": 11.4
     },
     {
       "lider": "WALLACE BORATO AGUIAR",
@@ -4037,7 +4037,7 @@ window.dadosPD = {
     {
       "lider": "RICARDO EUGENIO LAURINDO",
       "faltas": 13,
-      "taxa": 6.2
+      "taxa": 5.8
     },
     {
       "lider": "GEOVANI PAULO PAULINO JUNIOR",
@@ -4072,7 +4072,7 @@ window.dadosPD = {
     {
       "lider": "CLEITON MAGNO SILVA JUVENTINO",
       "faltas": 4,
-      "taxa": 22.2
+      "taxa": 20.0
     },
     {
       "lider": "EDMILSON BERTOLDO",
@@ -4090,13 +4090,7 @@ window.dadosPD = {
       "taxa": 2.1
     }
   ],
-  "alertas_pendentes": [
-    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
-    "<strong style='color:#ffffff;'>T1</strong>: EDSON SANTOS CAMPOS",
-    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
-  ],
+  "alertas_pendentes": [],
   "horas_turno_cfg": {
     "1": 7.1,
     "2": 6.98,
@@ -13600,15 +13594,15 @@ window.dadosPD = {
   },
   "resumo_horas_mes": {
     "DIRETO_GERAL": {
-      "hc_escalado": 4054,
-      "hc_pres": 3759,
+      "hc_escalado": 4090,
+      "hc_pres": 3795,
       "hc_fi": 175,
       "hc_fj": 120,
       "hc_abs": 295,
       "hc_esc": 169,
       "hc_desl": 51,
-      "h_escalada": 26807.7,
-      "h_disp": 24892.5,
+      "h_escalada": 27017.5,
+      "h_disp": 25102.4,
       "h_fi": 1136.8,
       "h_fj": 778.4,
       "h_abs": 1915.1,
@@ -13648,31 +13642,31 @@ window.dadosPD = {
       "pct_disp": 93.9
     },
     "DIRETO_3": {
-      "hc_escalado": 1422,
-      "hc_pres": 1289,
+      "hc_escalado": 1458,
+      "hc_pres": 1325,
       "hc_fi": 79,
       "hc_fj": 54,
       "hc_abs": 133,
       "hc_esc": 72,
       "hc_desl": 18,
-      "h_escalada": 8290.3,
-      "h_disp": 7514.9,
+      "h_escalada": 8500.1,
+      "h_disp": 7724.7,
       "h_fi": 460.6,
       "h_fj": 314.8,
       "h_abs": 775.4,
       "h_esc": 419.8,
-      "pct_disp": 90.6
+      "pct_disp": 90.9
     },
     "TOTAL_GERAL": {
-      "hc_escalado": 4205,
-      "hc_pres": 3904,
+      "hc_escalado": 4241,
+      "hc_pres": 3940,
       "hc_fi": 175,
       "hc_fj": 126,
       "hc_abs": 301,
       "hc_esc": 178,
       "hc_desl": 51,
-      "h_escalada": 27852.3,
-      "h_disp": 25894.6,
+      "h_escalada": 28062.2,
+      "h_disp": 26104.4,
       "h_fi": 1136.8,
       "h_fj": 821.0,
       "h_abs": 1957.7,
@@ -13712,20 +13706,20 @@ window.dadosPD = {
       "pct_disp": 94.1
     },
     "TOTAL_3": {
-      "hc_escalado": 1437,
-      "hc_pres": 1304,
+      "hc_escalado": 1473,
+      "hc_pres": 1340,
       "hc_fi": 79,
       "hc_fj": 54,
       "hc_abs": 133,
       "hc_esc": 81,
       "hc_desl": 18,
-      "h_escalada": 8377.7,
-      "h_disp": 7602.3,
+      "h_escalada": 8587.6,
+      "h_disp": 7812.2,
       "h_fi": 460.6,
       "h_fj": 314.8,
       "h_abs": 775.4,
       "h_esc": 472.2,
-      "pct_disp": 90.7
+      "pct_disp": 91.0
     }
   },
   "evolucao_horas_mes": {
