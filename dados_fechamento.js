@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "13/12/2026 08:30",
-  "progresso_geral_pct": 91,
-  "total_cxs_geral": 38840,
+  "atualizado_em": "13/12/2026 09:34",
+  "progresso_geral_pct": 79,
+  "total_cxs_geral": 44901,
   "total_loaded_cxs_geral": 35688,
-  "total_pending_cxs_geral": 3152,
+  "total_pending_cxs_geral": 9213,
   "cards_atendimentos": {
     "CARTEIRA": {
       "SPI": {
@@ -17,6 +17,18 @@ window.dadosFechamento = {
         "pendentes_fr_cx": 1030,
         "pct": 96,
         "status_atend": "EM ANDAMENTO"
+      },
+      "SPC": {
+        "total_cxs": 6061,
+        "loaded_cxs": 0,
+        "rampa_cxs": 0,
+        "pending_cxs": 6061,
+        "finalizadas_gv_cx": 0,
+        "finalizadas_fr_cx": 0,
+        "pendentes_gv_cx": 4448,
+        "pendentes_fr_cx": 1613,
+        "pct": 0,
+        "status_atend": "PENDENTE"
       }
     },
     "VAREJO": {
@@ -164,6 +176,45 @@ window.dadosFechamento = {
       "caixas_processadas": 59,
       "pct": 17,
       "status": "EM RAMPA"
+    },
+    {
+      "uf": "SPC",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 01",
+      "tu": "610000013982",
+      "total_caixas": 1964,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1964,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SPC",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 02",
+      "tu": "610000013983",
+      "total_caixas": 2155,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 2155,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SPC",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 03",
+      "tu": "610000014011",
+      "total_caixas": 1942,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1942,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
     },
     {
       "uf": "SP",
