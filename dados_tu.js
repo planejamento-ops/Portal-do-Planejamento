@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "14/12/2026 02:15",
-  "total_tus": 77,
-  "caixas_total_mes": 204956,
-  "caixas_ln_mes": 107322,
-  "caixas_gv_mes": 97634,
-  "pecas_total_mes": 8682988,
-  "pecas_ln_mes": 4582770,
-  "pecas_gv_mes": 4100218,
+  "atualizado_em": "14/12/2026 02:48",
+  "total_tus": 81,
+  "caixas_total_mes": 206581,
+  "caixas_ln_mes": 108931,
+  "caixas_gv_mes": 97650,
+  "pecas_total_mes": 8705474,
+  "pecas_ln_mes": 4604931,
+  "pecas_gv_mes": 4100543,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,22 +1233,22 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 204956,
-      "caixas_ln": 107322,
-      "caixas_gv": 97634,
-      "pecas": 8682988,
-      "pecas_ln": 4582770,
-      "pecas_gv": 4100218,
+      "caixas": 206581,
+      "caixas_ln": 108931,
+      "caixas_gv": 97650,
+      "pecas": 8705474,
+      "pecas_ln": 4604931,
+      "pecas_gv": 4100543,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
-          "cx": 18376,
-          "pcs": 282862
+          "cx": 19985,
+          "pcs": 305023
         },
         "varejo_gv": {
           "perfil": 32,
-          "cx": 949,
-          "pcs": 30290
+          "cx": 965,
+          "pcs": 30615
         },
         "carteira_ln": {
           "perfil": 48,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53720
         },
         "total_geral": {
-          "cx": 204956,
-          "pcs": 8682988,
+          "cx": 206581,
+          "pcs": 8705474,
           "perfil": 42
         }
       },
@@ -1363,13 +1363,13 @@ window.dadosDashboard = {
   "perfis_geral": {
     "varejo_ln": {
       "perfil": 15,
-      "cx": 18376,
-      "pcs": 282862
+      "cx": 19985,
+      "pcs": 305023
     },
     "varejo_gv": {
       "perfil": 32,
-      "cx": 949,
-      "pcs": 30290
+      "cx": 965,
+      "pcs": 30615
     },
     "carteira_ln": {
       "perfil": 48,
@@ -1402,8 +1402,8 @@ window.dadosDashboard = {
       "pcs": 53720
     },
     "total_geral": {
-      "cx": 204956,
-      "pcs": 8682988,
+      "cx": 206581,
+      "pcs": 8705474,
       "perfil": 42
     }
   },
