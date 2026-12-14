@@ -1,12 +1,12 @@
 window.dadosPD = {
-  "atualizado_em": "13/12/2026 23:00",
+  "atualizado_em": "14/12/2026 00:00",
   "taxa_abs": 8.2,
-  "total_faltas_mes": 353,
+  "total_faltas_mes": 355,
   "deficit": 22,
-  "fi_dias": 102,
+  "fi_dias": 103,
   "fj_dias": 68,
   "ferias": 9,
-  "data_padrao_setor": "2026-12-13",
+  "data_padrao_setor": "2026-12-14",
   "resumo_diario_map": {
     "2026-12-01": {
       "taxa_abs": 7.7,
@@ -4095,7 +4095,7 @@ window.dadosPD = {
   "tabela_turnos": [
     {
       "turno": "3º Turno",
-      "faltas": 151,
+      "faltas": 153,
       "taxa": 10.1
     },
     {
@@ -4122,8 +4122,8 @@ window.dadosPD = {
     },
     {
       "setor": "CARGA E DESCARGA",
-      "faltas": 46,
-      "taxa": 7.1
+      "faltas": 48,
+      "taxa": 7.2
     },
     {
       "setor": "RECEBIMENTO",
@@ -4169,7 +4169,7 @@ window.dadosPD = {
     },
     {
       "lider": "DIEGO CUNHA BOER",
-      "faltas": 21,
+      "faltas": 23,
       "taxa": 9.2
     },
     {
@@ -4234,26 +4234,7 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
-    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
-    "<strong style='color:#ffffff;'>T1</strong>: EDSON SANTOS CAMPOS",
-    "<strong style='color:#ffffff;'>T1</strong>: GABRIELLY DA SILVA ALEXANDRIA",
-    "<strong style='color:#ffffff;'>T1</strong>: MARCIO VINICIO AMANCIO JUNIOR",
-    "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
-    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: EDMILSON BERTOLDO",
-    "<strong style='color:#ffffff;'>T2</strong>: FABIANE ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: FLAVIO MARTINS RUFINO",
-    "<strong style='color:#ffffff;'>T2</strong>: GEOVANI PAULO PAULINO JUNIOR",
-    "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
-    "<strong style='color:#ffffff;'>T2</strong>: MARIA GABRIELE SANTANA ALVES",
-    "<strong style='color:#ffffff;'>T2</strong>: RENAN ALVES REZENDE",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T3</strong>: DIEGO CUNHA BOER",
-    "<strong style='color:#ffffff;'>T3</strong>: JAQUELINE RODRIGUES DE CARVALHO",
-    "<strong style='color:#ffffff;'>T3</strong>: MARCONDES DOS SANTOS",
-    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
+    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>"
   ],
   "horas_turno_cfg": {
     "1": 7.1,
@@ -14044,19 +14025,19 @@ window.dadosPD = {
   },
   "resumo_horas_mes": {
     "DIRETO_GERAL": {
-      "hc_escalado": 4115,
-      "hc_pres": 3819,
-      "hc_fi": 175,
+      "hc_escalado": 4135,
+      "hc_pres": 3838,
+      "hc_fi": 176,
       "hc_fj": 121,
-      "hc_abs": 296,
-      "hc_esc": 169,
-      "hc_desl": 51,
-      "h_escalada": 27195.0,
-      "h_disp": 25272.8,
-      "h_fi": 1136.8,
+      "hc_abs": 297,
+      "hc_esc": 173,
+      "hc_desl": 52,
+      "h_escalada": 27311.6,
+      "h_disp": 25383.6,
+      "h_fi": 1142.6,
       "h_fj": 785.5,
-      "h_abs": 1922.2,
-      "h_esc": 1101.5,
+      "h_abs": 1928.1,
+      "h_esc": 1124.8,
       "pct_disp": 92.9
     },
     "DIRETO_1": {
@@ -14092,36 +14073,36 @@ window.dadosPD = {
       "pct_disp": 93.9
     },
     "DIRETO_3": {
-      "hc_escalado": 1458,
-      "hc_pres": 1325,
-      "hc_fi": 79,
+      "hc_escalado": 1478,
+      "hc_pres": 1344,
+      "hc_fi": 80,
       "hc_fj": 54,
-      "hc_abs": 133,
-      "hc_esc": 72,
-      "hc_desl": 18,
-      "h_escalada": 8500.1,
-      "h_disp": 7724.7,
-      "h_fi": 460.6,
+      "hc_abs": 134,
+      "hc_esc": 76,
+      "hc_desl": 19,
+      "h_escalada": 8616.7,
+      "h_disp": 7835.5,
+      "h_fi": 466.4,
       "h_fj": 314.8,
-      "h_abs": 775.4,
-      "h_esc": 419.8,
+      "h_abs": 781.2,
+      "h_esc": 443.1,
       "pct_disp": 90.9
     },
     "TOTAL_GERAL": {
-      "hc_escalado": 4266,
-      "hc_pres": 3964,
-      "hc_fi": 175,
+      "hc_escalado": 4286,
+      "hc_pres": 3983,
+      "hc_fi": 176,
       "hc_fj": 127,
-      "hc_abs": 302,
-      "hc_esc": 178,
-      "hc_desl": 51,
-      "h_escalada": 28239.7,
-      "h_disp": 26274.8,
-      "h_fi": 1136.8,
+      "hc_abs": 303,
+      "hc_esc": 182,
+      "hc_desl": 52,
+      "h_escalada": 28356.3,
+      "h_disp": 26385.6,
+      "h_fi": 1142.6,
       "h_fj": 828.1,
-      "h_abs": 1964.8,
-      "h_esc": 1154.0,
-      "pct_disp": 93.0
+      "h_abs": 1970.7,
+      "h_esc": 1177.3,
+      "pct_disp": 93.1
     },
     "TOTAL_1": {
       "hc_escalado": 1308,
@@ -14156,19 +14137,19 @@ window.dadosPD = {
       "pct_disp": 94.1
     },
     "TOTAL_3": {
-      "hc_escalado": 1473,
-      "hc_pres": 1340,
-      "hc_fi": 79,
+      "hc_escalado": 1493,
+      "hc_pres": 1359,
+      "hc_fi": 80,
       "hc_fj": 54,
-      "hc_abs": 133,
-      "hc_esc": 81,
-      "hc_desl": 18,
-      "h_escalada": 8587.6,
-      "h_disp": 7812.2,
-      "h_fi": 460.6,
+      "hc_abs": 134,
+      "hc_esc": 85,
+      "hc_desl": 19,
+      "h_escalada": 8704.2,
+      "h_disp": 7923.0,
+      "h_fi": 466.4,
       "h_fj": 314.8,
-      "h_abs": 775.4,
-      "h_esc": 472.2,
+      "h_abs": 781.2,
+      "h_esc": 495.6,
       "pct_disp": 91.0
     }
   },
