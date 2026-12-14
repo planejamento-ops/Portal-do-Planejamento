@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "2.7",
-  "atualizado_em": "14/12/2026 04:55",
+  "atualizado_em": "14/12/2026 06:55",
   "fotografia_dia": {
     "data_referencia": "13/12/2026 (23:59:59)",
     "cards_atendimentos": {
@@ -14,39 +14,14 @@ window.dadosDemandaDiaria = {
           "total_tu_gv_cx": 27629,
           "total_tu_fr_pcs": 852665,
           "total_tu_gv_pcs": 1165461,
-          "finalizadas_fr_cx": 1076,
-          "pendentes_fr_cx": 14874,
+          "finalizadas_fr_cx": 1121,
+          "pendentes_fr_cx": 14829,
           "finalizadas_gv_cx": 3101,
           "pendentes_gv_cx": 24528,
           "finalizadas_fr_pcs": 0,
           "pendentes_fr_pcs": 852665,
           "finalizadas_gv_pcs": 0,
           "pendentes_gv_pcs": 1165461,
-          "backlog_wms_fr_cx": 0,
-          "backlog_wms_gv_cx": 0,
-          "backlog_wms_fr_pcs": 0,
-          "backlog_wms_gv_pcs": 0,
-          "is_wms": false
-        }
-      },
-      "SPI": {
-        "GERAL": {
-          "total_wms_fr_cx": 0,
-          "total_wms_gv_cx": 0,
-          "total_wms_fr_pcs": 0,
-          "total_wms_gv_pcs": 0,
-          "total_tu_fr_cx": 18771,
-          "total_tu_gv_cx": 17620,
-          "total_tu_fr_pcs": 851091,
-          "total_tu_gv_pcs": 670223,
-          "finalizadas_fr_cx": 18716,
-          "pendentes_fr_cx": 55,
-          "finalizadas_gv_cx": 17613,
-          "pendentes_gv_cx": 7,
-          "finalizadas_fr_pcs": 813736,
-          "pendentes_fr_pcs": 37355,
-          "finalizadas_gv_pcs": 639971,
-          "pendentes_gv_pcs": 30252,
           "backlog_wms_fr_cx": 0,
           "backlog_wms_gv_cx": 0,
           "backlog_wms_fr_pcs": 0,
@@ -106,8 +81,8 @@ window.dadosDemandaDiaria = {
       }
     }
   },
-  "etapa_meia_noite": "04H",
-  "congelado_definitivo": false,
+  "etapa_meia_noite": "FINAL",
+  "congelado_definitivo": true,
   "historico_backlog": [
     {
       "data": "2026-10-31",
@@ -463,11 +438,11 @@ window.dadosDemandaDiaria = {
     },
     {
       "data": "2026-12-14",
-      "perfil": 36,
-      "total_pecas": 3876074,
-      "capacidade": 611321,
-      "produzido": 1453707,
-      "backlog": -2422367
+      "perfil": 44,
+      "total_pecas": 2354760,
+      "capacidade": 747170,
+      "produzido": 0,
+      "backlog": -2354760
     }
   ]
 };
