@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "14/12/2026 23:00",
+  "atualizado_em": "15/12/2026 00:01",
   "taxa_abs": 8.5,
   "total_faltas_mes": 400,
   "deficit": 23,
@@ -4425,10 +4425,7 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
-    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
-    "<strong style='color:#ffffff;'>T2</strong>: LUIS PAULO REIS",
-    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE"
+    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>"
   ],
   "horas_turno_cfg": {
     "1": 7.1,
