@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "15/12/2026 17:00",
+  "atualizado_em": "15/12/2026 18:01",
   "taxa_abs": 8.5,
   "total_faltas_mes": 434,
   "deficit": 25,
@@ -4737,6 +4737,7 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
+    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
