@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "16/12/2026 06:45",
+  "atualizado_em": "16/12/2026 07:19",
   "total_tus": 63,
-  "caixas_total_mes": 223158,
-  "caixas_ln_mes": 116214,
-  "caixas_gv_mes": 106944,
-  "pecas_total_mes": 9397991,
-  "pecas_ln_mes": 4914813,
-  "pecas_gv_mes": 4483178,
+  "caixas_total_mes": 234694,
+  "caixas_ln_mes": 121730,
+  "caixas_gv_mes": 112964,
+  "pecas_total_mes": 9935459,
+  "pecas_ln_mes": 5206579,
+  "pecas_gv_mes": 4728880,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,12 +1233,12 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 223158,
-      "caixas_ln": 116214,
-      "caixas_gv": 106944,
-      "pecas": 9397991,
-      "pecas_ln": 4914813,
-      "pecas_gv": 4483178,
+      "caixas": 234694,
+      "caixas_ln": 121730,
+      "caixas_gv": 112964,
+      "pecas": 9935459,
+      "pecas_ln": 5206579,
+      "pecas_gv": 4728880,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
@@ -1252,13 +1252,13 @@ window.dadosDashboard = {
         },
         "carteira_ln": {
           "perfil": 49,
-          "cx": 92282,
-          "pcs": 4514955
+          "cx": 97798,
+          "pcs": 4806721
         },
         "carteira_gv": {
           "perfil": 42,
-          "cx": 104253,
-          "pcs": 4395654
+          "cx": 110273,
+          "pcs": 4641356
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53720
         },
         "total_geral": {
-          "cx": 223158,
-          "pcs": 9397991,
+          "cx": 234694,
+          "pcs": 9935459,
           "perfil": 42
         }
       },
@@ -1298,14 +1298,14 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "carteira_ln": {
-          "perfil": 58,
-          "cx": 3931,
-          "pcs": 226938
+          "perfil": 55,
+          "cx": 9447,
+          "pcs": 518704
         },
         "carteira_gv": {
           "perfil": 41,
-          "cx": 8056,
-          "pcs": 332107
+          "cx": 14076,
+          "pcs": 577809
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1328,19 +1328,19 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "total_geral": {
-          "cx": 11987,
-          "pcs": 559045,
+          "cx": 23523,
+          "pcs": 1096513,
           "perfil": 47
         }
       }
     }
   },
-  "caixas_pendentes": 11987,
-  "caixas_ln_pend": 3931,
-  "caixas_gv_pend": 8056,
-  "pecas_pendentes": 559045,
-  "pecas_ln_pend": 226938,
-  "pecas_gv_pend": 332107,
+  "caixas_pendentes": 23523,
+  "caixas_ln_pend": 9447,
+  "caixas_gv_pend": 14076,
+  "pecas_pendentes": 1096513,
+  "pecas_ln_pend": 518704,
+  "pecas_gv_pend": 577809,
   "carretas_pendentes": 16,
   "progresso_pct": 5,
   "atendimentos_em_andamento": [
@@ -1376,13 +1376,13 @@ window.dadosDashboard = {
     },
     "carteira_ln": {
       "perfil": 49,
-      "cx": 92282,
-      "pcs": 4514955
+      "cx": 97798,
+      "pcs": 4806721
     },
     "carteira_gv": {
       "perfil": 42,
-      "cx": 104253,
-      "pcs": 4395654
+      "cx": 110273,
+      "pcs": 4641356
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1405,8 +1405,8 @@ window.dadosDashboard = {
       "pcs": 53720
     },
     "total_geral": {
-      "cx": 223158,
-      "pcs": 9397991,
+      "cx": 234694,
+      "pcs": 9935459,
       "perfil": 42
     }
   },
@@ -1422,14 +1422,14 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "carteira_ln": {
-      "perfil": 58,
-      "cx": 3931,
-      "pcs": 226938
+      "perfil": 55,
+      "cx": 9447,
+      "pcs": 518704
     },
     "carteira_gv": {
       "perfil": 41,
-      "cx": 8056,
-      "pcs": 332107
+      "cx": 14076,
+      "pcs": 577809
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1452,8 +1452,8 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "total_geral": {
-      "cx": 11987,
-      "pcs": 559045,
+      "cx": 23523,
+      "pcs": 1096513,
       "perfil": 47
     }
   }
