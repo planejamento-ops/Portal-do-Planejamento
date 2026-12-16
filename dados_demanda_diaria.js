@@ -115,6 +115,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 980979,
       "capacidade": 730189,
       "produzido": 477531,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -503448
     },
     {
@@ -123,6 +125,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": null,
       "capacidade": null,
       "produzido": 17654,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -485794
     },
     {
@@ -131,6 +135,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1386464,
       "capacidade": 628302,
       "produzido": 602582,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -783882
     },
     {
@@ -139,6 +145,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1086567,
       "capacidade": 679245,
       "produzido": 731141,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -355426
     },
     {
@@ -147,6 +155,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1433024,
       "capacidade": 696226,
       "produzido": 711272,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -721752
     },
     {
@@ -155,6 +165,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 653059,
       "capacidade": 662264,
       "produzido": 527317,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -125742
     },
     {
@@ -163,6 +175,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1208617,
       "capacidade": 679245,
       "produzido": 768231,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -440386
     },
     {
@@ -171,6 +185,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2242061,
       "capacidade": 730189,
       "produzido": 560154,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1681907
     },
     {
@@ -179,6 +195,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": null,
       "capacidade": null,
       "produzido": 27285,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1654622
     },
     {
@@ -187,6 +205,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1775290,
       "capacidade": 747170,
       "produzido": 678190,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1097100
     },
     {
@@ -195,6 +215,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1183239,
       "capacidade": 730189,
       "produzido": 608608,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -574631
     },
     {
@@ -203,6 +225,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2027142,
       "capacidade": 730189,
       "produzido": 713524,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1313618
     },
     {
@@ -211,6 +235,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1338044,
       "capacidade": 764151,
       "produzido": 701582,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -636462
     },
     {
@@ -219,6 +245,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1175679,
       "capacidade": 730189,
       "produzido": 600112,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -575567
     },
     {
@@ -227,6 +255,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 895878,
       "capacidade": 747170,
       "produzido": 450856,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -445022
     },
     {
@@ -235,6 +265,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 3448801,
       "capacidade": null,
       "produzido": 80264,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -3368537
     },
     {
@@ -243,6 +275,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1411476,
       "capacidade": 628302,
       "produzido": 469631,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -941845
     },
     {
@@ -251,6 +285,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 971223,
       "capacidade": 713208,
       "produzido": 707733,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -263490
     },
     {
@@ -259,6 +295,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1564244,
       "capacidade": 696226,
       "produzido": 688203,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -876041
     },
     {
@@ -267,6 +305,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2518321,
       "capacidade": 696226,
       "produzido": 598512,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1919809
     },
     {
@@ -275,6 +315,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2493637,
       "capacidade": null,
       "produzido": 312492,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -2181145
     },
     {
@@ -283,6 +325,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1818592,
       "capacidade": 662264,
       "produzido": 420378,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1398214
     },
     {
@@ -291,6 +335,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1989301,
       "capacidade": null,
       "produzido": 189061,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1800240
     },
     {
@@ -299,6 +345,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2022158,
       "capacidade": 662264,
       "produzido": 528116,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1494042
     },
     {
@@ -307,6 +355,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1680382,
       "capacidade": 713208,
       "produzido": 541271,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1139111
     },
     {
@@ -315,6 +365,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2767825,
       "capacidade": 628302,
       "produzido": 528749,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -2239076
     },
     {
@@ -323,6 +375,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2129230,
       "capacidade": 713208,
       "produzido": 604178,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1525052
     },
     {
@@ -331,6 +385,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2855504,
       "capacidade": 832075,
       "produzido": 14283,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -2841221
     },
     {
@@ -339,6 +395,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 3786141,
       "capacidade": 933962,
       "produzido": 13361,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -3772780
     },
     {
@@ -347,6 +405,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2458968,
       "capacidade": null,
       "produzido": 573,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -2458395
     },
     {
@@ -355,6 +415,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1228945,
       "capacidade": 781132,
       "produzido": 216594,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1012351
     },
     {
@@ -363,6 +425,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2705535,
       "capacidade": 679245,
       "produzido": 993694,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
       "backlog": -1711841
     },
     {
@@ -371,6 +435,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2992652,
       "capacidade": 781132,
       "produzido": 311453,
+      "realizado_dia": 752711,
+      "realizado_dia_cxs": 17090,
       "backlog": -2681199
     },
     {
@@ -379,6 +445,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2972657,
       "capacidade": 747170,
       "produzido": 1059525,
+      "realizado_dia": 764495,
+      "realizado_dia_cxs": 18382,
       "backlog": -1913132
     },
     {
@@ -387,6 +455,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2766171,
       "capacidade": 662264,
       "produzido": 529947,
+      "realizado_dia": 713927,
+      "realizado_dia_cxs": 16323,
       "backlog": -2236224
     },
     {
@@ -395,6 +465,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1752215,
       "capacidade": 764151,
       "produzido": 1187121,
+      "realizado_dia": 684947,
+      "realizado_dia_cxs": 15085,
       "backlog": -565094
     },
     {
@@ -403,6 +475,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": null,
       "capacidade": null,
       "produzido": 0,
+      "realizado_dia": 477105,
+      "realizado_dia_cxs": 11116,
       "backlog": -565094
     },
     {
@@ -411,6 +485,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 2857162,
       "capacidade": 730189,
       "produzido": 1927548,
+      "realizado_dia": 263619,
+      "realizado_dia_cxs": 6829,
       "backlog": -929614
     },
     {
@@ -419,6 +495,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1136919,
       "capacidade": 662264,
       "produzido": 800990,
+      "realizado_dia": 593499,
+      "realizado_dia_cxs": 14437,
       "backlog": -335929
     },
     {
@@ -427,6 +505,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1770256,
       "capacidade": 713208,
       "produzido": 1186075,
+      "realizado_dia": 402580,
+      "realizado_dia_cxs": 10781,
       "backlog": -584181
     },
     {
@@ -435,6 +515,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1048627,
       "capacidade": 543396,
       "produzido": 642404,
+      "realizado_dia": 495562,
+      "realizado_dia_cxs": 13330,
       "backlog": -406223
     },
     {
@@ -443,6 +525,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1900602,
       "capacidade": 407547,
       "produzido": 222051,
+      "realizado_dia": 563405,
+      "realizado_dia_cxs": 15073,
       "backlog": -1678551
     },
     {
@@ -451,6 +535,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1519877,
       "capacidade": 645283,
       "produzido": 831415,
+      "realizado_dia": 641904,
+      "realizado_dia_cxs": 16512,
       "backlog": -688462
     },
     {
@@ -459,6 +545,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": null,
       "capacidade": null,
       "produzido": 0,
+      "realizado_dia": 652386,
+      "realizado_dia_cxs": 16076,
       "backlog": -688462
     },
     {
@@ -467,6 +555,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 3606640,
       "capacidade": 747170,
       "produzido": 1723466,
+      "realizado_dia": 264116,
+      "realizado_dia_cxs": 6412,
       "backlog": -1883174
     },
     {
@@ -475,6 +565,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 3645313,
       "capacidade": 730189,
       "produzido": 1018170,
+      "realizado_dia": 835863,
+      "realizado_dia_cxs": 19535,
       "backlog": -2627143
     },
     {
@@ -483,6 +575,8 @@ window.dadosDemandaDiaria = {
       "total_pecas": 3617395,
       "capacidade": 764151,
       "produzido": 1793465,
+      "realizado_dia": 813065,
+      "realizado_dia_cxs": 18766,
       "backlog": -1823930
     }
   ]
