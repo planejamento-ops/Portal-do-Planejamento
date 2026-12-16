@@ -1,10 +1,10 @@
 window.dadosMovimentacoes = {
-  "atualizado_em": "15/12/2026 23:31",
-  "total_dia": 77,
-  "pendentes_hoje": 18,
-  "pendentes_antigas": 0,
-  "etiquetas_totais": 77,
-  "etiquetas_pendentes": 18,
+  "atualizado_em": "16/12/2026 00:05",
+  "total_dia": 0,
+  "pendentes_hoje": 0,
+  "pendentes_antigas": 18,
+  "etiquetas_totais": 0,
+  "etiquetas_pendentes": 0,
   "tabela_pendentes": [
     {
       "data": "15/12",
@@ -132,24 +132,24 @@ window.dadosMovimentacoes = {
   "resumo_turnos": {
     "1º Turno": {
       "Agrupamento de PK": 0,
-      "Balanceamento": 2,
-      "Cadastro": 51,
+      "Balanceamento": 0,
+      "Cadastro": 0,
       "Cadastro PK": 0,
       "Limpeza Saldo": 0
     },
     "2º Turno": {
       "Agrupamento de PK": 0,
       "Balanceamento": 0,
-      "Cadastro": 1,
+      "Cadastro": 0,
       "Cadastro PK": 0,
       "Limpeza Saldo": 0
     },
     "3º Turno": {
       "Agrupamento de PK": 0,
-      "Balanceamento": 3,
-      "Cadastro": 3,
+      "Balanceamento": 0,
+      "Cadastro": 5,
       "Cadastro PK": 0,
-      "Limpeza Saldo": 1
+      "Limpeza Saldo": 0
     }
   }
 };
