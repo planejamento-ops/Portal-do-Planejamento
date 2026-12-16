@@ -1,21 +1,21 @@
 window.dadosFechamento = {
-  "atualizado_em": "16/12/2026 04:33",
-  "progresso_geral_pct": 18,
-  "total_cxs_geral": 48096,
+  "atualizado_em": "16/12/2026 05:06",
+  "progresso_geral_pct": 17,
+  "total_cxs_geral": 49087,
   "total_loaded_cxs_geral": 8705,
-  "total_pending_cxs_geral": 39391,
+  "total_pending_cxs_geral": 40382,
   "cards_atendimentos": {
     "VAREJO": {
       "SP": {
-        "total_cxs": 4517,
+        "total_cxs": 5508,
         "loaded_cxs": 0,
         "rampa_cxs": 335,
-        "pending_cxs": 4182,
+        "pending_cxs": 5173,
         "finalizadas_gv_cx": 0,
         "finalizadas_fr_cx": 335,
-        "pendentes_gv_cx": 75,
-        "pendentes_fr_cx": 4107,
-        "pct": 7,
+        "pendentes_gv_cx": 170,
+        "pendentes_fr_cx": 5003,
+        "pct": 6,
         "status_atend": "EM ANDAMENTO"
       }
     },
@@ -494,6 +494,32 @@ window.dadosFechamento = {
     {
       "uf": "SP",
       "atendimento": "VAREJO",
+      "carreta": "Carreta 46",
+      "tu": "610000014046",
+      "total_caixas": 187,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 187,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
+      "carreta": "Carreta 46",
+      "tu": "610000014047",
+      "total_caixas": 523,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 523,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
       "carreta": "Carreta 43",
       "tu": "610000014050",
       "total_caixas": 276,
@@ -552,6 +578,19 @@ window.dadosFechamento = {
       "caixas_carregadas": 0,
       "caixas_rampa": 0,
       "caixas_pendentes_sap": 358,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "SP",
+      "atendimento": "VAREJO",
+      "carreta": "Carreta 46",
+      "tu": "610000014070",
+      "total_caixas": 281,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 281,
       "caixas_processadas": 0,
       "pct": 0,
       "status": "PENDENTE"
