@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "16/12/2026 19:01",
+  "atualizado_em": "16/12/2026 20:01",
   "taxa_abs": 8.8,
   "total_faltas_mes": 479,
   "deficit": 25,
@@ -5033,6 +5033,7 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
+    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
