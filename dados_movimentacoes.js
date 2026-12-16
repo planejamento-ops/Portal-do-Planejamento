@@ -1,5 +1,5 @@
 window.dadosMovimentacoes = {
-  "atualizado_em": "15/12/2026 21:16",
+  "atualizado_em": "15/12/2026 21:51",
   "total_dia": 77,
   "pendentes_hoje": 18,
   "pendentes_antigas": 0,
@@ -127,80 +127,7 @@ window.dadosMovimentacoes = {
       "tipo_dep": "BGLD"
     }
   ],
-  "tabela_ie": [
-    {
-      "item": "94146",
-      "para": "LN-5-38-3-4-2"
-    },
-    {
-      "item": "56868",
-      "para": "LN-2-09-4-2-2"
-    },
-    {
-      "item": "51467",
-      "para": "LN-4-23-3-2-5"
-    },
-    {
-      "item": "89494",
-      "para": "LN-4-33-2-1-3"
-    },
-    {
-      "item": "94821",
-      "para": "LN-5-38-4-2-3"
-    },
-    {
-      "item": "94200",
-      "para": "LN-4-21-3-4-4"
-    },
-    {
-      "item": "86044",
-      "para": "LN-3-25-1-3-2"
-    },
-    {
-      "item": "95903",
-      "para": "LN-3-21-2-1-2"
-    },
-    {
-      "item": "94867",
-      "para": "LN-5-28-1-2-4"
-    },
-    {
-      "item": "90869",
-      "para": "LN-4-19-2-1-1"
-    },
-    {
-      "item": "53518",
-      "para": "LN-4-21-4-3-6"
-    },
-    {
-      "item": "85899",
-      "para": "LN-5-36-3-3-3"
-    },
-    {
-      "item": "83960",
-      "para": "LN-5-38-4-2-2"
-    },
-    {
-      "item": "51969",
-      "para": "LN-5-38-3-4-5"
-    },
-    {
-      "item": "47411",
-      "para": "LN-3-17-4-2-5"
-    },
-    {
-      "item": "86306",
-      "para": "LN-3-23-1-2-3"
-    },
-    {
-      "item": "59574",
-      "para": "LN-3-18-3-3-1"
-    },
-    {
-      "item": "84808",
-      "para": "LN-4-21-3-4-2"
-    }
-  ],
+  "tabela_ie": [],
   "tabela_cf": [],
   "resumo_turnos": {
     "1º Turno": {
