@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "2.8",
-  "atualizado_em": "16/12/2026 16:49",
+  "atualizado_em": "16/12/2026 16:53",
   "fotografia_dia": {
     "data_referencia": "15/12/2026 (23:59:59)",
     "realizado_24h_pcs": 815409,
@@ -599,12 +599,12 @@ window.dadosDemandaDiaria = {
     {
       "data": "2026-12-16",
       "perfil": 45,
-      "total_pecas": 3617395,
+      "total_pecas": 5221950,
       "capacidade": 764151,
       "produzido": 1793465,
       "realizado_dia": 813065,
       "realizado_dia_cxs": 18766,
-      "backlog": -1823930
+      "backlog": -3428485
     }
   ]
 };
