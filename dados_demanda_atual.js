@@ -1,8 +1,8 @@
 window.dadosDemandaAtual = {
   "versao_motor": "2.8",
-  "atualizado_em": "16/12/2026 14:37",
+  "atualizado_em": "16/12/2026 15:20",
   "fotografia_dia": {
-    "data_referencia": "16/12/2026 14:37 (Ao Vivo)",
+    "data_referencia": "16/12/2026 15:20 (Ao Vivo)",
     "cards_atendimentos": {
       "MGI": {
         "GERAL": {
