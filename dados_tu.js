@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "16/12/2026 05:04",
+  "atualizado_em": "16/12/2026 05:38",
   "total_tus": 63,
-  "caixas_total_mes": 209133,
-  "caixas_ln_mes": 111359,
-  "caixas_gv_mes": 97774,
-  "pecas_total_mes": 8741953,
-  "pecas_ln_mes": 4638221,
-  "pecas_gv_mes": 4103732,
+  "caixas_total_mes": 223158,
+  "caixas_ln_mes": 116214,
+  "caixas_gv_mes": 106944,
+  "pecas_total_mes": 9397991,
+  "pecas_ln_mes": 4914813,
+  "pecas_gv_mes": 4483178,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,12 +1233,12 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 209133,
-      "caixas_ln": 111359,
-      "caixas_gv": 97774,
-      "pecas": 8741953,
-      "pecas_ln": 4638221,
-      "pecas_gv": 4103732,
+      "caixas": 223158,
+      "caixas_ln": 116214,
+      "caixas_gv": 106944,
+      "pecas": 9397991,
+      "pecas_ln": 4914813,
+      "pecas_gv": 4483178,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
@@ -1251,14 +1251,14 @@ window.dadosDashboard = {
           "pcs": 33804
         },
         "carteira_ln": {
-          "perfil": 48,
-          "cx": 87427,
-          "pcs": 4238363
+          "perfil": 49,
+          "cx": 92282,
+          "pcs": 4514955
         },
         "carteira_gv": {
           "perfil": 42,
-          "cx": 95083,
-          "pcs": 4016208
+          "cx": 104253,
+          "pcs": 4395654
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53720
         },
         "total_geral": {
-          "cx": 209133,
-          "pcs": 8741953,
+          "cx": 223158,
+          "pcs": 9397991,
           "perfil": 42
         }
       },
@@ -1298,14 +1298,14 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "carteira_ln": {
-          "perfil": 0,
-          "cx": 0,
-          "pcs": 0
+          "perfil": 57,
+          "cx": 4855,
+          "pcs": 276592
         },
         "carteira_gv": {
-          "perfil": 0,
-          "cx": 0,
-          "pcs": 0
+          "perfil": 41,
+          "cx": 9170,
+          "pcs": 379446
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1328,19 +1328,19 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "total_geral": {
-          "cx": 0,
-          "pcs": 0,
-          "perfil": 0
+          "cx": 14025,
+          "pcs": 656038,
+          "perfil": 47
         }
       }
     }
   },
-  "caixas_pendentes": 0,
-  "caixas_ln_pend": 0,
-  "caixas_gv_pend": 0,
-  "pecas_pendentes": 0,
-  "pecas_ln_pend": 0,
-  "pecas_gv_pend": 0,
+  "caixas_pendentes": 14025,
+  "caixas_ln_pend": 4855,
+  "caixas_gv_pend": 9170,
+  "pecas_pendentes": 656038,
+  "pecas_ln_pend": 276592,
+  "pecas_gv_pend": 379446,
   "carretas_pendentes": 17,
   "progresso_pct": 0,
   "atendimentos_em_andamento": [
@@ -1375,14 +1375,14 @@ window.dadosDashboard = {
       "pcs": 33804
     },
     "carteira_ln": {
-      "perfil": 48,
-      "cx": 87427,
-      "pcs": 4238363
+      "perfil": 49,
+      "cx": 92282,
+      "pcs": 4514955
     },
     "carteira_gv": {
       "perfil": 42,
-      "cx": 95083,
-      "pcs": 4016208
+      "cx": 104253,
+      "pcs": 4395654
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1405,8 +1405,8 @@ window.dadosDashboard = {
       "pcs": 53720
     },
     "total_geral": {
-      "cx": 209133,
-      "pcs": 8741953,
+      "cx": 223158,
+      "pcs": 9397991,
       "perfil": 42
     }
   },
@@ -1422,14 +1422,14 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "carteira_ln": {
-      "perfil": 0,
-      "cx": 0,
-      "pcs": 0
+      "perfil": 57,
+      "cx": 4855,
+      "pcs": 276592
     },
     "carteira_gv": {
-      "perfil": 0,
-      "cx": 0,
-      "pcs": 0
+      "perfil": 41,
+      "cx": 9170,
+      "pcs": 379446
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1452,9 +1452,9 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "total_geral": {
-      "cx": 0,
-      "pcs": 0,
-      "perfil": 0
+      "cx": 14025,
+      "pcs": 656038,
+      "perfil": 47
     }
   }
 };
