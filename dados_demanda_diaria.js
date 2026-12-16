@@ -383,17 +383,17 @@ window.dadosDemandaDiaria = {
     },
     {
       "data": "2026-12-04",
-      "perfil": 40,
+      "perfil": 39,
       "total_pecas": 2766171,
-      "capacidade": 679245,
+      "capacidade": 662264,
       "produzido": 529947,
       "backlog": -2236224
     },
     {
       "data": "2026-12-05",
-      "perfil": 40,
+      "perfil": 45,
       "total_pecas": 1752215,
-      "capacidade": 679245,
+      "capacidade": 764151,
       "produzido": 1187121,
       "backlog": -565094
     },
@@ -407,83 +407,83 @@ window.dadosDemandaDiaria = {
     },
     {
       "data": "2026-12-07",
-      "perfil": 40,
+      "perfil": 43,
       "total_pecas": 2857162,
-      "capacidade": 679245,
+      "capacidade": 730189,
       "produzido": 1927548,
       "backlog": -929614
     },
     {
       "data": "2026-12-08",
-      "perfil": 40,
+      "perfil": 39,
       "total_pecas": 1136919,
-      "capacidade": 679245,
+      "capacidade": 662264,
       "produzido": 800990,
       "backlog": -335929
     },
     {
       "data": "2026-12-09",
-      "perfil": 40,
+      "perfil": 42,
       "total_pecas": 1770256,
-      "capacidade": 679245,
+      "capacidade": 713208,
       "produzido": 1186075,
       "backlog": -584181
     },
     {
       "data": "2026-12-10",
-      "perfil": 40,
+      "perfil": 32,
       "total_pecas": 1048627,
-      "capacidade": 679245,
+      "capacidade": 543396,
       "produzido": 642404,
       "backlog": -406223
     },
     {
       "data": "2026-12-11",
-      "perfil": 38,
+      "perfil": 24,
       "total_pecas": 1900602,
-      "capacidade": 645283,
+      "capacidade": 407547,
       "produzido": 222051,
       "backlog": -1678551
     },
     {
       "data": "2026-12-12",
-      "perfil": 30,
-      "total_pecas": 3807057,
-      "capacidade": 509434,
-      "produzido": 517026,
-      "backlog": -3290031
+      "perfil": 38,
+      "total_pecas": 1519877,
+      "capacidade": 645283,
+      "produzido": 831415,
+      "backlog": -688462
     },
     {
       "data": "2026-12-13",
       "perfil": null,
-      "total_pecas": 3779767,
+      "total_pecas": null,
       "capacidade": null,
-      "produzido": 1099291,
-      "backlog": -2680476
+      "produzido": 0,
+      "backlog": -688462
     },
     {
       "data": "2026-12-14",
       "perfil": 44,
-      "total_pecas": 2354760,
+      "total_pecas": 3606640,
       "capacidade": 747170,
-      "produzido": 0,
-      "backlog": -2354760
+      "produzido": 1723466,
+      "backlog": -1883174
     },
     {
       "data": "2026-12-15",
-      "perfil": 45,
-      "total_pecas": 3569748,
-      "capacidade": 764151,
-      "produzido": 0,
-      "backlog": -3569748
+      "perfil": 43,
+      "total_pecas": 3645313,
+      "capacidade": 730189,
+      "produzido": 1018170,
+      "backlog": -2627143
     },
     {
       "data": "2026-12-16",
       "perfil": 45,
-      "total_pecas": 3541830,
+      "total_pecas": 3617395,
       "capacidade": 764151,
       "produzido": 1793465,
-      "backlog": -1748365
+      "backlog": -1823930
     }
   ]
 };
