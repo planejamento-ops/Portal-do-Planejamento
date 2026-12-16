@@ -1,8 +1,8 @@
 window.dadosDemandaAtual = {
   "versao_motor": "2.8",
-  "atualizado_em": "16/12/2026 16:36",
+  "atualizado_em": "16/12/2026 16:39",
   "fotografia_dia": {
-    "data_referencia": "16/12/2026 16:36 (Ao Vivo)",
+    "data_referencia": "16/12/2026 16:39 (Ao Vivo)",
     "realizado_24h_pcs": 320709,
     "realizado_24h_cxs": 11818,
     "cards_atendimentos": {
