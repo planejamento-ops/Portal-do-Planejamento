@@ -1,8 +1,10 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "2.8",
-  "atualizado_em": "16/12/2026 14:37",
+  "atualizado_em": "16/12/2026 16:36",
   "fotografia_dia": {
     "data_referencia": "15/12/2026 (23:59:59)",
+    "realizado_24h_pcs": 815409,
+    "realizado_24h_cxs": 18834,
     "cards_atendimentos": {
       "MGI": {
         "GERAL": {
@@ -43,8 +45,8 @@ window.dadosDemandaDiaria = {
           "pendentes_fr_cx": 2623,
           "finalizadas_gv_cx": 25285,
           "pendentes_gv_cx": 2344,
-          "finalizadas_fr_pcs": 708617,
-          "pendentes_fr_pcs": 144048,
+          "finalizadas_fr_pcs": 708565,
+          "pendentes_fr_pcs": 144100,
           "finalizadas_gv_pcs": 1072140,
           "pendentes_gv_pcs": 93321,
           "backlog_wms_fr_cx": 0,
