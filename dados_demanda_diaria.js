@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
-  "versao_motor": "2.7",
-  "atualizado_em": "16/12/2026 10:51",
+  "versao_motor": "2.8",
+  "atualizado_em": "16/12/2026 14:37",
   "fotografia_dia": {
     "data_referencia": "15/12/2026 (23:59:59)",
     "cards_atendimentos": {
@@ -43,10 +43,10 @@ window.dadosDemandaDiaria = {
           "pendentes_fr_cx": 2623,
           "finalizadas_gv_cx": 25285,
           "pendentes_gv_cx": 2344,
-          "finalizadas_fr_pcs": 708947,
-          "pendentes_fr_pcs": 143718,
-          "finalizadas_gv_pcs": 1071963,
-          "pendentes_gv_pcs": 93498,
+          "finalizadas_fr_pcs": 708617,
+          "pendentes_fr_pcs": 144048,
+          "finalizadas_gv_pcs": 1072140,
+          "pendentes_gv_pcs": 93321,
           "backlog_wms_fr_cx": 0,
           "backlog_wms_gv_cx": 0,
           "backlog_wms_fr_pcs": 0,
@@ -101,31 +101,6 @@ window.dadosDemandaDiaria = {
           "backlog_wms_gv_cx": 3982,
           "backlog_wms_fr_pcs": 146672,
           "backlog_wms_gv_pcs": 147047,
-          "is_wms": true
-        }
-      },
-      "SPI": {
-        "GERAL": {
-          "total_wms_fr_cx": 15488,
-          "total_wms_gv_cx": 16744,
-          "total_wms_fr_pcs": 775862,
-          "total_wms_gv_pcs": 667937,
-          "total_tu_fr_cx": 0,
-          "total_tu_gv_cx": 0,
-          "total_tu_fr_pcs": 0,
-          "total_tu_gv_pcs": 0,
-          "finalizadas_fr_cx": 0,
-          "pendentes_fr_cx": 0,
-          "finalizadas_gv_cx": 0,
-          "pendentes_gv_cx": 0,
-          "finalizadas_fr_pcs": 0,
-          "pendentes_fr_pcs": 0,
-          "finalizadas_gv_pcs": 0,
-          "pendentes_gv_pcs": 0,
-          "backlog_wms_fr_cx": 15488,
-          "backlog_wms_gv_cx": 16744,
-          "backlog_wms_fr_pcs": 775862,
-          "backlog_wms_gv_pcs": 667937,
           "is_wms": true
         }
       }
@@ -505,10 +480,10 @@ window.dadosDemandaDiaria = {
     {
       "data": "2026-12-16",
       "perfil": 45,
-      "total_pecas": 4985629,
+      "total_pecas": 3541830,
       "capacidade": 764151,
-      "produzido": 1793618,
-      "backlog": -3192011
+      "produzido": 1793465,
+      "backlog": -1748365
     }
   ]
 };
