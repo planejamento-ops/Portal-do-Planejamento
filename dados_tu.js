@@ -1,6 +1,6 @@
 window.dadosDashboard = {
-  "atualizado_em": "15/12/2026 23:29",
-  "total_tus": 69,
+  "atualizado_em": "16/12/2026 00:03",
+  "total_tus": 43,
   "caixas_total_mes": 208142,
   "caixas_ln_mes": 110463,
   "caixas_gv_mes": 97679,
@@ -1347,7 +1347,8 @@ window.dadosDashboard = {
     "SPC"
   ],
   "alertas_atraso": [
-    "Atraso em MGC"
+    "Atraso em MGC",
+    "Atraso em SPI"
   ],
   "proxima_carteira": {
     "carreta": "Carreta 21",
