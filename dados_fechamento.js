@@ -1,5 +1,5 @@
 window.dadosFechamento = {
-  "atualizado_em": "17/12/2026 18:11",
+  "atualizado_em": "17/12/2026 18:44",
   "progresso_geral_pct": 73,
   "total_cxs_geral": 36321,
   "total_loaded_cxs_geral": 26581,
@@ -61,19 +61,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 09",
-      "tu": "610000014023",
-      "total_caixas": 1899,
-      "caixas_carregadas": 1899,
-      "caixas_rampa": 0,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 1899,
-      "pct": 100,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "MGI",
       "atendimento": "CARTEIRA",
