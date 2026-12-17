@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "17/12/2026 05:00",
+  "atualizado_em": "17/12/2026 06:00",
   "taxa_abs": 8.9,
   "total_faltas_mes": 501,
   "deficit": 26,
@@ -5249,6 +5249,7 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
+    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
   ],
