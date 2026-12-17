@@ -172,6 +172,14 @@
         .card-purple { border-color: rgba(155, 89, 182, 0.3); } .card-purple .icon { color: #9b59b6; background: rgba(155, 89, 182, 0.12); } 
         .card-red { border-color: rgba(255, 75, 43, 0.3); } .card-red .icon { color: #ff4b2b; background: rgba(255, 75, 43, 0.12); } 
         .card-green { border-color: rgba(0, 176, 155, 0.3); } .card-green .icon { color: #00b09b; background: rgba(0, 176, 155, 0.12); }
+        #grid-cards-backlog { grid-template-columns: repeat(6, 1fr); gap: 9px; }
+        #grid-cards-backlog .tu-card { padding: 10px 10px; gap: 8px; }
+        #grid-cards-backlog .tu-card .icon { font-size: 20px; padding: 6px; }
+        #grid-cards-backlog .tu-info .label { font-size: 0.62rem; letter-spacing: 0.15px; }
+        #grid-cards-backlog .tu-info h3 { font-size: 1.13rem; }
+        #grid-cards-backlog .tu-info small { font-size: 0.63rem; }
+        @media (max-width: 1240px) { #grid-cards-backlog { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 720px)  { #grid-cards-backlog { grid-template-columns: repeat(2, 1fr); } }
 
         .card-progress { display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
         .card-progress-content { display: flex; align-items: center; gap: 8px; width: 100%; }
@@ -427,7 +435,7 @@
                 <div id="tab-demanda-diaria" class="tab-panel">
                     <div class="tu-header">
                         <div class="tu-title-group">
-                            <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária</h2>
+                            <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária (Acompanhamento)</h2>
                         </div>
                         <div class="wms-sub-toggles" style="margin-bottom: 0;">
                             <button class="btn-sub-tab active" id="btn-demanda-completa" onclick="mudarVisaoDemandaDiaria('COMPLETA')">DEMANDA COMPLETA</button>
@@ -531,8 +539,8 @@
                                 </div>
                             </div>
 
-                            <!-- 5 CARDS RESUMO DO ÚLTIMO FECHAMENTO DO MÊS -->
-                            <div class="tu-grid-main" style="grid-template-columns: repeat(5, 1fr);">
+                            <!-- 6 CARDS RESUMO DO ÚLTIMO FECHAMENTO DO MÊS -->
+                            <div class="tu-grid-main" id="grid-cards-backlog">
                                 <div class="tu-card card-cyan">
                                     <span class="material-symbols-outlined icon">inventory</span>
                                     <div class="tu-info">
@@ -571,6 +579,14 @@
                                         <span class="label">Demanda Pendente</span>
                                         <h3 id="bl-card-backlog" style="color: #ff6b6b;">--</h3>
                                         <small id="bl-sub-backlog" style="color: #ffffff; font-weight: 700;">Verificando atrasos...</small>
+                                    </div>
+                                </div>
+                                <div class="tu-card card-red" id="card-box-backlog-efetivo" style="border-color: rgba(230, 67, 67, 0.52); box-shadow: inset 0 0 14px rgba(230, 67, 67, 0.08);">
+                                    <span class="material-symbols-outlined icon" id="icon-backlog-efetivo">warning</span>
+                                    <div class="tu-info">
+                                        <span class="label">Backlog (Atraso)</span>
+                                        <h3 id="bl-card-atraso-pecas" style="color: #ff6b6b;">--</h3>
+                                        <small id="bl-sub-atraso-pecas" style="color: #cbd5e1; font-weight: 700;">Apurando peças em atraso...</small>
                                     </div>
                                 </div>
                             </div>
@@ -3532,7 +3548,7 @@
                 { dsIndex: 3, label: 'Capacidade (Sem VP)', cor: '#f6b93b' },
                 { dsIndex: 0, label: 'Peças Produzidas (Ondas)', cor: '#00b09b' },
                 { dsIndex: 1, label: 'Total em Peças (Em Mãos)', cor: '#00d2ff' },
-                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Backlog Real / Predição (Capacidade)' : 'Backlog', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
+                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Demanda Pendente / Predição (Capacidade)' : 'Pendente', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
             ];
 
             legendBar.innerHTML = '';
@@ -3811,7 +3827,14 @@
 
         function avaliarDemandasAtrasadasCard(dataRefCardISO, ehMesRecente) {
             if (!ehMesRecente) {
-                return { texto: 'Histórico fechado do mês', tooltip: 'Mês histórico encerrado' };
+                return {
+                    texto: 'Histórico fechado do mês',
+                    tooltip: 'Mês histórico encerrado',
+                    pecasAtraso: null,
+                    caixasAtraso: null,
+                    itensAtraso: [],
+                    ehHistorico: true
+                };
             }
 
             const agoraLocal = new Date();
@@ -3820,11 +3843,42 @@
             const dtAvalUTC = parseISODateUTC(dtAvalISO);
 
             const atrasadosMap = new Map();
+            const volumePendPorChave = new Map();
+
             const registrarAtraso = (chave, label, detalhe) => {
                 if (!atrasadosMap.has(chave)) atrasadosMap.set(chave, { label, detalhe });
             };
 
-            // 1. Alertas e alocações já apurados no Controle de TU (dados_tu.js -> dadosDashboard)
+            // 1. Mapeia volumes pendentes reais (peças e caixas) por canal/estojo na fotografia da Demanda Diária
+            const fonteDD = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
+            const cardsAtend = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.cards_atendimentos)
+                ? fonteDD.fotografia_dia.cards_atendimentos
+                : {};
+
+            Object.keys(cardsAtend).forEach(atend => {
+                const ufsObj = cardsAtend[atend] || {};
+                Object.keys(ufsObj).forEach(uf => {
+                    const item = ufsObj[uf];
+                    if (!item) return;
+                    const isEstojo = (atend === 'ESTOJO');
+                    const isWms = Boolean(item.is_wms);
+                    let canalUF = isEstojo ? String(uf).toUpperCase() : String(atend).toUpperCase();
+                    if (atend === 'VAREJO' || uf === 'SP') canalUF = 'VAREJO';
+
+                    const pendCx = isWms
+                        ? ((Number(item.backlog_wms_fr_cx) || 0) + (Number(item.backlog_wms_gv_cx) || 0))
+                        : ((Number(item.pendentes_fr_cx) || 0) + (Number(item.pendentes_gv_cx) || 0));
+                    const pendPcs = isWms
+                        ? ((Number(item.backlog_wms_fr_pcs) || 0) + (Number(item.backlog_wms_gv_pcs) || 0))
+                        : ((Number(item.pendentes_fr_pcs) || 0) + (Number(item.pendentes_gv_pcs) || 0));
+
+                    const chave = (isEstojo && canalUF !== 'VAREJO') ? `EST_${canalUF}` : canalUF;
+                    const ant = volumePendPorChave.get(chave) || { pcs: 0, cxs: 0 };
+                    volumePendPorChave.set(chave, { pcs: ant.pcs + pendPcs, cxs: ant.cxs + pendCx });
+                });
+            });
+
+            // 2. Alertas e alocações já apurados no Controle de TU (dados_tu.js -> dadosDashboard)
             const dashTU = (typeof dadosDashboard !== 'undefined' && dadosDashboard) ? dadosDashboard : null;
             const emAndamentoTU = (dashTU && Array.isArray(dashTU.atendimentos_em_andamento))
                 ? dashTU.atendimentos_em_andamento.map(s => String(s || '').toUpperCase())
@@ -3855,12 +3909,7 @@
                 }
             });
 
-            // 2. Demandas pendentes na Demanda Diária (WMS sem cartonizar ou TUs ainda não alocadas)
-            const fonteDD = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
-            const cardsAtend = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.cards_atendimentos)
-                ? fonteDD.fotografia_dia.cards_atendimentos
-                : {};
-
+            // 3. Demandas pendentes na Demanda Diária (WMS sem cartonizar ou TUs ainda não alocadas fora da tolerância)
             const estaAlocadoNoControleTU = (canalUF, isEstojo) => {
                 return emAndamentoTU.some(txt => {
                     if (!txt.includes(canalUF)) return false;
@@ -3914,7 +3963,14 @@
             });
 
             if (atrasadosMap.size === 0) {
-                return { texto: 'Em dia • Sem atrasos', tooltip: 'Todas as demandas dentro do calendário e tolerância de 1 dia' };
+                return {
+                    texto: 'Em dia • Sem atrasos',
+                    tooltip: 'Todas as demandas dentro do calendário e tolerância de 1 dia',
+                    pecasAtraso: 0,
+                    caixasAtraso: 0,
+                    itensAtraso: [],
+                    ehHistorico: false
+                };
             }
 
             const ordemExibicao = ['MGC', 'SPI', 'SPC', 'MGI', 'EST_MGC', 'EST_SPI', 'EST_SPC', 'EST_MGI', 'VAREJO'];
@@ -3927,9 +3983,31 @@
                 return a.localeCompare(b);
             });
 
+            let pecasAtraso = 0;
+            let caixasAtraso = 0;
+            const itensAtraso = [];
+
+            chavesOrdenadas.forEach(k => {
+                const info = atrasadosMap.get(k);
+                const vol = volumePendPorChave.get(k) || { pcs: 0, cxs: 0 };
+                pecasAtraso += vol.pcs;
+                caixasAtraso += vol.cxs;
+                itensAtraso.push({
+                    chave: k,
+                    label: info.label,
+                    pcs: vol.pcs,
+                    cxs: vol.cxs,
+                    detalhe: info.detalhe
+                });
+            });
+
             return {
                 texto: `Atraso: ${chavesOrdenadas.map(k => atrasadosMap.get(k).label).join(', ')}`,
-                tooltip: chavesOrdenadas.map(k => atrasadosMap.get(k).detalhe).join(' | ')
+                tooltip: chavesOrdenadas.map(k => atrasadosMap.get(k).detalhe).join(' | '),
+                pecasAtraso: pecasAtraso,
+                caixasAtraso: caixasAtraso,
+                itensAtraso: itensAtraso,
+                ehHistorico: false
             };
         }
 
@@ -4001,6 +4079,64 @@
                     elSubBacklog.style.color = '#ffffff';
                     elSubBacklog.title = statusAtraso.tooltip || statusAtraso.texto;
                 }
+
+                // Card 6: Backlog Efetivo (somente peças das demandas em atraso)
+                const elBoxEfetivo = document.getElementById('card-box-backlog-efetivo');
+                const elIconEfetivo = document.getElementById('icon-backlog-efetivo');
+                const elValEfetivo = document.getElementById('bl-card-atraso-pecas');
+                const elSubEfetivo = document.getElementById('bl-sub-atraso-pecas');
+
+                if (statusAtraso.ehHistorico) {
+                    setTextoSeguro('bl-card-atraso-pecas', '--');
+                    setTextoSeguro('bl-sub-atraso-pecas', 'Histórico fechado do mês');
+                    if (elValEfetivo) elValEfetivo.style.color = '#94a3b8';
+                    if (elSubEfetivo) { elSubEfetivo.style.color = '#94a3b8'; elSubEfetivo.title = statusAtraso.tooltip; }
+                    if (elBoxEfetivo) {
+                        elBoxEfetivo.className = 'tu-card card-red';
+                        elBoxEfetivo.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+                        elBoxEfetivo.style.boxShadow = 'none';
+                    }
+                    if (elIconEfetivo) elIconEfetivo.textContent = 'history';
+                } else if (statusAtraso.pecasAtraso > 0) {
+                    const valorNegativo = -Math.abs(statusAtraso.pecasAtraso);
+                    const pendenteAbs = Math.abs(Number(ult.backlog || 0));
+                    const pctDoPendente = pendenteAbs > 0
+                        ? `${Math.min(100, (statusAtraso.pecasAtraso / pendenteAbs) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% do pend.`
+                        : '';
+                    const cxsTxt = statusAtraso.caixasAtraso > 0 ? `${formatarNumeroInteiro(statusAtraso.caixasAtraso)} cxs` : '';
+                    const subEfetivo = [cxsTxt, pctDoPendente].filter(Boolean).join(' • ') || statusAtraso.texto;
+                    const tooltipDetalhado = statusAtraso.itensAtraso
+                        .map(it => `${it.label}: ${formatarNumeroInteiro(it.pcs)} pçs (${formatarNumeroInteiro(it.cxs)} cxs)`)
+                        .join(' | ');
+
+                    setTextoSeguro('bl-card-atraso-pecas', formatarNumeroInteiro(valorNegativo));
+                    setTextoSeguro('bl-sub-atraso-pecas', subEfetivo);
+                    if (elValEfetivo) elValEfetivo.style.color = '#ff6b6b';
+                    if (elSubEfetivo) {
+                        elSubEfetivo.style.color = '#ffffff';
+                        elSubEfetivo.title = tooltipDetalhado || statusAtraso.tooltip;
+                    }
+                    if (elBoxEfetivo) {
+                        elBoxEfetivo.className = 'tu-card card-red';
+                        elBoxEfetivo.style.borderColor = 'rgba(230, 67, 67, 0.55)';
+                        elBoxEfetivo.style.boxShadow = 'inset 0 0 14px rgba(230, 67, 67, 0.1)';
+                    }
+                    if (elIconEfetivo) elIconEfetivo.textContent = 'warning';
+                } else {
+                    setTextoSeguro('bl-card-atraso-pecas', '0');
+                    setTextoSeguro('bl-sub-atraso-pecas', 'Zero backlog em atraso');
+                    if (elValEfetivo) elValEfetivo.style.color = '#34d399';
+                    if (elSubEfetivo) {
+                        elSubEfetivo.style.color = '#6ee7b7';
+                        elSubEfetivo.title = 'Nenhuma peça fora da tolerância do calendário';
+                    }
+                    if (elBoxEfetivo) {
+                        elBoxEfetivo.className = 'tu-card card-green';
+                        elBoxEfetivo.style.borderColor = 'rgba(0, 176, 155, 0.45)';
+                        elBoxEfetivo.style.boxShadow = 'inset 0 0 14px rgba(0, 176, 155, 0.08)';
+                    }
+                    if (elIconEfetivo) elIconEfetivo.textContent = 'verified';
+                }
             } else {
                 setTextoSeguro('bl-card-total', '--');
                 setTextoSeguro('bl-sub-total', 'Sem registros no mês selecionado');
@@ -4012,6 +4148,8 @@
                 setTextoSeguro('bl-sub-realizado-dia', '--');
                 setTextoSeguro('bl-card-backlog', '--');
                 setTextoSeguro('bl-sub-backlog', '--');
+                setTextoSeguro('bl-card-atraso-pecas', '--');
+                setTextoSeguro('bl-sub-atraso-pecas', '--');
             }
 
             const exibirProjNoGrafico = Boolean(
@@ -4119,7 +4257,7 @@
                         },
                         {
                             type: 'bar',
-                            label: 'Backlog',
+                            label: 'Pendente',
                             data: [...dadosMes.map(r => r.backlog), ...diasProj.map(d => d.backlog)],
                             zerouCapIndices: zerouCapIndices,
                             backgroundColor: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog)
@@ -4179,7 +4317,7 @@
                                 label: ctx => {
                                     if (ctx.raw === null || ctx.raw === undefined) return null;
                                     const isProj = (ctx.dataIndex >= dadosMes.length);
-                                    const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Backlog Projetado' : ctx.dataset.label;
+                                    const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Pendente Projetado' : ctx.dataset.label;
                                     const sufixoZero = (isProj && ctx.raw === 0) ? ' (ZERADO!)' : '';
                                     return `${nomeSerie}: ${Number(ctx.raw).toLocaleString('pt-BR')} peças${sufixoZero}`;
                                 }
