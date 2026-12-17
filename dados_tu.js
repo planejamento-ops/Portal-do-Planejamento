@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "17/12/2026 14:07",
+  "atualizado_em": "17/12/2026 15:52",
   "total_tus": 69,
   "caixas_total_mes": 245358,
   "caixas_ln_mes": 127071,
@@ -1341,7 +1341,7 @@ window.dadosDashboard = {
   "pecas_pendentes": 369471,
   "pecas_ln_pend": 164976,
   "pecas_gv_pend": 204495,
-  "carretas_pendentes": 4,
+  "carretas_pendentes": 5,
   "progresso_pct": 0,
   "atendimentos_em_andamento": [
     "MGC"
