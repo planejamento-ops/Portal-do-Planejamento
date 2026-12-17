@@ -1664,7 +1664,7 @@
             // Força a leitura do arquivo mais recente SEMPRE, mesmo abrindo do PC local!
             const timestamp = `?v=${new Date().getTime()}`;
             
-            const scripts = ["dados_tu.js", "dados_movimentacoes.js", "dados_demandas.js", "dados_fechamento.js", "dados_pd.js", "dados_demanda_diaria.js", "dados_demanda_atual.js"];
+            const scripts = ["dados_tu.js", "dados_movimentacoes.js", "dados_demandas.js", "dados_fechamento.js", "dados_pd.js", "dados_demanda_diaria.js"];
             let carregados = 0;
             scripts.forEach(src => {
                 const script = document.createElement("script");
