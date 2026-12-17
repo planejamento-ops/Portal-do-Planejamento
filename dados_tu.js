@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "17/12/2026 02:52",
-  "total_tus": 59,
-  "caixas_total_mes": 234694,
-  "caixas_ln_mes": 121730,
-  "caixas_gv_mes": 112964,
-  "pecas_total_mes": 9935459,
-  "pecas_ln_mes": 5206579,
-  "pecas_gv_mes": 4728880,
+  "atualizado_em": "17/12/2026 03:25",
+  "total_tus": 63,
+  "caixas_total_mes": 236154,
+  "caixas_ln_mes": 123166,
+  "caixas_gv_mes": 112988,
+  "pecas_total_mes": 9955009,
+  "pecas_ln_mes": 5225706,
+  "pecas_gv_mes": 4729303,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,22 +1233,22 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 234694,
-      "caixas_ln": 121730,
-      "caixas_gv": 112964,
-      "pecas": 9935459,
-      "pecas_ln": 5206579,
-      "pecas_gv": 4728880,
+      "caixas": 236154,
+      "caixas_ln": 123166,
+      "caixas_gv": 112988,
+      "pecas": 9955009,
+      "pecas_ln": 5225706,
+      "pecas_gv": 4729303,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
-          "cx": 22413,
-          "pcs": 338313
+          "cx": 23849,
+          "pcs": 357440
         },
         "varejo_gv": {
           "perfil": 31,
-          "cx": 1089,
-          "pcs": 33804
+          "cx": 1113,
+          "pcs": 34227
         },
         "carteira_ln": {
           "perfil": 49,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53720
         },
         "total_geral": {
-          "cx": 234694,
-          "pcs": 9935459,
+          "cx": 236154,
+          "pcs": 9955009,
           "perfil": 42
         }
       },
@@ -1366,13 +1366,13 @@ window.dadosDashboard = {
   "perfis_geral": {
     "varejo_ln": {
       "perfil": 15,
-      "cx": 22413,
-      "pcs": 338313
+      "cx": 23849,
+      "pcs": 357440
     },
     "varejo_gv": {
       "perfil": 31,
-      "cx": 1089,
-      "pcs": 33804
+      "cx": 1113,
+      "pcs": 34227
     },
     "carteira_ln": {
       "perfil": 49,
@@ -1405,8 +1405,8 @@ window.dadosDashboard = {
       "pcs": 53720
     },
     "total_geral": {
-      "cx": 234694,
-      "pcs": 9935459,
+      "cx": 236154,
+      "pcs": 9955009,
       "perfil": 42
     }
   },
