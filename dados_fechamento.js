@@ -1,20 +1,20 @@
 window.dadosFechamento = {
-  "atualizado_em": "17/12/2026 09:01",
+  "atualizado_em": "17/12/2026 09:36",
   "progresso_geral_pct": 68,
   "total_cxs_geral": 27021,
-  "total_loaded_cxs_geral": 18504,
-  "total_pending_cxs_geral": 8517,
+  "total_loaded_cxs_geral": 18507,
+  "total_pending_cxs_geral": 8514,
   "cards_atendimentos": {
     "CARTEIRA": {
       "MGI": {
         "total_cxs": 25561,
-        "loaded_cxs": 16101,
-        "rampa_cxs": 2190,
-        "pending_cxs": 7270,
+        "loaded_cxs": 16153,
+        "rampa_cxs": 2141,
+        "pending_cxs": 7267,
         "finalizadas_gv_cx": 11815,
-        "finalizadas_fr_cx": 6476,
+        "finalizadas_fr_cx": 6479,
         "pendentes_gv_cx": 3375,
-        "pendentes_fr_cx": 3895,
+        "pendentes_fr_cx": 3892,
         "pct": 71,
         "status_atend": "EM ANDAMENTO"
       }
@@ -35,19 +35,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "MGI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 08 Lona",
-      "tu": "610000013994",
-      "total_caixas": 1070,
-      "caixas_carregadas": 1018,
-      "caixas_rampa": 49,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 1067,
-      "pct": 99,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "MGI",
       "atendimento": "CARTEIRA",
