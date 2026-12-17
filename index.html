@@ -570,7 +570,7 @@
                                     <div class="tu-info">
                                         <span class="label">Demanda Pendente</span>
                                         <h3 id="bl-card-backlog" style="color: #ff6b6b;">--</h3>
-                                        <small id="bl-sub-backlog">Previsão: --</small>
+                                        <small id="bl-sub-backlog" style="color: #ffffff; font-weight: 700;">Verificando atrasos...</small>
                                     </div>
                                 </div>
                             </div>
@@ -3532,7 +3532,7 @@
                 { dsIndex: 3, label: 'Capacidade (Sem VP)', cor: '#f6b93b' },
                 { dsIndex: 0, label: 'Peças Produzidas (Ondas)', cor: '#00b09b' },
                 { dsIndex: 1, label: 'Total em Peças (Em Mãos)', cor: '#00d2ff' },
-                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Backlog Real / Predição (Ritmo 24h)' : 'Backlog', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
+                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Backlog Real / Predição (Capacidade)' : 'Backlog', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
             ];
 
             legendBar.innerHTML = '';
@@ -3575,36 +3575,29 @@
             const ult = serieCompleta[serieCompleta.length - 1];
             const backlogInicial = Number(ult.backlog || 0);
 
-            // Busca o último Realizado 24h referente a um dia útil/sábado (data da foto - 1 dia != domingo)
+            // Usa a Capacidade do Perfil (Sem VP) mais recente como ritmo de queima da projeção futura
             let ritmoBase = 0;
+            let perfilBase = null;
             for (let i = serieCompleta.length - 1; i >= 0; i--) {
                 const it = serieCompleta[i];
-                if (it && it.realizado_dia && Number(it.realizado_dia) > 0) {
-                    const pDt = String(it.data).split('-').map(Number);
-                    const dtProd = new Date(Date.UTC(pDt[0], pDt[1] - 1, pDt[2]));
-                    dtProd.setUTCDate(dtProd.getUTCDate() - 1);
-                    if (dtProd.getUTCDay() !== 0) {
-                        ritmoBase = Number(it.realizado_dia);
-                        break;
-                    }
+                if (it && it.capacidade && Number(it.capacidade) > 0) {
+                    ritmoBase = Number(it.capacidade);
+                    perfilBase = it.perfil || null;
+                    break;
                 }
             }
-            // Fallback para qualquer realizado_dia > 0 ou capacidade caso o filtro seja um mês antigo sem Realizado 24h
+            // Fallback para Realizado 24h apenas se nenhum dia da série tiver Perfil/Capacidade definido
             if (!ritmoBase) {
                 for (let i = serieCompleta.length - 1; i >= 0; i--) {
                     if (serieCompleta[i].realizado_dia && Number(serieCompleta[i].realizado_dia) > 0) {
                         ritmoBase = Number(serieCompleta[i].realizado_dia);
                         break;
                     }
-                    if (serieCompleta[i].capacidade && Number(serieCompleta[i].capacidade) > 0) {
-                        ritmoBase = Number(serieCompleta[i].capacidade);
-                        break;
-                    }
                 }
             }
 
             if (backlogInicial >= 0 || !ritmoBase) {
-                return { zerado: backlogInicial >= 0, ritmoBase: ritmoBase, diasProj: [], ultimoPasso: null, diasExatos: 0 };
+                return { zerado: backlogInicial >= 0, ritmoBase: ritmoBase, perfilBase: perfilBase, diasProj: [], ultimoPasso: null, diasExatos: 0 };
             }
 
             const saldoAbs = Math.abs(backlogInicial);
@@ -3644,6 +3637,7 @@
             return {
                 zerado: false,
                 ritmoBase: ritmoBase,
+                perfilBase: perfilBase,
                 diasExatos: saldoAbs / ritmoBase,
                 ultimoPasso: todosPassos.length ? todosPassos[todosPassos.length - 1] : null,
                 diasProj: todosPassos.slice(0, MAX_DIAS_GRAFICO_PROJ_BACKLOG)
@@ -3750,6 +3744,195 @@
             });
         }
 
+        // ==========================================================================
+        // AVALIAÇÃO DE ATRASO: CALENDÁRIO OFICIAL (+1D TOLERÂNCIA) + CONTROLE DE TU
+        // SEG: MGC | TER: SPI | QUI: SPC | SEX: MGI | VAREJO: Diário
+        // ==========================================================================
+        const CALENDARIO_ATEND_DOW = { MGC: 1, SPI: 2, SPC: 4, MGI: 5 }; // UTC: 1=Seg, 2=Ter, 4=Qui, 5=Sex
+
+        function parseISODateUTC(isoStr) {
+            if (!isoStr || typeof isoStr !== 'string') return null;
+            const m = isoStr.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (!m) return null;
+            return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+        }
+
+        function contarDiasOperacionais(dtInicioUTC, dtFimUTC) {
+            if (!dtInicioUTC || !dtFimUTC || dtFimUTC <= dtInicioUTC) return 0;
+            let dias = 0;
+            const cur = new Date(dtInicioUTC.getTime());
+            while (cur < dtFimUTC) {
+                cur.setUTCDate(cur.getUTCDate() + 1);
+                if (cur.getUTCDay() !== 0) dias++; // Domingo sem expedição não consome tolerância
+            }
+            return dias;
+        }
+
+        function obterDataBaseCalendarioOnda(dtAvalUTC, canalUF, dtOndaWmsUTC) {
+            const targetDow = CALENDARIO_ATEND_DOW[canalUF];
+            if (targetDow === undefined) return dtOndaWmsUTC || null; // Varejo (diário)
+
+            const diffBack = (dtAvalUTC.getUTCDay() - targetDow + 7) % 7;
+            const ultCalend = new Date(dtAvalUTC.getTime());
+            ultCalend.setUTCDate(ultCalend.getUTCDate() - diffBack);
+
+            const proxCalend = new Date(ultCalend.getTime());
+            proxCalend.setUTCDate(proxCalend.getUTCDate() + 7);
+
+            if (dtOndaWmsUTC) {
+                const msDia = 86400000;
+                if (dtOndaWmsUTC < ultCalend) {
+                    const diasAntes = Math.round((ultCalend - dtOndaWmsUTC) / msDia);
+                    return diasAntes <= 2 ? ultCalend : dtOndaWmsUTC;
+                }
+                const diasParaProx = Math.round((proxCalend - dtOndaWmsUTC) / msDia);
+                const avalParaProx = Math.round((proxCalend - dtAvalUTC) / msDia);
+                if (diasParaProx <= 2 && avalParaProx <= 2) return proxCalend;
+                return ultCalend;
+            }
+            return ultCalend;
+        }
+
+        function buscarUltimaDataOndaWMS(canalUF, isEstojo, dtAvalISO) {
+            if (typeof dadosDemandaWMS === 'undefined' || !Array.isArray(dadosDemandaWMS.ondas)) return null;
+            const candidatas = dadosDemandaWMS.ondas.filter(o => {
+                if (!o || o.onda_atual !== canalUF || !o.data_onda) return false;
+                if (dtAvalISO && o.data_onda > dtAvalISO) return false;
+                const bloco = isEstojo ? o.real_kit : o.real_carteira;
+                if (!bloco) return false;
+                const cxs = (Number(bloco.fr && bloco.fr.cxs) || 0) + (Number(bloco.gv && bloco.gv.cxs) || 0);
+                const pcs = (Number(bloco.fr && bloco.fr.pcs) || 0) + (Number(bloco.gv && bloco.gv.pcs) || 0);
+                return (cxs + pcs) > 0;
+            });
+            if (!candidatas.length) return null;
+            candidatas.sort((a, b) => b.data_onda.localeCompare(a.data_onda));
+            return parseISODateUTC(candidatas[0].data_onda);
+        }
+
+        function avaliarDemandasAtrasadasCard(dataRefCardISO, ehMesRecente) {
+            if (!ehMesRecente) {
+                return { texto: 'Histórico fechado do mês', tooltip: 'Mês histórico encerrado' };
+            }
+
+            const agoraLocal = new Date();
+            const hojeLocalISO = `${agoraLocal.getFullYear()}-${String(agoraLocal.getMonth() + 1).padStart(2, '0')}-${String(agoraLocal.getDate()).padStart(2, '0')}`;
+            const dtAvalISO = (dataRefCardISO && dataRefCardISO > hojeLocalISO) ? dataRefCardISO : hojeLocalISO;
+            const dtAvalUTC = parseISODateUTC(dtAvalISO);
+
+            const atrasadosMap = new Map();
+            const registrarAtraso = (chave, label, detalhe) => {
+                if (!atrasadosMap.has(chave)) atrasadosMap.set(chave, { label, detalhe });
+            };
+
+            // 1. Alertas e alocações já apurados no Controle de TU (dados_tu.js -> dadosDashboard)
+            const dashTU = (typeof dadosDashboard !== 'undefined' && dadosDashboard) ? dadosDashboard : null;
+            const emAndamentoTU = (dashTU && Array.isArray(dashTU.atendimentos_em_andamento))
+                ? dashTU.atendimentos_em_andamento.map(s => String(s || '').toUpperCase())
+                : [];
+            const alertasBrutosTU = (dashTU && Array.isArray(dashTU.alertas_atraso))
+                ? dashTU.alertas_atraso.map(s => String(s || '').trim()).filter(Boolean)
+                : [];
+
+            const regexSemAtraso = /^(nenhum|sem\s+|tudo\s+em\s+dia|em\s+dia|ok\b|0\b|--|-+$)/i;
+            const canaisConhecidos = ['MGC', 'SPI', 'SPC', 'MGI', 'VAREJO'];
+
+            alertasBrutosTU.forEach(alerta => {
+                if (regexSemAtraso.test(alerta)) return;
+                const up = alerta.toUpperCase();
+                const ehEst = up.includes('ESTOJO') || up.includes('KIT');
+                let achouCanal = false;
+                canaisConhecidos.forEach(c => {
+                    if (up.includes(c)) {
+                        achouCanal = true;
+                        const chave = (ehEst && c !== 'VAREJO') ? `EST_${c}` : c;
+                        const rotulo = (ehEst && c !== 'VAREJO') ? `Est. ${c}` : c;
+                        registrarAtraso(chave, rotulo, `${rotulo}: atraso no Controle de TU (${alerta})`);
+                    }
+                });
+                if (!achouCanal) {
+                    const limpo = alerta.replace(/^atraso[:\s-]*/i, '').trim();
+                    if (limpo) registrarAtraso(limpo.toUpperCase(), limpo, `Controle de TU: ${alerta}`);
+                }
+            });
+
+            // 2. Demandas pendentes na Demanda Diária (WMS sem cartonizar ou TUs ainda não alocadas)
+            const fonteDD = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
+            const cardsAtend = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.cards_atendimentos)
+                ? fonteDD.fotografia_dia.cards_atendimentos
+                : {};
+
+            const estaAlocadoNoControleTU = (canalUF, isEstojo) => {
+                return emAndamentoTU.some(txt => {
+                    if (!txt.includes(canalUF)) return false;
+                    const txtEhEstojo = txt.includes('ESTOJO') || txt.includes('KIT');
+                    return isEstojo ? txtEhEstojo : !txtEhEstojo;
+                });
+            };
+
+            Object.keys(cardsAtend).forEach(atend => {
+                const ufsObj = cardsAtend[atend] || {};
+                Object.keys(ufsObj).forEach(uf => {
+                    const item = ufsObj[uf];
+                    if (!item) return;
+
+                    const isEstojo = (atend === 'ESTOJO');
+                    const isWms = Boolean(item.is_wms);
+                    let canalUF = isEstojo ? String(uf).toUpperCase() : String(atend).toUpperCase();
+                    if (atend === 'VAREJO' || uf === 'SP') canalUF = 'VAREJO';
+
+                    const pendCx = isWms
+                        ? ((Number(item.backlog_wms_fr_cx) || 0) + (Number(item.backlog_wms_gv_cx) || 0))
+                        : ((Number(item.pendentes_fr_cx) || 0) + (Number(item.pendentes_gv_cx) || 0));
+                    const pendPcs = isWms
+                        ? ((Number(item.backlog_wms_fr_pcs) || 0) + (Number(item.backlog_wms_gv_pcs) || 0))
+                        : ((Number(item.pendentes_fr_pcs) || 0) + (Number(item.pendentes_gv_pcs) || 0));
+                    if ((pendCx + pendPcs) <= 0) return;
+
+                    const conclCx = isWms ? 0 : ((Number(item.finalizadas_fr_cx) || 0) + (Number(item.finalizadas_gv_cx) || 0));
+                    const conclPcs = isWms ? 0 : ((Number(item.finalizadas_fr_pcs) || 0) + (Number(item.finalizadas_gv_pcs) || 0));
+
+                    // Se já foi alocado no Controle de TU ou já iniciou bipagem, já entrou na operação
+                    const jaEntrouOperacao = !isWms && ((conclCx + conclPcs) > 0 || estaAlocadoNoControleTU(canalUF, isEstojo));
+                    if (jaEntrouOperacao) return;
+
+                    const dtOndaWmsUTC = item.data_onda
+                        ? parseISODateUTC(item.data_onda)
+                        : buscarUltimaDataOndaWMS(canalUF, isEstojo, dtAvalISO);
+                    const dtBaseUTC = obterDataBaseCalendarioOnda(dtAvalUTC, canalUF, dtOndaWmsUTC);
+                    if (!dtBaseUTC || !dtAvalUTC) return;
+
+                    const diasUteis = contarDiasOperacionais(dtBaseUTC, dtAvalUTC);
+                    // Dia 0 = chegada | Dia 1 = tolerância | Dia >= 2 = ATRASO
+                    if (diasUteis >= 2) {
+                        const chave = (isEstojo && canalUF !== 'VAREJO') ? `EST_${canalUF}` : canalUF;
+                        const rotulo = (isEstojo && canalUF !== 'VAREJO') ? `Est. ${canalUF}` : canalUF;
+                        const ddBase = String(dtBaseUTC.getUTCDate()).padStart(2, '0');
+                        const mmBase = String(dtBaseUTC.getUTCMonth() + 1).padStart(2, '0');
+                        registrarAtraso(chave, rotulo, `${rotulo}: calendário/chegada ${ddBase}/${mmBase} (${diasUteis}d úteis sem alocação)`);
+                    }
+                });
+            });
+
+            if (atrasadosMap.size === 0) {
+                return { texto: 'Em dia • Sem atrasos', tooltip: 'Todas as demandas dentro do calendário e tolerância de 1 dia' };
+            }
+
+            const ordemExibicao = ['MGC', 'SPI', 'SPC', 'MGI', 'EST_MGC', 'EST_SPI', 'EST_SPC', 'EST_MGI', 'VAREJO'];
+            const chavesOrdenadas = Array.from(atrasadosMap.keys()).sort((a, b) => {
+                const ia = ordemExibicao.indexOf(a);
+                const ib = ordemExibicao.indexOf(b);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.localeCompare(b);
+            });
+
+            return {
+                texto: `Atraso: ${chavesOrdenadas.map(k => atrasadosMap.get(k).label).join(', ')}`,
+                tooltip: chavesOrdenadas.map(k => atrasadosMap.get(k).detalhe).join(' | ')
+            };
+        }
+
         function renderizarBacklogDemanda() {
             const elCanvas = document.getElementById('chartBacklogDemanda');
             if (!elCanvas) return;
@@ -3811,11 +3994,12 @@
                 }
 
                 setTextoSeguro('bl-card-backlog', formatarNumeroInteiro(ult.backlog));
-                if (proj && !proj.zerado && proj.ultimoPasso) {
-                    const diasFmt = proj.diasExatos.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-                    setTextoSeguro('bl-sub-backlog', `Zera em ${proj.ultimoPasso.dataCurta} (${proj.ultimoPasso.diaCurto}) • ~${diasFmt}d úteis`);
-                } else {
-                    setTextoSeguro('bl-sub-backlog', ult.backlog >= 0 ? 'Backlog zerado' : 'Saldo transportado');
+                const statusAtraso = avaliarDemandasAtrasadasCard(ult.data, mesSel === mesMaisRecente);
+                setTextoSeguro('bl-sub-backlog', statusAtraso.texto);
+                const elSubBacklog = document.getElementById('bl-sub-backlog');
+                if (elSubBacklog) {
+                    elSubBacklog.style.color = '#ffffff';
+                    elSubBacklog.title = statusAtraso.tooltip || statusAtraso.texto;
                 }
             } else {
                 setTextoSeguro('bl-card-total', '--');
@@ -3861,14 +4045,16 @@
                 const blTxt = d.backlog === 0
                     ? `<span style="color:#34d399;">0 (ZERADO)</span>`
                     : `<span style="color:#fcd34d;">${formatarNumeroInteiro(d.backlog)}</span>`;
+                const perfProjTxt = d.ehDomingo ? '-' : (proj && proj.perfilBase ? proj.perfilBase : '-');
+                const capProjTxt = d.ehDomingo ? 'Pausa Dom.' : formatarNumeroInteiro(d.queima);
                 htmlRows += `
                     <tr style="background: rgba(246, 185, 59, 0.07); border-left: 3px solid #f6b93b; color: #cbd5e1;">
                         <td style="font-weight: 700; color: #fde68a;">${d.dataBR} <small style="color:#fcd34d;">(PROJ.)</small></td>
-                        <td>-</td>
+                        <td><span style="color: #fde68a; font-weight: 700;">${perfProjTxt}</span></td>
                         <td style="color: #64748b; font-style: italic;">Sem nova onda</td>
-                        <td style="color: #94a3b8;">${d.ehDomingo ? 'Pausa Dom.' : 'Ritmo 24h'}</td>
+                        <td style="color: #fcd34d; font-weight: 700;">${capProjTxt}</td>
                         <td style="color: #64748b;">-</td>
-                        <td style="color: #fcd34d; font-weight: 700;">${formatarNumeroInteiro(d.queima)}</td>
+                        <td style="color: #64748b;">-</td>
                         <td style="font-weight: 800;">${blTxt}</td>
                     </tr>`;
             });
@@ -3984,9 +4170,10 @@
                                     }
                                     const dProj = diasProj[idx - dadosMes.length];
                                     if (!dProj) return items[0].label;
+                                    const txtPerfProj = proj.perfilBase ? ` (Perfil ${proj.perfilBase})` : '';
                                     const infoRitmo = dProj.ehDomingo
                                         ? 'Domingo s/ expedição'
-                                        : `Ritmo 24h: ${formatarNumeroInteiro(proj.ritmoBase)} pçs/dia`;
+                                        : `Capacidade${txtPerfProj}: ${formatarNumeroInteiro(proj.ritmoBase)} pçs/dia`;
                                     return `PREDIÇÃO • ${dProj.dataCurta} (${dProj.diaCurto}) • ${infoRitmo}`;
                                 },
                                 label: ctx => {
