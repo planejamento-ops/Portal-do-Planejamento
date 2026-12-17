@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "17/12/2026 17:23",
+  "atualizado_em": "17/12/2026 18:10",
   "taxa_abs": 8.8,
   "total_faltas_mes": 517,
   "deficit": 28,
@@ -4659,10 +4659,10 @@ window.dadosPD = {
     "2026-12-15_GERAL": {
       "labels": [
         [
-          "FALTA INJUSTIFICADA"
+          "FOLGA"
         ],
         [
-          "FOLGA"
+          "FALTA INJUSTIFICADA"
         ],
         [
           "FALTA JUSTIFICADA"
@@ -4672,20 +4672,25 @@ window.dadosPD = {
         ],
         [
           "FÉRIAS"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
         ]
       ],
       "data_abs": [
         23,
-        23,
+        22,
         13,
         5,
-        4
+        4,
+        1
       ],
       "data_cum": [
         33.8,
-        67.6,
-        86.8,
-        94.1,
+        66.2,
+        85.3,
+        92.6,
+        98.5,
         100.0
       ]
     },
@@ -4732,16 +4737,21 @@ window.dadosPD = {
         ],
         [
           "FALTA JUSTIFICADA"
+        ],
+        [
+          "FALTA INJUSTIFICADA"
         ]
       ],
       "data_abs": [
         9,
-        7,
-        5
+        6,
+        5,
+        1
       ],
       "data_cum": [
         42.9,
-        76.2,
+        71.4,
+        95.2,
         100.0
       ]
     },
@@ -5053,7 +5063,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        252,
+        251,
         213,
         145,
         68,
@@ -5613,7 +5623,6 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
-    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T2</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T2</strong>: EDMILSON BERTOLDO",
