@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "3.0",
-  "atualizado_em": "18/12/2026 14:16",
+  "atualizado_em": "18/12/2026 14:33",
   "fotografia_dia": {
     "data_referencia": "17/12/2026 (23:59:59)",
     "realizado_24h_pcs": 805508,
@@ -61,24 +61,27 @@ window.dadosDemandaDiaria = {
       },
       "SPI": {
         "GERAL": {
-          "total_wms_fr_cx": 0,
-          "total_wms_gv_cx": 0,
-          "total_wms_fr_pcs": 0,
-          "total_wms_gv_pcs": 0,
-          "total_tu_fr_cx": 17370,
-          "total_tu_gv_cx": 19011,
-          "total_tu_fr_pcs": 822652,
-          "total_tu_gv_pcs": 860594,
+          "total_wms_fr_cx": 16117,
+          "total_wms_gv_cx": 19059,
+          "total_wms_fr_pcs": 824084,
+          "total_wms_gv_pcs": 862094,
+          "total_tu_fr_cx": 7379,
+          "total_tu_gv_cx": 6120,
+          "total_tu_fr_pcs": 349691,
+          "total_tu_gv_pcs": 274369,
           "finalizadas_fr_cx": 0,
-          "pendentes_fr_cx": 17370,
+          "pendentes_fr_cx": 16117,
           "finalizadas_gv_cx": 0,
-          "pendentes_gv_cx": 19011,
+          "pendentes_gv_cx": 19059,
           "finalizadas_fr_pcs": 0,
-          "pendentes_fr_pcs": 822652,
+          "pendentes_fr_pcs": 824084,
           "finalizadas_gv_pcs": 0,
-          "pendentes_gv_pcs": 860594,
+          "pendentes_gv_pcs": 862094,
           "is_wms": false,
-          "is_parcial": false,
+          "is_parcial": true,
+          "pct_cartonizado": 37.0,
+          "tu_parcial_pcs": 624060,
+          "wms_real_pcs": 1686178,
           "data_onda": "2026-12-17",
           "backlog_wms_fr_cx": 0,
           "backlog_wms_gv_cx": 0,
@@ -627,12 +630,12 @@ window.dadosDemandaDiaria = {
     {
       "data": "2026-12-18",
       "perfil": 44,
-      "total_pecas": 3678319,
+      "total_pecas": 3681251,
       "capacidade": 747170,
       "produzido": 1346612,
       "realizado_dia": 805508,
       "realizado_dia_cxs": 18801,
-      "backlog": -2331707
+      "backlog": -2334639
     }
   ]
 };
