@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "18/12/2026 16:35",
+  "atualizado_em": "18/12/2026 17:08",
   "progresso_geral_pct": 54,
   "total_cxs_geral": 72493,
-  "total_loaded_cxs_geral": 39372,
-  "total_pending_cxs_geral": 33121,
+  "total_loaded_cxs_geral": 39541,
+  "total_pending_cxs_geral": 32952,
   "cards_atendimentos": {
     "CARTEIRA": {
       "MGI": {
@@ -20,15 +20,15 @@ window.dadosFechamento = {
       },
       "MGC": {
         "total_cxs": 9187,
-        "loaded_cxs": 7522,
-        "rampa_cxs": 1496,
-        "pending_cxs": 169,
-        "finalizadas_gv_cx": 5184,
-        "finalizadas_fr_cx": 3834,
-        "pendentes_gv_cx": 99,
-        "pendentes_fr_cx": 70,
-        "pct": 98,
-        "status_atend": "EM ANDAMENTO"
+        "loaded_cxs": 9187,
+        "rampa_cxs": 0,
+        "pending_cxs": 0,
+        "finalizadas_gv_cx": 5283,
+        "finalizadas_fr_cx": 3904,
+        "pendentes_gv_cx": 0,
+        "pendentes_fr_cx": 0,
+        "pct": 100,
+        "status_atend": "FINALIZADO"
       },
       "SPI": {
         "total_cxs": 36381,
@@ -59,45 +59,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "MGC",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 04",
-      "tu": "610000014060",
-      "total_caixas": 1591,
-      "caixas_carregadas": 1483,
-      "caixas_rampa": 79,
-      "caixas_pendentes_sap": 2,
-      "caixas_processadas": 1562,
-      "pct": 98,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "MGC",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 03",
-      "tu": "610000014061",
-      "total_caixas": 1749,
-      "caixas_carregadas": 1357,
-      "caixas_rampa": 367,
-      "caixas_pendentes_sap": 1,
-      "caixas_processadas": 1724,
-      "pct": 98,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "MGC",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 05",
-      "tu": "610000014036",
-      "total_caixas": 1917,
-      "caixas_carregadas": 752,
-      "caixas_rampa": 1050,
-      "caixas_pendentes_sap": 10,
-      "caixas_processadas": 1802,
-      "pct": 94,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "SPI",
       "atendimento": "CARTEIRA",
