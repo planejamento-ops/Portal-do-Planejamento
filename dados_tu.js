@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "18/12/2026 12:36",
+  "atualizado_em": "18/12/2026 13:10",
   "total_tus": 97,
-  "caixas_total_mes": 269194,
-  "caixas_ln_mes": 140104,
-  "caixas_gv_mes": 129090,
-  "pecas_total_mes": 11362746,
-  "pecas_ln_mes": 5969023,
-  "pecas_gv_mes": 5393723,
+  "caixas_total_mes": 283199,
+  "caixas_ln_mes": 145689,
+  "caixas_gv_mes": 137510,
+  "pecas_total_mes": 12032470,
+  "pecas_ln_mes": 6232531,
+  "pecas_gv_mes": 5799939,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,12 +1233,12 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 269194,
-      "caixas_ln": 140104,
-      "caixas_gv": 129090,
-      "pecas": 11362746,
-      "pecas_ln": 5969023,
-      "pecas_gv": 5393723,
+      "caixas": 283199,
+      "caixas_ln": 145689,
+      "caixas_gv": 137510,
+      "pecas": 12032470,
+      "pecas_ln": 6232531,
+      "pecas_gv": 5799939,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
@@ -1252,13 +1252,13 @@ window.dadosDashboard = {
         },
         "carteira_ln": {
           "perfil": 49,
-          "cx": 113487,
-          "pcs": 5530833
+          "cx": 119072,
+          "pcs": 5794341
         },
         "carteira_gv": {
           "perfil": 42,
-          "cx": 126147,
-          "pcs": 5300037
+          "cx": 134567,
+          "pcs": 5706253
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53912
         },
         "total_geral": {
-          "cx": 269194,
-          "pcs": 11362746,
+          "cx": 283199,
+          "pcs": 12032470,
           "perfil": 42
         }
       },
@@ -1299,13 +1299,13 @@ window.dadosDashboard = {
         },
         "carteira_ln": {
           "perfil": 47,
-          "cx": 9080,
-          "pcs": 426252
+          "cx": 14665,
+          "pcs": 689760
         },
         "carteira_gv": {
-          "perfil": 43,
-          "cx": 7949,
-          "pcs": 341575
+          "perfil": 46,
+          "cx": 16369,
+          "pcs": 747791
         },
         "estojo_ln": {
           "perfil": 0,
@@ -1328,19 +1328,19 @@ window.dadosDashboard = {
           "pcs": 0
         },
         "total_geral": {
-          "cx": 17029,
-          "pcs": 767827,
-          "perfil": 45
+          "cx": 31034,
+          "pcs": 1437551,
+          "perfil": 46
         }
       }
     }
   },
-  "caixas_pendentes": 17029,
-  "caixas_ln_pend": 9080,
-  "caixas_gv_pend": 7949,
-  "pecas_pendentes": 767827,
-  "pecas_ln_pend": 426252,
-  "pecas_gv_pend": 341575,
+  "caixas_pendentes": 31034,
+  "caixas_ln_pend": 14665,
+  "caixas_gv_pend": 16369,
+  "pecas_pendentes": 1437551,
+  "pecas_ln_pend": 689760,
+  "pecas_gv_pend": 747791,
   "carretas_pendentes": 19,
   "progresso_pct": 17,
   "atendimentos_em_andamento": [
@@ -1373,13 +1373,13 @@ window.dadosDashboard = {
     },
     "carteira_ln": {
       "perfil": 49,
-      "cx": 113487,
-      "pcs": 5530833
+      "cx": 119072,
+      "pcs": 5794341
     },
     "carteira_gv": {
       "perfil": 42,
-      "cx": 126147,
-      "pcs": 5300037
+      "cx": 134567,
+      "pcs": 5706253
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1402,8 +1402,8 @@ window.dadosDashboard = {
       "pcs": 53912
     },
     "total_geral": {
-      "cx": 269194,
-      "pcs": 11362746,
+      "cx": 283199,
+      "pcs": 12032470,
       "perfil": 42
     }
   },
@@ -1420,13 +1420,13 @@ window.dadosDashboard = {
     },
     "carteira_ln": {
       "perfil": 47,
-      "cx": 9080,
-      "pcs": 426252
+      "cx": 14665,
+      "pcs": 689760
     },
     "carteira_gv": {
-      "perfil": 43,
-      "cx": 7949,
-      "pcs": 341575
+      "perfil": 46,
+      "cx": 16369,
+      "pcs": 747791
     },
     "estojo_ln": {
       "perfil": 0,
@@ -1449,9 +1449,9 @@ window.dadosDashboard = {
       "pcs": 0
     },
     "total_geral": {
-      "cx": 17029,
-      "pcs": 767827,
-      "perfil": 45
+      "cx": 31034,
+      "pcs": 1437551,
+      "perfil": 46
     }
   }
 };
