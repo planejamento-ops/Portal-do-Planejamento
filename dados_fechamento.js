@@ -1,8 +1,8 @@
 window.dadosFechamento = {
-  "atualizado_em": "18/12/2026 13:12",
+  "atualizado_em": "18/12/2026 13:45",
   "progresso_geral_pct": 51,
-  "total_cxs_geral": 72510,
-  "total_loaded_cxs_geral": 37140,
+  "total_cxs_geral": 72493,
+  "total_loaded_cxs_geral": 37123,
   "total_pending_cxs_geral": 35370,
   "cards_atendimentos": {
     "CARTEIRA": {
@@ -41,20 +41,6 @@ window.dadosFechamento = {
         "pendentes_fr_cx": 16246,
         "pct": 6,
         "status_atend": "EM ANDAMENTO"
-      }
-    },
-    "COMPLEMENTO CART": {
-      "MGC": {
-        "total_cxs": 17,
-        "loaded_cxs": 17,
-        "rampa_cxs": 0,
-        "pending_cxs": 0,
-        "finalizadas_gv_cx": 16,
-        "finalizadas_fr_cx": 1,
-        "pendentes_gv_cx": 0,
-        "pendentes_fr_cx": 0,
-        "pct": 100,
-        "status_atend": "FINALIZADO"
       }
     },
     "VAREJO": {
