@@ -435,7 +435,7 @@
                 <div id="tab-demanda-diaria" class="tab-panel">
                     <div class="tu-header">
                         <div class="tu-title-group">
-                            <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária (Acompanhamento)</h2>
+                            <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária</h2>
                         </div>
                         <div class="wms-sub-toggles" style="margin-bottom: 0;">
                             <button class="btn-sub-tab active" id="btn-demanda-completa" onclick="mudarVisaoDemandaDiaria('COMPLETA')">DEMANDA COMPLETA</button>
@@ -3141,6 +3141,7 @@
                     let pend_cx_ln = 0, pend_cx_gv = 0, pend_pcs_ln = 0, pend_pcs_gv = 0;
                     let concl_cx_ln = 0, concl_cx_gv = 0, concl_pcs_ln = 0, concl_pcs_gv = 0;
                     let sufixoNome = "";
+                    let tooltipLinha = "";
 
                     if (item.is_wms) {
                         sufixoNome = " (WMS)";
@@ -3149,6 +3150,15 @@
                         pend_pcs_ln = Number(item.backlog_wms_fr_pcs) || 0;
                         pend_pcs_gv = Number(item.backlog_wms_gv_pcs) || 0;
                     } else {
+                        if (item.is_parcial) {
+                            sufixoNome = " (EM CART.)";
+                            const tuPcs = Number(item.tu_parcial_pcs) || ((Number(item.total_tu_fr_pcs) || 0) + (Number(item.total_tu_gv_pcs) || 0));
+                            const wmsPcs = Number(item.wms_real_pcs) || ((Number(item.total_wms_fr_pcs) || 0) + (Number(item.total_wms_gv_pcs) || 0));
+                            const pctCart = item.pct_cartonizado !== undefined ? item.pct_cartonizado : (wmsPcs > 0 ? ((tuPcs / wmsPcs) * 100).toFixed(1) : 0);
+                            if (wmsPcs > 0) {
+                                tooltipLinha = `Em cartonização no Controle de TU: ${formatarNumeroInteiro(tuPcs)} de ${formatarNumeroInteiro(wmsPcs)} pçs (${String(pctCart).replace('.', ',')}%). Exibindo Demanda Real WMS.`;
+                            }
+                        }
                         concl_cx_ln = Number(item.finalizadas_fr_cx) || 0;
                         concl_cx_gv = Number(item.finalizadas_gv_cx) || 0;
                         concl_pcs_ln = Number(item.finalizadas_fr_pcs) || 0;
@@ -3189,9 +3199,10 @@
                     const conclPc = concl_pcs_ln + concl_pcs_gv;
                     const perfilConcl = conclCx > 0 ? Math.round(conclPc / conclCx) : "-";
 
+                    const attrTitleLinha = tooltipLinha ? ` title="${tooltipLinha}" style="cursor: help;"` : '';
                     return `
                         <tr class="row-header">
-                            <td>${nomeLinha}</td>
+                            <td${attrTitleLinha}>${nomeLinha}</td>
                             <td>${formatarNumeroInteiro(total_cx_ln)}</td><td>${formatarNumeroInteiro(total_cx_gv)}</td>
                             <td>${formatarNumeroInteiro(total_pcs_ln)}</td><td>${formatarNumeroInteiro(total_pcs_gv)}</td>
                             <td>${formatarNumeroInteiro(total_pcs_ln + total_pcs_gv)}</td>
@@ -3548,7 +3559,7 @@
                 { dsIndex: 3, label: 'Capacidade (Sem VP)', cor: '#f6b93b' },
                 { dsIndex: 0, label: 'Peças Produzidas (Ondas)', cor: '#00b09b' },
                 { dsIndex: 1, label: 'Total em Peças (Em Mãos)', cor: '#00d2ff' },
-                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Demanda Pendente / Predição (Capacidade)' : 'Pendente', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
+                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Backlog Real / Predição (Capacidade)' : 'Backlog', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
             ];
 
             legendBar.innerHTML = '';
@@ -4257,7 +4268,7 @@
                         },
                         {
                             type: 'bar',
-                            label: 'Pendente',
+                            label: 'Backlog',
                             data: [...dadosMes.map(r => r.backlog), ...diasProj.map(d => d.backlog)],
                             zerouCapIndices: zerouCapIndices,
                             backgroundColor: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog)
@@ -4317,7 +4328,7 @@
                                 label: ctx => {
                                     if (ctx.raw === null || ctx.raw === undefined) return null;
                                     const isProj = (ctx.dataIndex >= dadosMes.length);
-                                    const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Pendente Projetado' : ctx.dataset.label;
+                                    const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Backlog Projetado' : ctx.dataset.label;
                                     const sufixoZero = (isProj && ctx.raw === 0) ? ' (ZERADO!)' : '';
                                     return `${nomeSerie}: ${Number(ctx.raw).toLocaleString('pt-BR')} peças${sufixoZero}`;
                                 }
