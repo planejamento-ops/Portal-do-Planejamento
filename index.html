@@ -437,10 +437,6 @@
                         <div class="tu-title-group">
                             <h2><span class="material-symbols-outlined">fact_check</span> Análise de Demanda Diária</h2>
                         </div>
-                        <div class="wms-sub-toggles" style="margin-bottom: 0;">
-                            <button class="btn-sub-tab active" id="btn-demanda-completa" onclick="mudarVisaoDemandaDiaria('COMPLETA')">DEMANDA COMPLETA</button>
-                            <button class="btn-sub-tab" id="btn-demanda-cartonizado" onclick="mudarVisaoDemandaDiaria('CARTONIZADO')">CARTONIZADO (OPERAÇÃO)</button>
-                        </div>
                         <div class="header-badges">
                             <span class="tu-status-badge">
                                 <span class="status-dot"></span>
@@ -449,75 +445,11 @@
                         </div>
                     </div>
 
-                    <div style="margin-top: 10px;">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;">
-                            <!-- LADO ESQUERDO: CARTEIRA & VAREJO -->
-                            <div>
-                                <h4 style="color: #00d2ff; font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">
-                                    Demanda Diária (Carteira & Varejo)
-                                </h4>
-                                <table class="tabela-demanda" id="tbl-demanda-carteira">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align: left; padding-left: 16px;">ATEND. / UF</th>
-                                            <th>CAIXAS LN</th>
-                                            <th>CAIXAS GV</th>
-                                            <th>PEÇAS LN (EST.)</th>
-                                            <th>PEÇAS GV (EST.)</th>
-                                            <th>PEÇAS TOTAL</th>
-                                            <th>PERFIL</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tbody-demanda-carteira">
-                                        <tr><td colspan="7" style="text-align:center; padding: 20px;">Carregando dados...</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <!-- LADO DIREITO: ESTOJO -->
-                            <div>
-                                <h4 style="color: #00d2ff; font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">
-                                    Demanda Diária (Estojo)
-                                </h4>
-                                <table class="tabela-demanda" id="tbl-demanda-estojo">
-                                    <thead>
-                                        <tr>
-                                            <th style="text-align: left; padding-left: 16px;">ATEND. / UF</th>
-                                            <th>CAIXAS LN</th>
-                                            <th>CAIXAS GV</th>
-                                            <th>PEÇAS LN (EST.)</th>
-                                            <th>PEÇAS GV (EST.)</th>
-                                            <th>PEÇAS TOTAL</th>
-                                            <th>PERFIL</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tbody-demanda-estojo">
-                                        <tr><td colspan="7" style="text-align:center; padding: 20px;">Carregando dados...</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <!-- TOTAL GERAL MACRO -->
-                        <table class="tabela-demanda tabela-geral-macro" style="margin-top: 16px; border: 2px solid rgba(0, 210, 255, 0.4);">
-                            <thead>
-                                <tr>
-                                    <th style="text-align: left; padding-left: 16px;">RESUMO MACRO DA OPERAÇÃO</th>
-                                    <th>CAIXAS LN</th>
-                                    <th>CAIXAS GV</th>
-                                    <th>PEÇAS LN (EST.)</th>
-                                    <th>PEÇAS GV (EST.)</th>
-                                    <th>PEÇAS TOTAL</th>
-                                    <th>PERFIL</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-demanda-geral">
-                            </tbody>
-                        </table>
+                    <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 18px;">
                         <!-- ========================================================= -->
                         <!-- ACOMPANHAMENTO DE BACKLOG & CAPACIDADE (DEMANDA COMPLETA) -->
                         <!-- ========================================================= -->
-                        <div style="background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(0, 210, 255, 0.22); border-left: 4px solid #00d2ff; border-radius: 12px; padding: 16px; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.03);">
+                        <div style="background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(0, 210, 255, 0.22); border-left: 4px solid #00d2ff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.03);">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                                 <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0;">
                                     <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 22px;">stacked_bar_chart</span>
@@ -615,6 +547,89 @@
                                     <tbody id="tbody-backlog-historico"></tbody>
                                 </table>
                             </div>
+                        </div>
+
+                        <!-- ========================================================= -->
+                        <!-- DETALHAMENTO DA DEMANDA DIÁRIA (TABELAS & RESUMO MACRO)   -->
+                        <!-- ========================================================= -->
+                        <div style="background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(0, 210, 255, 0.22); border-left: 4px solid #00d2ff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.03);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0;">
+                                    <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 22px;">table_chart</span>
+                                    Detalhamento da Demanda Diária
+                                    <small style="color: #00d2ff; font-size: 0.65rem; font-weight: 600; padding-left: 10px; border-left: 1px solid rgba(0,210,255,0.3); margin-left: 4px;">Carteira, Varejo, Estojo &amp; Resumo Macro • Fotografia 23:59:59</small>
+                                </h4>
+
+                                <div class="wms-sub-toggles" style="margin-bottom: 0;">
+                                    <button class="btn-sub-tab active" id="btn-demanda-completa" onclick="mudarVisaoDemandaDiaria('COMPLETA')">DEMANDA COMPLETA</button>
+                                    <button class="btn-sub-tab" id="btn-demanda-cartonizado" onclick="mudarVisaoDemandaDiaria('CARTONIZADO')">CARTONIZADO (OPERAÇÃO)</button>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;">
+                                <!-- LADO ESQUERDO: CARTEIRA & VAREJO -->
+                                <div>
+                                    <h4 style="color: #00d2ff; font-size: 0.85rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">
+                                        Carteira &amp; Varejo
+                                    </h4>
+                                    <table class="tabela-demanda" id="tbl-demanda-carteira" style="margin-bottom: 0;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: left; padding-left: 16px;">ATEND. / UF</th>
+                                                <th>CAIXAS LN</th>
+                                                <th>CAIXAS GV</th>
+                                                <th>PEÇAS LN (EST.)</th>
+                                                <th>PEÇAS GV (EST.)</th>
+                                                <th>PEÇAS TOTAL</th>
+                                                <th>PERFIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbody-demanda-carteira">
+                                            <tr><td colspan="7" style="text-align:center; padding: 20px;">Carregando dados...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- LADO DIREITO: ESTOJO -->
+                                <div>
+                                    <h4 style="color: #00d2ff; font-size: 0.85rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">
+                                        Estojo
+                                    </h4>
+                                    <table class="tabela-demanda" id="tbl-demanda-estojo" style="margin-bottom: 0;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align: left; padding-left: 16px;">ATEND. / UF</th>
+                                                <th>CAIXAS LN</th>
+                                                <th>CAIXAS GV</th>
+                                                <th>PEÇAS LN (EST.)</th>
+                                                <th>PEÇAS GV (EST.)</th>
+                                                <th>PEÇAS TOTAL</th>
+                                                <th>PERFIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbody-demanda-estojo">
+                                            <tr><td colspan="7" style="text-align:center; padding: 20px;">Carregando dados...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- TOTAL GERAL MACRO -->
+                            <table class="tabela-demanda tabela-geral-macro" style="margin-bottom: 0; border: 2px solid rgba(0, 210, 255, 0.4);">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: left; padding-left: 16px;">RESUMO MACRO DA OPERAÇÃO</th>
+                                        <th>CAIXAS LN</th>
+                                        <th>CAIXAS GV</th>
+                                        <th>PEÇAS LN (EST.)</th>
+                                        <th>PEÇAS GV (EST.)</th>
+                                        <th>PEÇAS TOTAL</th>
+                                        <th>PERFIL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-demanda-geral">
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
