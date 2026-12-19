@@ -1,10 +1,10 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "3.0",
-  "atualizado_em": "19/12/2026 00:55",
+  "atualizado_em": "19/12/2026 04:29",
   "fotografia_dia": {
     "data_referencia": "18/12/2026 (23:59:59)",
-    "realizado_24h_pcs": 276286,
-    "realizado_24h_cxs": 15057,
+    "realizado_24h_pcs": 630677,
+    "realizado_24h_cxs": 15401,
     "cards_atendimentos": {
       "SPI": {
         "GERAL": {
@@ -16,14 +16,14 @@ window.dadosDemandaDiaria = {
           "total_tu_gv_cx": 19011,
           "total_tu_fr_pcs": 822652,
           "total_tu_gv_pcs": 860594,
-          "finalizadas_fr_cx": 4029,
-          "pendentes_fr_cx": 13341,
-          "finalizadas_gv_cx": 4266,
-          "pendentes_gv_cx": 14745,
-          "finalizadas_fr_pcs": 33197,
-          "pendentes_fr_pcs": 789455,
-          "finalizadas_gv_pcs": 39940,
-          "pendentes_gv_pcs": 820654,
+          "finalizadas_fr_cx": 4289,
+          "pendentes_fr_cx": 13081,
+          "finalizadas_gv_cx": 4317,
+          "pendentes_gv_cx": 14694,
+          "finalizadas_fr_pcs": 182227,
+          "pendentes_fr_pcs": 640425,
+          "finalizadas_gv_pcs": 191722,
+          "pendentes_gv_pcs": 668872,
           "is_wms": false,
           "is_parcial": false,
           "data_onda": "2026-12-18",
@@ -43,14 +43,14 @@ window.dadosDemandaDiaria = {
           "total_tu_gv_cx": 236,
           "total_tu_fr_pcs": 38324,
           "total_tu_gv_pcs": 5970,
-          "finalizadas_fr_cx": 2469,
-          "pendentes_fr_cx": 215,
+          "finalizadas_fr_cx": 2502,
+          "pendentes_fr_cx": 182,
           "finalizadas_gv_cx": 234,
           "pendentes_gv_cx": 2,
-          "finalizadas_fr_pcs": 23351,
-          "pendentes_fr_pcs": 14973,
-          "finalizadas_gv_pcs": 2152,
-          "pendentes_gv_pcs": 3818,
+          "finalizadas_fr_pcs": 35375,
+          "pendentes_fr_pcs": 2949,
+          "finalizadas_gv_pcs": 5874,
+          "pendentes_gv_pcs": 96,
           "is_wms": false,
           "is_parcial": false,
           "backlog_wms_fr_cx": 0,
@@ -88,7 +88,7 @@ window.dadosDemandaDiaria = {
       }
     }
   },
-  "etapa_meia_noite": "00H",
+  "etapa_meia_noite": "04H",
   "congelado_definitivo": false,
   "historico_backlog": [
     {
@@ -583,13 +583,13 @@ window.dadosDemandaDiaria = {
     },
     {
       "data": "2026-12-19",
-      "perfil": 9,
+      "perfil": 37,
       "total_pecas": 2523611,
-      "capacidade": 152830,
-      "produzido": 98640,
-      "realizado_dia": 276286,
-      "realizado_dia_cxs": 15057,
-      "backlog": -2424971
+      "capacidade": 628302,
+      "produzido": 415198,
+      "realizado_dia": 630677,
+      "realizado_dia_cxs": 15401,
+      "backlog": -2108413
     }
   ]
 };
