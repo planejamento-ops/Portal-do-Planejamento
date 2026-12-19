@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "19/12/2026 00:11",
+  "atualizado_em": "19/12/2026 01:11",
   "taxa_abs": 9.6,
   "total_faltas_mes": 619,
   "deficit": 32,
@@ -5357,23 +5357,28 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "NÃO PERTENCE",
           "À LISTA"
         ]
       ],
       "data_abs": [
         23,
-        20,
+        19,
         12,
         5,
         5,
+        1,
         1
       ],
       "data_cum": [
         34.8,
-        65.2,
-        83.3,
-        90.9,
+        63.6,
+        81.8,
+        89.4,
+        97.0,
         98.5,
         100.0
       ]
@@ -5452,23 +5457,28 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "NÃO PERTENCE",
           "À LISTA"
         ]
       ],
       "data_abs": [
-        11,
+        10,
         6,
         6,
         2,
         2,
+        1,
         1
       ],
       "data_cum": [
-        39.3,
-        60.7,
-        82.1,
-        89.3,
+        35.7,
+        57.1,
+        78.6,
+        85.7,
+        92.9,
         96.4,
         100.0
       ]
@@ -5570,7 +5580,7 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        284,
+        283,
         270,
         206,
         74,
@@ -6129,7 +6139,12 @@ window.dadosPD = {
       "taxa": 1.5
     }
   ],
-  "alertas_pendentes": [],
+  "alertas_pendentes": [
+    "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
+    "<strong style='color:#ffffff;'>T3</strong>: CLEITON MAGNO SILVA JUVENTINO",
+    "<strong style='color:#ffffff;'>T3</strong>: MARCONDES DOS SANTOS",
+    "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
+  ],
   "horas_turno_cfg": {
     "1": 7.1,
     "2": 6.98,
