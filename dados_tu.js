@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "19/12/2026 04:17",
-  "total_tus": 70,
-  "caixas_total_mes": 283199,
-  "caixas_ln_mes": 145689,
-  "caixas_gv_mes": 137510,
-  "pecas_total_mes": 12032470,
-  "pecas_ln_mes": 6232531,
-  "pecas_gv_mes": 5799939,
+  "atualizado_em": "19/12/2026 04:51",
+  "total_tus": 74,
+  "caixas_total_mes": 284710,
+  "caixas_ln_mes": 146963,
+  "caixas_gv_mes": 137747,
+  "pecas_total_mes": 12061294,
+  "pecas_ln_mes": 6253739,
+  "pecas_gv_mes": 5807555,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,22 +1233,22 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 283199,
-      "caixas_ln": 145689,
-      "caixas_gv": 137510,
-      "pecas": 12032470,
-      "pecas_ln": 6232531,
-      "pecas_gv": 5799939,
+      "caixas": 284710,
+      "caixas_ln": 146963,
+      "caixas_gv": 137747,
+      "pecas": 12061294,
+      "pecas_ln": 6253739,
+      "pecas_gv": 5807555,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
-          "cx": 25097,
-          "pcs": 376637
+          "cx": 26371,
+          "pcs": 397845
         },
         "varejo_gv": {
           "perfil": 30,
-          "cx": 1325,
-          "pcs": 39774
+          "cx": 1562,
+          "pcs": 47390
         },
         "carteira_ln": {
           "perfil": 49,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53912
         },
         "total_geral": {
-          "cx": 283199,
-          "pcs": 12032470,
+          "cx": 284710,
+          "pcs": 12061294,
           "perfil": 42
         }
       },
@@ -1365,13 +1365,13 @@ window.dadosDashboard = {
   "perfis_geral": {
     "varejo_ln": {
       "perfil": 15,
-      "cx": 25097,
-      "pcs": 376637
+      "cx": 26371,
+      "pcs": 397845
     },
     "varejo_gv": {
       "perfil": 30,
-      "cx": 1325,
-      "pcs": 39774
+      "cx": 1562,
+      "pcs": 47390
     },
     "carteira_ln": {
       "perfil": 49,
@@ -1404,8 +1404,8 @@ window.dadosDashboard = {
       "pcs": 53912
     },
     "total_geral": {
-      "cx": 283199,
-      "pcs": 12032470,
+      "cx": 284710,
+      "pcs": 12061294,
       "perfil": 42
     }
   },
