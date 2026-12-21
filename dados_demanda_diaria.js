@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "4.2",
-  "atualizado_em": "21/12/2026 14:56",
+  "atualizado_em": "21/12/2026 16:54",
   "fotografia_dia": {
     "data_referencia": "20/12/2026 (23:59:59)",
     "realizado_24h_pcs": 173649,
@@ -990,7 +990,7 @@ window.dadosDemandaDiaria = {
       "schema_v": 3,
       "data": "2026-12-20",
       "perfil": 40,
-      "perfil_estimado": null,
+      "perfil_estimado": 40,
       "total_pecas": 2531869,
       "capacidade": null,
       "fator_capacidade": 0.0,
