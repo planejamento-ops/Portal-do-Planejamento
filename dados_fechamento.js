@@ -1,5 +1,5 @@
 window.dadosFechamento = {
-  "atualizado_em": "21/12/2026 05:13",
+  "atualizado_em": "21/12/2026 05:47",
   "progresso_geral_pct": 62,
   "total_cxs_geral": 38833,
   "total_loaded_cxs_geral": 24419,
@@ -35,19 +35,6 @@ window.dadosFechamento = {
     }
   },
   "tabela": [
-    {
-      "uf": "SPI",
-      "atendimento": "CARTEIRA",
-      "carreta": "Carreta 09",
-      "tu": "610000014042",
-      "total_caixas": 1938,
-      "caixas_carregadas": 1938,
-      "caixas_rampa": 0,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 1938,
-      "pct": 100,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "SP",
       "atendimento": "VAREJO",
