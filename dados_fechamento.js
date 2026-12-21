@@ -1,5 +1,5 @@
 window.dadosFechamento = {
-  "atualizado_em": "21/12/2026 16:04",
+  "atualizado_em": "21/12/2026 16:39",
   "progresso_geral_pct": 73,
   "total_cxs_geral": 37322,
   "total_loaded_cxs_geral": 27303,
