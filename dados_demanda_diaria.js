@@ -1,10 +1,12 @@
 window.dadosDemandaDiaria = {
-  "versao_motor": "4.0",
-  "atualizado_em": "21/12/2026 10:53",
+  "versao_motor": "4.1",
+  "atualizado_em": "21/12/2026 12:12",
   "fotografia_dia": {
     "data_referencia": "20/12/2026 (23:59:59)",
     "realizado_24h_pcs": 173649,
     "realizado_24h_cxs": 4505,
+    "realizado_24h_ln_pcs": 104786,
+    "realizado_24h_gv_pcs": 68863,
     "cards_atendimentos": {
       "SPI": {
         "GERAL": {
@@ -116,6 +118,8 @@ window.dadosDemandaDiaria = {
       "produzido": 477531,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -503448,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -130,6 +134,8 @@ window.dadosDemandaDiaria = {
       "produzido": 17654,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -485794,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -144,6 +150,8 @@ window.dadosDemandaDiaria = {
       "produzido": 602582,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -783882,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -158,6 +166,8 @@ window.dadosDemandaDiaria = {
       "produzido": 731141,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -355426,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -172,6 +182,8 @@ window.dadosDemandaDiaria = {
       "produzido": 711272,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -721752,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -186,6 +198,8 @@ window.dadosDemandaDiaria = {
       "produzido": 527317,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -125742,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -200,6 +214,8 @@ window.dadosDemandaDiaria = {
       "produzido": 768231,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -440386,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -214,6 +230,8 @@ window.dadosDemandaDiaria = {
       "produzido": 560154,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1681907,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -228,6 +246,8 @@ window.dadosDemandaDiaria = {
       "produzido": 27285,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1654622,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -242,6 +262,8 @@ window.dadosDemandaDiaria = {
       "produzido": 678190,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1097100,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -256,6 +278,8 @@ window.dadosDemandaDiaria = {
       "produzido": 608608,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -574631,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -270,6 +294,8 @@ window.dadosDemandaDiaria = {
       "produzido": 713524,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1313618,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -284,6 +310,8 @@ window.dadosDemandaDiaria = {
       "produzido": 701582,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -636462,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -298,6 +326,8 @@ window.dadosDemandaDiaria = {
       "produzido": 600112,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -575567,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -312,6 +342,8 @@ window.dadosDemandaDiaria = {
       "produzido": 450856,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -445022,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -326,6 +358,8 @@ window.dadosDemandaDiaria = {
       "produzido": 80264,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -3368537,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -340,6 +374,8 @@ window.dadosDemandaDiaria = {
       "produzido": 469631,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -941845,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -354,6 +390,8 @@ window.dadosDemandaDiaria = {
       "produzido": 707733,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -263490,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -368,6 +406,8 @@ window.dadosDemandaDiaria = {
       "produzido": 688203,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -876041,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -382,6 +422,8 @@ window.dadosDemandaDiaria = {
       "produzido": 598512,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1919809,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -396,6 +438,8 @@ window.dadosDemandaDiaria = {
       "produzido": 312492,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2181145,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -410,6 +454,8 @@ window.dadosDemandaDiaria = {
       "produzido": 420378,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1398214,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -424,6 +470,8 @@ window.dadosDemandaDiaria = {
       "produzido": 189061,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1800240,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -438,6 +486,8 @@ window.dadosDemandaDiaria = {
       "produzido": 528116,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1494042,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -452,6 +502,8 @@ window.dadosDemandaDiaria = {
       "produzido": 541271,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1139111,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -466,6 +518,8 @@ window.dadosDemandaDiaria = {
       "produzido": 528749,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2239076,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -480,6 +534,8 @@ window.dadosDemandaDiaria = {
       "produzido": 604178,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1525052,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -494,6 +550,8 @@ window.dadosDemandaDiaria = {
       "produzido": 14283,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2841221,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -508,6 +566,8 @@ window.dadosDemandaDiaria = {
       "produzido": 13361,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -3772780,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -522,6 +582,8 @@ window.dadosDemandaDiaria = {
       "produzido": 573,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2458395,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -536,6 +598,8 @@ window.dadosDemandaDiaria = {
       "produzido": 216594,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1012351,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -550,6 +614,8 @@ window.dadosDemandaDiaria = {
       "produzido": 993694,
       "realizado_dia": 752711,
       "realizado_dia_cxs": 17090,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1711841,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -564,6 +630,8 @@ window.dadosDemandaDiaria = {
       "produzido": 311453,
       "realizado_dia": 764495,
       "realizado_dia_cxs": 18382,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2681199,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -578,6 +646,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1059525,
       "realizado_dia": 713927,
       "realizado_dia_cxs": 16323,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1913132,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -592,6 +662,8 @@ window.dadosDemandaDiaria = {
       "produzido": 529947,
       "realizado_dia": 684947,
       "realizado_dia_cxs": 15085,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2236224,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -606,6 +678,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1187121,
       "realizado_dia": 477105,
       "realizado_dia_cxs": 11116,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -565094,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -620,6 +694,8 @@ window.dadosDemandaDiaria = {
       "produzido": 0,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -565094,
       "backlog_atraso": null,
       "pendente_prazo": null,
@@ -636,6 +712,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1927548,
       "realizado_dia": 857118,
       "realizado_dia_cxs": 21266,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -929614,
       "backlog_atraso": null,
       "pendente_prazo": null,
@@ -652,6 +730,8 @@ window.dadosDemandaDiaria = {
       "produzido": 800990,
       "realizado_dia": 402580,
       "realizado_dia_cxs": 10781,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -335929,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -666,6 +746,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1186075,
       "realizado_dia": 495562,
       "realizado_dia_cxs": 13330,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -584181,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -680,6 +762,8 @@ window.dadosDemandaDiaria = {
       "produzido": 642404,
       "realizado_dia": 563405,
       "realizado_dia_cxs": 15073,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -406223,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -694,6 +778,8 @@ window.dadosDemandaDiaria = {
       "produzido": 222051,
       "realizado_dia": 641904,
       "realizado_dia_cxs": 16512,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1678551,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -708,6 +794,8 @@ window.dadosDemandaDiaria = {
       "produzido": 831415,
       "realizado_dia": 652386,
       "realizado_dia_cxs": 16076,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -688462,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -722,6 +810,8 @@ window.dadosDemandaDiaria = {
       "produzido": 0,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -688462,
       "backlog_atraso": null,
       "pendente_prazo": null,
@@ -738,6 +828,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1723466,
       "realizado_dia": 1099979,
       "realizado_dia_cxs": 25947,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1883174,
       "backlog_atraso": null,
       "pendente_prazo": null,
@@ -754,6 +846,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1018170,
       "realizado_dia": 813065,
       "realizado_dia_cxs": 18766,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2627143,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -768,6 +862,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1793465,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -3428485,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -782,6 +878,8 @@ window.dadosDemandaDiaria = {
       "produzido": 556243,
       "realizado_dia": 805508,
       "realizado_dia_cxs": 18801,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2645802,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -796,6 +894,8 @@ window.dadosDemandaDiaria = {
       "produzido": 1346612,
       "realizado_dia": 631015,
       "realizado_dia_cxs": 15410,
+      "realizado_dia_ln": 330342,
+      "realizado_dia_gv": 300673,
       "backlog": -2331707,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -810,6 +910,8 @@ window.dadosDemandaDiaria = {
       "produzido": 394630,
       "realizado_dia": 442503,
       "realizado_dia_cxs": 10004,
+      "realizado_dia_ln": 230054,
+      "realizado_dia_gv": 212449,
       "backlog": -2137239,
       "backlog_atraso": null,
       "pendente_prazo": null
@@ -824,11 +926,15 @@ window.dadosDemandaDiaria = {
       "produzido": 416637,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -2115232,
       "backlog_atraso": null,
       "pendente_prazo": null,
       "domingo_pcs": 173649,
-      "domingo_cxs": 4505
+      "domingo_cxs": 4505,
+      "domingo_ln_pcs": 104786,
+      "domingo_gv_pcs": 68863
     },
     {
       "schema_v": 2,
@@ -840,6 +946,8 @@ window.dadosDemandaDiaria = {
       "produzido": 987506,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
       "backlog": -1532985,
       "backlog_atraso": -1515546,
       "pendente_prazo": -17439
