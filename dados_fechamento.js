@@ -1,20 +1,20 @@
 window.dadosFechamento = {
-  "atualizado_em": "21/12/2026 17:14",
-  "progresso_geral_pct": 73,
+  "atualizado_em": "21/12/2026 17:48",
+  "progresso_geral_pct": 74,
   "total_cxs_geral": 37322,
-  "total_loaded_cxs_geral": 27545,
-  "total_pending_cxs_geral": 9777,
+  "total_loaded_cxs_geral": 27769,
+  "total_pending_cxs_geral": 9553,
   "cards_atendimentos": {
     "CARTEIRA": {
       "SPI": {
         "total_cxs": 36381,
-        "loaded_cxs": 26324,
-        "rampa_cxs": 718,
-        "pending_cxs": 9339,
-        "finalizadas_gv_cx": 13715,
-        "finalizadas_fr_cx": 13327,
-        "pendentes_gv_cx": 5296,
-        "pendentes_fr_cx": 4043,
+        "loaded_cxs": 26608,
+        "rampa_cxs": 599,
+        "pending_cxs": 9174,
+        "finalizadas_gv_cx": 13716,
+        "finalizadas_fr_cx": 13491,
+        "pendentes_gv_cx": 5295,
+        "pendentes_fr_cx": 3879,
         "pct": 74,
         "status_atend": "EM ANDAMENTO"
       }
@@ -23,13 +23,13 @@ window.dadosFechamento = {
       "SP": {
         "total_cxs": 941,
         "loaded_cxs": 0,
-        "rampa_cxs": 503,
-        "pending_cxs": 438,
+        "rampa_cxs": 562,
+        "pending_cxs": 379,
         "finalizadas_gv_cx": 109,
-        "finalizadas_fr_cx": 394,
+        "finalizadas_fr_cx": 453,
         "pendentes_gv_cx": 0,
-        "pendentes_fr_cx": 438,
-        "pct": 53,
+        "pendentes_fr_cx": 379,
+        "pct": 59,
         "status_atend": "EM ANDAMENTO"
       }
     }
@@ -41,8 +41,8 @@ window.dadosFechamento = {
       "carreta": "Carreta 10",
       "tu": "610000014071",
       "total_caixas": 1494,
-      "caixas_carregadas": 1492,
-      "caixas_rampa": 1,
+      "caixas_carregadas": 1493,
+      "caixas_rampa": 0,
       "caixas_pendentes_sap": 1,
       "caixas_processadas": 1493,
       "pct": 99,
@@ -55,10 +55,10 @@ window.dadosFechamento = {
       "tu": "610000014074",
       "total_caixas": 1669,
       "caixas_carregadas": 1621,
-      "caixas_rampa": 30,
-      "caixas_pendentes_sap": 5,
-      "caixas_processadas": 1651,
-      "pct": 98,
+      "caixas_rampa": 36,
+      "caixas_pendentes_sap": 4,
+      "caixas_processadas": 1657,
+      "pct": 99,
       "status": "EM ANDAMENTO"
     },
     {
@@ -68,10 +68,10 @@ window.dadosFechamento = {
       "tu": "610000014075",
       "total_caixas": 1769,
       "caixas_carregadas": 1700,
-      "caixas_rampa": 21,
-      "caixas_pendentes_sap": 6,
-      "caixas_processadas": 1721,
-      "pct": 97,
+      "caixas_rampa": 43,
+      "caixas_pendentes_sap": 8,
+      "caixas_processadas": 1743,
+      "pct": 98,
       "status": "EM ANDAMENTO"
     },
     {
@@ -81,10 +81,10 @@ window.dadosFechamento = {
       "tu": "610000014072",
       "total_caixas": 1593,
       "caixas_carregadas": 1452,
-      "caixas_rampa": 51,
+      "caixas_rampa": 65,
       "caixas_pendentes_sap": 8,
-      "caixas_processadas": 1503,
-      "pct": 94,
+      "caixas_processadas": 1517,
+      "pct": 95,
       "status": "EM ANDAMENTO"
     },
     {
@@ -94,10 +94,10 @@ window.dadosFechamento = {
       "tu": "610000014102",
       "total_caixas": 1820,
       "caixas_carregadas": 1624,
-      "caixas_rampa": 66,
-      "caixas_pendentes_sap": 4,
-      "caixas_processadas": 1690,
-      "pct": 92,
+      "caixas_rampa": 87,
+      "caixas_pendentes_sap": 7,
+      "caixas_processadas": 1711,
+      "pct": 94,
       "status": "EM ANDAMENTO"
     },
     {
@@ -107,10 +107,10 @@ window.dadosFechamento = {
       "tu": "610000014095",
       "total_caixas": 264,
       "caixas_carregadas": 0,
-      "caixas_rampa": 238,
+      "caixas_rampa": 241,
       "caixas_pendentes_sap": 1,
-      "caixas_processadas": 238,
-      "pct": 90,
+      "caixas_processadas": 241,
+      "pct": 91,
       "status": "EM RAMPA"
     },
     {
@@ -119,11 +119,11 @@ window.dadosFechamento = {
       "carreta": "Carreta 15",
       "tu": "610000014049",
       "total_caixas": 1742,
-      "caixas_carregadas": 991,
-      "caixas_rampa": 425,
-      "caixas_pendentes_sap": 9,
-      "caixas_processadas": 1416,
-      "pct": 81,
+      "caixas_carregadas": 1274,
+      "caixas_rampa": 159,
+      "caixas_pendentes_sap": 11,
+      "caixas_processadas": 1433,
+      "pct": 82,
       "status": "EM ANDAMENTO"
     },
     {
@@ -133,10 +133,10 @@ window.dadosFechamento = {
       "tu": "610000014094",
       "total_caixas": 220,
       "caixas_carregadas": 0,
-      "caixas_rampa": 134,
+      "caixas_rampa": 160,
       "caixas_pendentes_sap": 0,
-      "caixas_processadas": 134,
-      "pct": 60,
+      "caixas_processadas": 160,
+      "pct": 72,
       "status": "EM RAMPA"
     },
     {
@@ -146,10 +146,10 @@ window.dadosFechamento = {
       "tu": "610000014120",
       "total_caixas": 457,
       "caixas_carregadas": 0,
-      "caixas_rampa": 131,
-      "caixas_pendentes_sap": 2,
-      "caixas_processadas": 131,
-      "pct": 28,
+      "caixas_rampa": 161,
+      "caixas_pendentes_sap": 3,
+      "caixas_processadas": 161,
+      "pct": 35,
       "status": "EM RAMPA"
     },
     {
@@ -159,10 +159,10 @@ window.dadosFechamento = {
       "tu": "610000014101",
       "total_caixas": 1595,
       "caixas_carregadas": 0,
-      "caixas_rampa": 124,
-      "caixas_pendentes_sap": 6,
-      "caixas_processadas": 124,
-      "pct": 7,
+      "caixas_rampa": 209,
+      "caixas_pendentes_sap": 14,
+      "caixas_processadas": 209,
+      "pct": 13,
       "status": "EM RAMPA"
     },
     {
