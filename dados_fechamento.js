@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "21/12/2026 06:20",
+  "atualizado_em": "21/12/2026 06:54",
   "progresso_geral_pct": 64,
   "total_cxs_geral": 38833,
-  "total_loaded_cxs_geral": 25063,
-  "total_pending_cxs_geral": 13770,
+  "total_loaded_cxs_geral": 25087,
+  "total_pending_cxs_geral": 13746,
   "cards_atendimentos": {
     "CARTEIRA": {
       "SPI": {
@@ -22,58 +22,19 @@ window.dadosFechamento = {
     "VAREJO": {
       "SP": {
         "total_cxs": 2452,
-        "loaded_cxs": 1324,
-        "rampa_cxs": 167,
-        "pending_cxs": 961,
+        "loaded_cxs": 1419,
+        "rampa_cxs": 96,
+        "pending_cxs": 937,
         "finalizadas_gv_cx": 238,
-        "finalizadas_fr_cx": 1253,
+        "finalizadas_fr_cx": 1277,
         "pendentes_gv_cx": 108,
-        "pendentes_fr_cx": 853,
-        "pct": 60,
+        "pendentes_fr_cx": 829,
+        "pct": 61,
         "status_atend": "EM ANDAMENTO"
       }
     }
   },
   "tabela": [
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 03",
-      "tu": "610000014091",
-      "total_caixas": 326,
-      "caixas_carregadas": 291,
-      "caixas_rampa": 29,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 320,
-      "pct": 98,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 03",
-      "tu": "610000014092",
-      "total_caixas": 521,
-      "caixas_carregadas": 510,
-      "caixas_rampa": 2,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 512,
-      "pct": 98,
-      "status": "EM ANDAMENTO"
-    },
-    {
-      "uf": "SP",
-      "atendimento": "VAREJO",
-      "carreta": "Carreta 03",
-      "tu": "610000014119",
-      "total_caixas": 302,
-      "caixas_carregadas": 253,
-      "caixas_rampa": 40,
-      "caixas_pendentes_sap": 0,
-      "caixas_processadas": 293,
-      "pct": 97,
-      "status": "EM ANDAMENTO"
-    },
     {
       "uf": "SPI",
       "atendimento": "CARTEIRA",
