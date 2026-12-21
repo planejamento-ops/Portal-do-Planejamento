@@ -290,7 +290,126 @@
         .btn-escopo-horas.active { background: rgba(0, 176, 155, 0.18); color: #34d399; border-color: rgba(0, 176, 155, 0.55); box-shadow: 0 0 10px rgba(0, 176, 155, 0.15); }
         .pd-sub-panel { display: none; flex-direction: column; gap: 16px; width: 100%; }
         .pd-sub-panel.active { display: flex; }
-    </style>
+        /* ========================================== */
+        /* VISÃO MOBILE / SMARTPHONE (<= 768px)       */
+        /* ========================================== */
+        @media (max-width: 768px) {
+            :root {
+                --fs-h1: clamp(1.15rem, 5vw, 1.5rem);
+                --fs-h2: clamp(0.9rem, 3.5vw, 1.08rem);
+                --fs-h3: clamp(1rem, 4.1vw, 1.2rem);
+                --fs-body: clamp(0.7rem, 2.7vw, 0.82rem);
+                --fs-label: clamp(0.56rem, 2.1vw, 0.66rem);
+            }
+
+            body {
+                padding: 10px 8px 24px;
+                gap: 8px;
+                background-attachment: scroll;
+                align-items: stretch;
+                overflow-x: clip;
+                font-size: var(--fs-body);
+            }
+
+            .top-bar, .main-layout, .bar-pilares, .rodape {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            .top-bar { flex-direction: row; align-items: center; gap: 8px; }
+            .header { min-width: 0; flex: 1; }
+            .header h1 { font-size: var(--fs-h1); letter-spacing: 0.6px; }
+            .header p { font-size: clamp(0.66rem, 2.5vw, 0.78rem); }
+            .logo-topo { max-width: clamp(54px, 15vw, 72px); }
+
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 6px;
+                gap: 6px;
+            }
+            .btn-tab { flex-shrink: 0; padding: 6px 11px; font-size: clamp(0.68rem, 2.5vw, 0.76rem); }
+
+            .tu-dashboard-container {
+                padding: clamp(8px, 2.5vw, 12px);
+                border-radius: 12px;
+                gap: 10px;
+                overflow: hidden;
+            }
+
+            .tu-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .tu-header h2 { font-size: var(--fs-h2); flex-wrap: wrap; }
+            .header-badges { flex-wrap: wrap; gap: 6px; width: 100%; }
+
+            .grid-mes-acumulado,
+            .fifo-triple-container,
+            .tu-details-grid,
+            .macro-grid,
+            .ferramentas-grid,
+            #tab-demanda-diaria [style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .tu-grid-main,
+            #grid-cards-backlog {
+                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)) !important;
+                gap: 8px;
+            }
+
+            .tu-card { padding: 9px 10px; gap: 8px; min-width: 0; }
+            .tu-card .icon { font-size: 19px; padding: 5px; }
+            .tu-info .label { font-size: var(--fs-label); }
+            .tu-info h3 { font-size: var(--fs-h3); }
+            .tu-info small { font-size: clamp(0.58rem, 2.1vw, 0.66rem); white-space: normal; }
+
+            .tu-detail-box { padding: 10px; max-width: 100%; min-width: 0; overflow: hidden; }
+            .tu-detail-box h4 { flex-wrap: wrap; gap: 4px; font-size: clamp(0.76rem, 2.9vw, 0.88rem); }
+            .tu-detail-box h4 small {
+                border-left: none !important;
+                padding-left: 0 !important;
+                margin-left: 0 !important;
+                width: 100%;
+            }
+
+            #backlog-fixed-legend {
+                justify-content: flex-start !important;
+                gap: 6px 10px !important;
+                font-size: clamp(9.5px, 2.4vw, 11px);
+            }
+
+            .mobile-table-wrap {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                border-radius: 12px;
+            }
+
+            .tabela-demanda,
+            .tu-table {
+                display: table;
+                width: max-content;
+                min-width: 100%;
+                table-layout: auto;
+                font-size: clamp(0.66rem, 2.4vw, 0.76rem);
+                margin-bottom: 0;
+            }
+            .tabela-demanda th,
+            .tabela-demanda td,
+            .tu-table th,
+            .tu-table td {
+                white-space: nowrap;
+                padding: 7px 9px;
+                width: auto !important;
+            }
+
+            .bar-pilares { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+            .pilar-item:not(:last-child)::after { display: none; }
+            .modal-container { width: 96%; height: 90vh; }
+        }
+        </style>
 </head>
 <body>
     <div class="glow-sphere-cyan"></div>
@@ -3381,10 +3500,23 @@
         let mostrarTabelaBacklog = false;
         let mostrarProjecaoBacklog = true;
         let qtdHistoricoGraficoBacklog = 0;
-        const LARGURA_MIN_DIA_BACKLOG_PX = 118; // Mantém a largura confortável das barras e ativa scroll horizontal
+        const LARGURA_MIN_DIA_BACKLOG_PX = 118;
         const MAX_DIAS_GRAFICO_PROJ_BACKLOG = 14;
 
-        // Semente histórica oficial (Novembro + Base Manual Oficial até 16/12/2026 com Realizado 24h; automático de 17/12 em diante)
+        // Tabela oficial Perfil -> Capacidade Diária (Sem VP: 900.000 @ Perfil 53)
+        const TABELA_CAPACIDADE_PERFIL = {
+            60: 1018868, 59: 1001887, 58: 984906, 57: 967925, 56: 950943,
+            55: 933962,  54: 916981,  53: 900000, 52: 883019, 51: 866038,
+            50: 849057,  49: 832075,  48: 815094, 47: 798113, 46: 781132,
+            45: 764151,  44: 747170,  43: 730189, 42: 713208, 41: 696226,
+            40: 679245,  39: 662264,  38: 645283, 37: 628302, 36: 611321,
+            35: 594340,  34: 577358,  33: 560377, 32: 543396, 31: 526415,
+            30: 509434,  29: 492453,  28: 475472, 27: 458491, 26: 441509,
+            25: 424528,  24: 407547,  23: 390566, 22: 373585, 21: 356604,
+            20: 339623
+        };
+
+        // Semente histórica oficial (Realizado 24h alinhado ao próprio dia + Domingo somado na Segunda)
         const HISTORICO_BACKLOG_SEED = {
             '2026-10-31': { perfil: 43, total_pecas: 980979, produzido: 477531 },
             '2026-11-01': { perfil: null, total_pecas: null, produzido: 17654 },
@@ -3417,41 +3549,63 @@
             '2026-11-28': { perfil: 55, total_pecas: 3786141, produzido: 13361 },
             '2026-11-29': { perfil: null, total_pecas: 2458968, produzido: 573 },
             '2026-11-30': { perfil: 46, total_pecas: 1228945, produzido: 216594 },
-            '2026-12-01': { perfil: 40, total_pecas: 2705535, produzido: 993694 },
-            '2026-12-02': { perfil: 46, total_pecas: 2992652, produzido: 311453, realizado_dia: 752711, realizado_dia_cxs: 17090 },
-            '2026-12-03': { perfil: 44, total_pecas: 2972657, produzido: 1059525, realizado_dia: 764495, realizado_dia_cxs: 18382 },
-            '2026-12-04': { perfil: 39, total_pecas: 2766171, produzido: 529947, realizado_dia: 713927, realizado_dia_cxs: 16323 },
-            '2026-12-05': { perfil: 45, total_pecas: 1752215, produzido: 1187121, realizado_dia: 684947, realizado_dia_cxs: 15085 },
-            '2026-12-06': { perfil: null, total_pecas: null, produzido: 0, realizado_dia: 477105, realizado_dia_cxs: 11116 },
-            '2026-12-07': { perfil: 43, total_pecas: 2857162, produzido: 1927548, realizado_dia: 263619, realizado_dia_cxs: 6829 },
-            '2026-12-08': { perfil: 39, total_pecas: 1136919, produzido: 800990, realizado_dia: 593499, realizado_dia_cxs: 14437 },
-            '2026-12-09': { perfil: 42, total_pecas: 1770256, produzido: 1186075, realizado_dia: 402580, realizado_dia_cxs: 10781 },
-            '2026-12-10': { perfil: 32, total_pecas: 1048627, produzido: 642404, realizado_dia: 495562, realizado_dia_cxs: 13330 },
-            '2026-12-11': { perfil: 24, total_pecas: 1900602, produzido: 222051, realizado_dia: 563405, realizado_dia_cxs: 15073 },
-            '2026-12-12': { perfil: 38, total_pecas: 1519877, produzido: 831415, realizado_dia: 641904, realizado_dia_cxs: 16512 },
-            '2026-12-13': { perfil: null, total_pecas: null, produzido: 0, realizado_dia: 652386, realizado_dia_cxs: 16076 },
-            '2026-12-14': { perfil: 44, total_pecas: 3606640, produzido: 1723466, realizado_dia: 264116, realizado_dia_cxs: 6412 },
-            '2026-12-15': { perfil: 43, total_pecas: 3645313, produzido: 1018170, realizado_dia: 835863, realizado_dia_cxs: 19535 },
-            '2026-12-16': { perfil: 45, total_pecas: 5221950, produzido: 1793465, realizado_dia: 813065, realizado_dia_cxs: 18766 }
+            '2026-12-01': { perfil: 44, perfil_estimado: 40, total_pecas: 2705535, produzido: 993694, realizado_dia: 752711, realizado_dia_cxs: 17090 },
+            '2026-12-02': { perfil: 42, perfil_estimado: 46, total_pecas: 2992652, produzido: 311453, realizado_dia: 764495, realizado_dia_cxs: 18382 },
+            '2026-12-03': { perfil: 44, perfil_estimado: 44, total_pecas: 2972657, produzido: 1059525, realizado_dia: 713927, realizado_dia_cxs: 16323 },
+            '2026-12-04': { perfil: 45, perfil_estimado: 39, total_pecas: 2766171, produzido: 529947, realizado_dia: 684947, realizado_dia_cxs: 15085 },
+            '2026-12-05': { perfil: 43, perfil_estimado: 45, total_pecas: 1752215, produzido: 1187121, realizado_dia: 477105, realizado_dia_cxs: 11116 },
+            '2026-12-06': { perfil: null, total_pecas: null, produzido: 0, realizado_dia: null, realizado_dia_cxs: null, domingo_pcs: 263619, domingo_cxs: 6829 },
+            '2026-12-07': { perfil: 40, perfil_estimado: 43, total_pecas: 2857162, produzido: 1927548, realizado_dia: 857118, realizado_dia_cxs: 21266, segunda_puro_pcs: 593499, segunda_puro_cxs: 14437 },
+            '2026-12-08': { perfil: 37, perfil_estimado: 39, total_pecas: 1136919, produzido: 800990, realizado_dia: 402580, realizado_dia_cxs: 10781 },
+            '2026-12-09': { perfil: 37, perfil_estimado: 42, total_pecas: 1770256, produzido: 1186075, realizado_dia: 495562, realizado_dia_cxs: 13330 },
+            '2026-12-10': { perfil: 37, perfil_estimado: 32, total_pecas: 1048627, produzido: 642404, realizado_dia: 563405, realizado_dia_cxs: 15073 },
+            '2026-12-11': { perfil: 39, perfil_estimado: 24, total_pecas: 1900602, produzido: 222051, realizado_dia: 641904, realizado_dia_cxs: 16512 },
+            '2026-12-12': { perfil: 41, perfil_estimado: 38, total_pecas: 1519877, produzido: 831415, realizado_dia: 652386, realizado_dia_cxs: 16076 },
+            '2026-12-13': { perfil: null, total_pecas: null, produzido: 0, realizado_dia: null, realizado_dia_cxs: null, domingo_pcs: 264116, domingo_cxs: 6412 },
+            '2026-12-14': { perfil: 41, perfil_estimado: 44, total_pecas: 3606640, produzido: 1723466, realizado_dia: 1099979, realizado_dia_cxs: 25947, segunda_puro_pcs: 835863, segunda_puro_cxs: 19535 },
+            '2026-12-15': { perfil: 46, perfil_estimado: 43, total_pecas: 3645313, produzido: 1018170, realizado_dia: 813065, realizado_dia_cxs: 18766 },
+            '2026-12-16': { perfil: 47, perfil_estimado: 45, total_pecas: 5221950, produzido: 1793465, realizado_dia: 800466, realizado_dia_cxs: 18419 },
+            '2026-12-17': { perfil: 47, perfil_estimado: 47, total_pecas: null, produzido: 0, realizado_dia: 802306, realizado_dia_cxs: 18722 },
+            '2026-12-18': { perfil: 40, perfil_estimado: 40, total_pecas: 3678319, produzido: 1346612, realizado_dia: 629461, realizado_dia_cxs: 15385 },
+            '2026-12-19': { perfil: 45, perfil_estimado: 45, total_pecas: 2534801, produzido: 394328, realizado_dia: 441500, realizado_dia_cxs: 9982 },
+            '2026-12-20': { perfil: null, total_pecas: null, produzido: 0, realizado_dia: null, realizado_dia_cxs: null, domingo_pcs: 170334, domingo_cxs: 4386 }
+        };
+
+        // Fallback para dias do fim de semana sem execução (preserva 18/12 se já existir no histórico salvo)
+        const FALLBACK_DIAS_CONHECIDOS_JS = {
+            '2026-12-17': { perfil: 47, realizado_dia: 802306, realizado_dia_cxs: 18722 },
+            '2026-12-18': { perfil: 40, perfil_estimado: 40, total_pecas: 3678319, produzido: 1346612, realizado_dia: 629461, realizado_dia_cxs: 15385 },
+            '2026-12-19': { perfil: 45, perfil_estimado: 45, total_pecas: 2534801, produzido: 394328, realizado_dia: 441500, realizado_dia_cxs: 9982 },
+            '2026-12-20': { domingo_pcs: 170334, domingo_cxs: 4386 }
         };
 
         function calcularCapacidadeSemVP(perfil) {
             const p = Number(perfil);
             if (!p || isNaN(p) || p <= 0) return null;
-            return Math.round(p * (900000 / 53));
+            const pInt = Math.round(p);
+            if (Object.prototype.hasOwnProperty.call(TABELA_CAPACIDADE_PERFIL, pInt)) {
+                return TABELA_CAPACIDADE_PERFIL[pInt];
+            }
+            return Math.round(pInt * (900000 / 53));
         }
 
-        function extrairDataBacklogDaFoto(dataRefStr) {
-            if (!dataRefStr) return null;
+        function extrairDatasDaFoto(dataRefStr) {
+            if (!dataRefStr) return { dtFechadoISO: null, dtAberturaISO: null };
             const m = String(dataRefStr).match(/(\d{2})\/(\d{2})\/(\d{4})/);
-            if (!m) return null;
-            const dtUtc = new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])));
-            // Foto da Meia-Noite (23:59:59 de ontem) entra registrada na manhã operacional seguinte (+1 dia)
-            dtUtc.setUTCDate(dtUtc.getUTCDate() + 1);
-            const y = dtUtc.getUTCFullYear();
-            const mo = String(dtUtc.getUTCMonth() + 1).padStart(2, '0');
-            const d = String(dtUtc.getUTCDate()).padStart(2, '0');
-            return `${y}-${mo}-${d}`;
+            if (!m) return { dtFechadoISO: null, dtAberturaISO: null };
+            const dtFech = new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])));
+            const fISO = `${dtFech.getUTCFullYear()}-${String(dtFech.getUTCMonth() + 1).padStart(2, '0')}-${String(dtFech.getUTCDate()).padStart(2, '0')}`;
+            const dtAb = new Date(dtFech.getTime());
+            dtAb.setUTCDate(dtAb.getUTCDate() + 1);
+            const aISO = `${dtAb.getUTCFullYear()}-${String(dtAb.getUTCMonth() + 1).padStart(2, '0')}-${String(dtAb.getUTCDate()).padStart(2, '0')}`;
+            return { dtFechadoISO: fISO, dtAberturaISO: aISO };
+        }
+
+        function deslocarDiaISO(isoStr, deltaDias) {
+            const dt = parseISODateUTC(isoStr);
+            if (!dt) return null;
+            dt.setUTCDate(dt.getUTCDate() + deltaDias);
+            return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
         }
 
         function formatarEixoMilhoes(val) {
@@ -3476,7 +3630,7 @@
             return `${sinal}${Math.round(abs)}`;
         }
 
-        // Plugin dedicado para desenhar os valores resumidos (M / k) nas barras reais e projetadas
+        // Plugin para desenhar rótulos nas barras de Realizado 24h, Pendente Total e Capacidade do dia aberto
         const backlogBarLabelsPlugin = {
             id: 'backlogBarLabelsPlugin',
             afterDatasetsDraw(chart) {
@@ -3571,8 +3725,8 @@
         function renderizarLegendaFixaBacklog(legendBar, chart, temProjecaoNoGrafico = false) {
             if (!legendBar || !chart) return;
             const itens = [
-                { dsIndex: 3, label: 'Capacidade (Sem VP)', cor: '#f6b93b' },
-                { dsIndex: 0, label: 'Peças Produzidas (Ondas)', cor: '#00b09b' },
+                { dsIndex: 3, label: 'Capacidade do Perfil (Sem VP)', cor: '#f6b93b' },
+                { dsIndex: 0, label: 'Realizado no Dia (24h)', cor: '#00b09b' },
                 { dsIndex: 1, label: 'Total em Peças (Em Mãos)', cor: '#00d2ff' },
                 { dsIndex: 2, label: temProjecaoNoGrafico ? 'Backlog Real / Predição (Capacidade)' : 'Backlog', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
             ];
@@ -3617,7 +3771,7 @@
             const ult = serieCompleta[serieCompleta.length - 1];
             const backlogInicial = Number(ult.backlog || 0);
 
-            // Usa a Capacidade do Perfil (Sem VP) mais recente como ritmo de queima da projeção futura
+            // Usa a Capacidade do Perfil atual (no dia aberto, o Perfil de Concluído) como ritmo da projeção
             let ritmoBase = 0;
             let perfilBase = null;
             for (let i = serieCompleta.length - 1; i >= 0; i--) {
@@ -3628,7 +3782,6 @@
                     break;
                 }
             }
-            // Fallback para Realizado 24h apenas se nenhum dia da série tiver Perfil/Capacidade definido
             if (!ritmoBase) {
                 for (let i = serieCompleta.length - 1; i >= 0; i--) {
                     if (serieCompleta[i].realizado_dia && Number(serieCompleta[i].realizado_dia) > 0) {
@@ -3692,105 +3845,267 @@
                 mapa[dt] = { ...HISTORICO_BACKLOG_SEED[dt] };
             });
 
+            const numOuNull = v => (v !== undefined && v !== null && v !== '' && v !== '-' && !isNaN(Number(v))) ? Number(v) : null;
+
             const fonte = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
             if (fonte) {
                 const listaHist = Array.isArray(fonte.historico_backlog)
                     ? fonte.historico_backlog
                     : Object.keys(fonte.historico_backlog || {}).map(k => ({ data: k, ...fonte.historico_backlog[k] }));
 
+                const ehSchemaV2 = listaHist.some(r => r && Number(r.schema_v || 0) >= 2);
+
                 listaHist.forEach(r => {
                     if (!r || !r.data) return;
-                    const rDia = (r.realizado_dia !== undefined && r.realizado_dia !== null && r.realizado_dia !== '') ? Number(r.realizado_dia) : null;
-                    const rCxs = (r.realizado_dia_cxs !== undefined && r.realizado_dia_cxs !== null && r.realizado_dia_cxs !== '') ? Number(r.realizado_dia_cxs) : null;
-                    if (r.data in HISTORICO_BACKLOG_SEED) {
-                        if (rDia !== null && !isNaN(rDia) && !mapa[r.data].realizado_dia) mapa[r.data].realizado_dia = rDia;
-                        if (rCxs !== null && !isNaN(rCxs) && !mapa[r.data].realizado_dia_cxs) mapa[r.data].realizado_dia_cxs = rCxs;
+                    const dtK = String(r.data).trim().substring(0, 10);
+                    const rDia = numOuNull(r.realizado_dia);
+                    const rCxs = numOuNull(r.realizado_dia_cxs);
+
+                    if (dtK in HISTORICO_BACKLOG_SEED) {
+                        if (ehSchemaV2) {
+                            if (rDia !== null && !mapa[dtK].realizado_dia) mapa[dtK].realizado_dia = rDia;
+                            if (rCxs !== null && !mapa[dtK].realizado_dia_cxs) mapa[dtK].realizado_dia_cxs = rCxs;
+                        }
                         return;
                     }
-                    const pf = (r.perfil !== undefined && r.perfil !== null && r.perfil !== '-') ? Number(r.perfil) : null;
-                    mapa[r.data] = {
-                        perfil: pf,
-                        total_pecas: (r.total_pecas !== undefined && r.total_pecas !== null) ? Number(r.total_pecas) : null,
-                        produzido: Number(r.produzido || 0),
-                        realizado_dia: (rDia !== null && !isNaN(rDia)) ? rDia : null,
-                        realizado_dia_cxs: (rCxs !== null && !isNaN(rCxs)) ? rCxs : null
+
+                    const dtObjK = parseISODateUTC(dtK);
+                    const ehDomK = Boolean(dtObjK && dtObjK.getUTCDay() === 0);
+                    const ant = mapa[dtK] || {};
+                    const pf = ehDomK ? null : numOuNull(r.perfil);
+                    const pfEst = ehDomK ? null : (numOuNull(r.perfil_estimado) || pf || numOuNull(ant.perfil_estimado));
+                    const tp = ehDomK ? null : numOuNull(r.total_pecas);
+                    const pr = ehDomK ? 0 : Number(r.produzido || 0);
+
+                    const novo = {
+                        ...ant,
+                        perfil: ehDomK ? null : (pf !== null ? pf : (ant.perfil !== undefined ? ant.perfil : null)),
+                        perfil_estimado: pfEst,
+                        total_pecas: ehDomK ? null : (tp !== null ? tp : (ant.total_pecas !== undefined ? ant.total_pecas : null)),
+                        produzido: ehDomK ? 0 : ((tp !== null || pr > 0) ? pr : Number(ant.produzido || 0))
                     };
+
+                    if (ehSchemaV2) {
+                        if (rDia !== null && !ehDomK) novo.realizado_dia = rDia;
+                        if (rCxs !== null && !ehDomK) novo.realizado_dia_cxs = rCxs;
+                        if (numOuNull(r.domingo_pcs) !== null) novo.domingo_pcs = numOuNull(r.domingo_pcs);
+                        if (numOuNull(r.domingo_cxs) !== null) novo.domingo_cxs = numOuNull(r.domingo_cxs);
+                        if (numOuNull(r.segunda_puro_pcs) !== null) novo.segunda_puro_pcs = numOuNull(r.segunda_puro_pcs);
+                        if (numOuNull(r.segunda_puro_cxs) !== null) novo.segunda_puro_cxs = numOuNull(r.segunda_puro_cxs);
+                    } else if (rDia && rDia > 0) {
+                        // Migração automática caso o JS carregado ainda esteja no formato antigo (realizado salvo em D+1)
+                        const dtRealISO = deslocarDiaISO(dtK, -1);
+                        if (dtRealISO) {
+                            const dowReal = parseISODateUTC(dtRealISO).getUTCDay();
+                            const alvoAnt = mapa[dtRealISO] || { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0 };
+                            if (dowReal === 0) {
+                                alvoAnt.domingo_pcs = rDia;
+                                alvoAnt.domingo_cxs = rCxs;
+                            } else if (dowReal === 1) {
+                                alvoAnt.segunda_puro_pcs = rDia;
+                                alvoAnt.segunda_puro_cxs = rCxs;
+                            } else if (!alvoAnt.realizado_dia) {
+                                alvoAnt.realizado_dia = rDia;
+                                alvoAnt.realizado_dia_cxs = rCxs;
+                            }
+                            mapa[dtRealISO] = alvoAnt;
+                        }
+                    }
+
+                    mapa[dtK] = novo;
                 });
 
+                // Aplica a fotografia atual: Realizado 24h no dia fechado (D-1) e abertura no dia operacional atual (exceto domingo)
                 const foto = fonte.fotografia_dia || {};
-                const dtHojeBacklog = extrairDataBacklogDaFoto(foto.data_referencia);
+                const { dtFechadoISO, dtAberturaISO } = extrairDatasDaFoto(foto.data_referencia);
+                const r24Pcs = numOuNull(foto.realizado_24h_pcs);
+                const r24Cxs = numOuNull(foto.realizado_24h_cxs);
+
+                if (dtFechadoISO && !(dtFechadoISO in HISTORICO_BACKLOG_SEED) && r24Pcs && r24Pcs > 0) {
+                    const dowFech = parseISODateUTC(dtFechadoISO).getUTCDay();
+                    const regFech = mapa[dtFechadoISO] || { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0 };
+                    if (dowFech === 0) {
+                        regFech.domingo_pcs = r24Pcs;
+                        regFech.domingo_cxs = r24Cxs;
+                        regFech.realizado_dia = null;
+                        regFech.realizado_dia_cxs = null;
+                    } else if (dowFech === 1) {
+                        regFech.segunda_puro_pcs = r24Pcs;
+                        regFech.segunda_puro_cxs = r24Cxs;
+                    } else {
+                        regFech.realizado_dia = r24Pcs;
+                        regFech.realizado_dia_cxs = r24Cxs;
+                    }
+                    mapa[dtFechadoISO] = regFech;
+                }
+
                 const cardsAtend = foto.cards_atendimentos || {};
-                if (dtHojeBacklog && !(dtHojeBacklog in HISTORICO_BACKLOG_SEED) && Object.keys(cardsAtend).length > 0) {
-                    let cxTot = 0, pcsTot = 0, cxConcl = 0, pcsConcl = 0;
-                    Object.keys(cardsAtend).forEach(atend => {
-                        const ufsObj = cardsAtend[atend] || {};
-                        Object.keys(ufsObj).forEach(uf => {
-                            const it = ufsObj[uf];
-                            if (!it) return;
-                            if (it.is_wms) {
-                                cxTot += (Number(it.backlog_wms_fr_cx) || 0) + (Number(it.backlog_wms_gv_cx) || 0);
-                                pcsTot += (Number(it.backlog_wms_fr_pcs) || 0) + (Number(it.backlog_wms_gv_pcs) || 0);
-                            } else {
-                                const cFr = Number(it.finalizadas_fr_cx) || 0, cGv = Number(it.finalizadas_gv_cx) || 0;
-                                const pFr = Number(it.pendentes_fr_cx) || 0, pGv = Number(it.pendentes_gv_cx) || 0;
-                                const pcCFr = Number(it.finalizadas_fr_pcs) || 0, pcCGv = Number(it.finalizadas_gv_pcs) || 0;
-                                const pcPFr = Number(it.pendentes_fr_pcs) || 0, pcPGv = Number(it.pendentes_gv_pcs) || 0;
-                                cxTot += cFr + cGv + pFr + pGv;
-                                pcsTot += pcCFr + pcCGv + pcPFr + pcPGv;
-                                cxConcl += cFr + cGv;
-                                pcsConcl += pcCFr + pcCGv;
-                            }
+                if (dtAberturaISO && !(dtAberturaISO in HISTORICO_BACKLOG_SEED) && Object.keys(cardsAtend).length > 0) {
+                    const dowAb = parseISODateUTC(dtAberturaISO).getUTCDay();
+                    if (dowAb !== 0) {
+                        let cxTot = 0, pcsTot = 0, cxConcl = 0, pcsConcl = 0;
+                        Object.keys(cardsAtend).forEach(atend => {
+                            const ufsObj = cardsAtend[atend] || {};
+                            Object.keys(ufsObj).forEach(uf => {
+                                const it = ufsObj[uf];
+                                if (!it) return;
+                                if (it.is_wms) {
+                                    cxTot += (Number(it.backlog_wms_fr_cx) || 0) + (Number(it.backlog_wms_gv_cx) || 0);
+                                    pcsTot += (Number(it.backlog_wms_fr_pcs) || 0) + (Number(it.backlog_wms_gv_pcs) || 0);
+                                } else {
+                                    const cFr = Number(it.finalizadas_fr_cx) || 0, cGv = Number(it.finalizadas_gv_cx) || 0;
+                                    const pFr = Number(it.pendentes_fr_cx) || 0, pGv = Number(it.pendentes_gv_cx) || 0;
+                                    const pcCFr = Number(it.finalizadas_fr_pcs) || 0, pcCGv = Number(it.finalizadas_gv_pcs) || 0;
+                                    const pcPFr = Number(it.pendentes_fr_pcs) || 0, pcPGv = Number(it.pendentes_gv_pcs) || 0;
+                                    cxTot += cFr + cGv + pFr + pGv;
+                                    pcsTot += pcCFr + pcCGv + pcPFr + pcPGv;
+                                    cxConcl += cFr + cGv;
+                                    pcsConcl += pcCFr + pcCGv;
+                                }
+                            });
                         });
-                    });
-                    if (pcsTot > 0 || pcsConcl > 0) {
-                        const ehDomingo = new Date(dtHojeBacklog + 'T12:00:00Z').getUTCDay() === 0;
-                        let perfilDia = null;
-                        if (!ehDomingo) {
-                            if (cxConcl > 0 && pcsConcl > 0) perfilDia = Math.round(pcsConcl / cxConcl);
-                            else if (cxTot > 0 && pcsTot > 0) perfilDia = Math.round(pcsTot / cxTot);
+                        if (pcsTot > 0 || pcsConcl > 0) {
+                            // No dia em aberto, usa o Perfil de Concluído para definir a Capacidade e a Projeção
+                            let perfilConclHoje = null;
+                            if (cxConcl > 0 && pcsConcl > 0) perfilConclHoje = Math.round(pcsConcl / cxConcl);
+                            else if (cxTot > 0 && pcsTot > 0) perfilConclHoje = Math.round(pcsTot / cxTot);
+
+                            const antAb = mapa[dtAberturaISO] || {};
+                            mapa[dtAberturaISO] = {
+                                ...antAb,
+                                perfil_estimado: perfilConclHoje,
+                                perfil: antAb.realizado_dia ? antAb.perfil : perfilConclHoje,
+                                total_pecas: pcsTot > 0 ? pcsTot : null,
+                                produzido: pcsConcl
+                            };
                         }
-                        const antReg = mapa[dtHojeBacklog] || {};
-                        const r24Pcs = foto.realizado_24h_pcs ? Number(foto.realizado_24h_pcs) : (antReg.realizado_dia || null);
-                        const r24Cxs = foto.realizado_24h_cxs ? Number(foto.realizado_24h_cxs) : (antReg.realizado_dia_cxs || null);
-                        mapa[dtHojeBacklog] = {
-                            perfil: perfilDia,
-                            total_pecas: pcsTot > 0 ? pcsTot : null,
-                            produzido: pcsConcl,
-                            realizado_dia: r24Pcs,
-                            realizado_dia_cxs: r24Cxs
-                        };
+                    } else if (!mapa[dtAberturaISO]) {
+                        mapa[dtAberturaISO] = { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0, realizado_dia: null, realizado_dia_cxs: null };
                     }
                 }
             }
 
-            // Fórmula encadeada oficial do Excel: -(Total - Produzido) ou Backlog_Anterior + Produzido
+            // Preenche apenas lacunas não atualizadas no fim de semana (preservando 18/12 se já existir no histórico)
+            Object.keys(FALLBACK_DIAS_CONHECIDOS_JS).forEach(dtFb => {
+                const valsFb = FALLBACK_DIAS_CONHECIDOS_JS[dtFb];
+                const regFb = mapa[dtFb] || { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0 };
+                const eraLacunaAbertura = (regFb.total_pecas === null || regFb.total_pecas === undefined);
+                Object.keys(valsFb).forEach(kFb => {
+                    const vFb = valsFb[kFb];
+                    if (vFb === null || vFb === undefined) return;
+                    if (kFb === 'total_pecas' || kFb === 'produzido' || kFb === 'perfil_estimado') {
+                        if (eraLacunaAbertura) {
+                            regFb[kFb] = vFb;
+                            if (kFb === 'perfil_estimado' && !regFb.realizado_dia) regFb.perfil = vFb;
+                        }
+                    } else if (regFb[kFb] === null || regFb[kFb] === undefined) {
+                        regFb[kFb] = vFb;
+                    }
+                });
+                mapa[dtFb] = regFb;
+            });
+
+            // Garante continuidade diária de calendário sem buracos
+            const chaves = Object.keys(mapa).sort();
+            if (chaves.length > 1) {
+                let cur = parseISODateUTC(chaves[0]);
+                const fim = parseISODateUTC(chaves[chaves.length - 1]);
+                while (cur <= fim) {
+                    const k = `${cur.getUTCFullYear()}-${String(cur.getUTCMonth() + 1).padStart(2, '0')}-${String(cur.getUTCDate()).padStart(2, '0')}`;
+                    if (!mapa[k]) {
+                        mapa[k] = { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0, realizado_dia: null, realizado_dia_cxs: null };
+                    }
+                    cur.setUTCDate(cur.getUTCDate() + 1);
+                }
+            }
+
+            // Consolida Dom + Seg, recalcula Perfil/Capacidade nos dias fechados e encadeia o Backlog
             const datasOrdenadas = Object.keys(mapa).sort();
             let backlogAnterior = 0;
+
             return datasOrdenadas.map(dt => {
                 const reg = mapa[dt];
-                const temTotal = (reg.total_pecas !== null && reg.total_pecas !== undefined);
-                const prod = Number(reg.produzido || 0);
-                const cap = calcularCapacidadeSemVP(reg.perfil);
-                const backlog = temTotal ? -1 * (Number(reg.total_pecas) - prod) : (backlogAnterior + prod);
+                const dow = parseISODateUTC(dt).getUTCDay();
+                const ehDom = (dow === 0);
+                const ehSeg = (dow === 1);
+
+                const temTotal = (!ehDom && reg.total_pecas !== null && reg.total_pecas !== undefined);
+                const prod = ehDom ? (dt in HISTORICO_BACKLOG_SEED ? Number(reg.produzido || 0) : 0) : Number(reg.produzido || 0);
+                const pfEst = ehDom ? null : (numOuNull(reg.perfil_estimado) || numOuNull(reg.perfil));
+                let pf = ehDom ? null : numOuNull(reg.perfil);
+
+                let rdPcs = numOuNull(reg.realizado_dia);
+                let rdCxs = numOuNull(reg.realizado_dia_cxs);
+                const domPcs = numOuNull(reg.domingo_pcs);
+                const domCxs = numOuNull(reg.domingo_cxs);
+                const segPcs = numOuNull(reg.segunda_puro_pcs);
+                const segCxs = numOuNull(reg.segunda_puro_cxs);
+                let domSomadoPcs = null;
+
+                if (ehDom) {
+                    rdPcs = null;
+                    rdCxs = null;
+                    pf = null;
+                } else if (ehSeg && !(dt in HISTORICO_BACKLOG_SEED)) {
+                    if (segPcs && segPcs > 0) {
+                        const domISO = deslocarDiaISO(dt, -1);
+                        const antDom = (domISO && mapa[domISO]) ? mapa[domISO] : {};
+                        const dP = numOuNull(antDom.domingo_pcs) || 0;
+                        const dC = numOuNull(antDom.domingo_cxs) || 0;
+                        rdPcs = segPcs + dP;
+                        rdCxs = (segCxs || 0) + dC;
+                        if (dP > 0) domSomadoPcs = dP;
+                    } else if (!rdPcs) {
+                        rdPcs = null;
+                        rdCxs = null;
+                    }
+                } else if (ehSeg && (dt in HISTORICO_BACKLOG_SEED) && segPcs) {
+                    const domISO = deslocarDiaISO(dt, -1);
+                    const antDom = (domISO && mapa[domISO]) ? mapa[domISO] : {};
+                    if (numOuNull(antDom.domingo_pcs)) domSomadoPcs = numOuNull(antDom.domingo_pcs);
+                }
+
+                // Dia fechado com Realizado 24h atualiza para o Perfil Real finalizado; dia aberto mantém Perfil Concluído
+                const temRealizadoFechado = Boolean(!ehDom && rdPcs && rdPcs > 0);
+                if (temRealizadoFechado && rdCxs && rdCxs > 0) {
+                    pf = Math.round(rdPcs / rdCxs);
+                } else if (ehDom) {
+                    pf = null;
+                } else if (pf === null) {
+                    pf = pfEst;
+                }
+
+                const cap = calcularCapacidadeSemVP(pf);
+                const usaTotalSeedDom = (ehDom && (dt in HISTORICO_BACKLOG_SEED) && reg.total_pecas !== null && reg.total_pecas !== undefined);
+                const backlog = (temTotal || usaTotalSeedDom)
+                    ? -1 * (Number(reg.total_pecas) - prod)
+                    : (backlogAnterior + prod);
                 backlogAnterior = backlog;
+
                 return {
                     data: dt,
-                    perfil: reg.perfil,
-                    total_pecas: temTotal ? Number(reg.total_pecas) : null,
+                    ehDomingo: ehDom,
+                    perfil: pf,
+                    perfil_estimado: pfEst,
+                    temRealizadoFechado: temRealizadoFechado,
+                    total_pecas: (temTotal || usaTotalSeedDom) ? Number(reg.total_pecas) : null,
                     capacidade: cap,
                     produzido: prod,
-                    realizado_dia: reg.realizado_dia || null,
-                    realizado_dia_cxs: reg.realizado_dia_cxs || null,
+                    realizado_dia: rdPcs,
+                    realizado_dia_cxs: rdCxs,
+                    domingo_pcs: domPcs,
+                    segunda_puro_pcs: segPcs,
+                    dom_somado_pcs: domSomadoPcs,
                     backlog: backlog
                 };
             });
         }
 
         // ==========================================================================
-        // AVALIAÇÃO DE ATRASO: CALENDÁRIO OFICIAL (+1D TOLERÂNCIA) + CONTROLE DE TU
+        // AVALIAÇÃO DE ATRASO: ENTRADA NO CONTROLE DE TU (+1D TOLERÂNCIA) + WMS
         // SEG: MGC | TER: SPI | QUI: SPC | SEX: MGI | VAREJO: Diário
         // ==========================================================================
-        const CALENDARIO_ATEND_DOW = { MGC: 1, SPI: 2, SPC: 4, MGI: 5 }; // UTC: 1=Seg, 2=Ter, 4=Qui, 5=Sex
+        const CALENDARIO_ATEND_DOW = { MGC: 1, SPI: 2, SPC: 4, MGI: 5 };
 
         function parseISODateUTC(isoStr) {
             if (!isoStr || typeof isoStr !== 'string') return null;
@@ -3805,33 +4120,28 @@
             const cur = new Date(dtInicioUTC.getTime());
             while (cur < dtFimUTC) {
                 cur.setUTCDate(cur.getUTCDate() + 1);
-                if (cur.getUTCDay() !== 0) dias++; // Domingo sem expedição não consome tolerância
+                if (cur.getUTCDay() !== 0) dias++;
             }
             return dias;
         }
 
-        function obterDataBaseCalendarioOnda(dtAvalUTC, canalUF, dtOndaWmsUTC) {
+        function obterDataBaseCalendarioOnda(dtAvalUTC, canalUF, dtOndaWmsUTC, dtEntradaTuUTC) {
             const targetDow = CALENDARIO_ATEND_DOW[canalUF];
-            if (targetDow === undefined) return dtOndaWmsUTC || null; // Varejo (diário)
+            if (targetDow === undefined) return dtOndaWmsUTC || dtEntradaTuUTC || null;
 
-            const diffBack = (dtAvalUTC.getUTCDay() - targetDow + 7) % 7;
-            const ultCalend = new Date(dtAvalUTC.getTime());
+            const refUTC = dtOndaWmsUTC || dtEntradaTuUTC || dtAvalUTC;
+            if (!refUTC) return null;
+
+            const diffBack = (refUTC.getUTCDay() - targetDow + 7) % 7;
+            const ultCalend = new Date(refUTC.getTime());
             ultCalend.setUTCDate(ultCalend.getUTCDate() - diffBack);
 
             const proxCalend = new Date(ultCalend.getTime());
             proxCalend.setUTCDate(proxCalend.getUTCDate() + 7);
 
-            if (dtOndaWmsUTC) {
-                const msDia = 86400000;
-                if (dtOndaWmsUTC < ultCalend) {
-                    const diasAntes = Math.round((ultCalend - dtOndaWmsUTC) / msDia);
-                    return diasAntes <= 2 ? ultCalend : dtOndaWmsUTC;
-                }
-                const diasParaProx = Math.round((proxCalend - dtOndaWmsUTC) / msDia);
-                const avalParaProx = Math.round((proxCalend - dtAvalUTC) / msDia);
-                if (diasParaProx <= 2 && avalParaProx <= 2) return proxCalend;
-                return ultCalend;
-            }
+            const msDia = 86400000;
+            if (dtOndaWmsUTC && Math.round((proxCalend - dtOndaWmsUTC) / msDia) <= 2) return proxCalend;
+            if (!dtOndaWmsUTC && dtEntradaTuUTC && Math.round((proxCalend - dtEntradaTuUTC) / msDia) <= 1) return proxCalend;
             return ultCalend;
         }
 
@@ -3871,11 +4181,12 @@
             const atrasadosMap = new Map();
             const volumePendPorChave = new Map();
 
-            const registrarAtraso = (chave, label, detalhe) => {
-                if (!atrasadosMap.has(chave)) atrasadosMap.set(chave, { label, detalhe });
+            const registrarAtraso = (chave, label, detalhe, pcsOverride = null, cxsOverride = null) => {
+                if (!atrasadosMap.has(chave)) {
+                    atrasadosMap.set(chave, { label, detalhe, pcsOverride, cxsOverride });
+                }
             };
 
-            // 1. Mapeia volumes pendentes reais (peças e caixas) por canal/estojo na fotografia da Demanda Diária
             const fonteDD = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
             const cardsAtend = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.cards_atendimentos)
                 ? fonteDD.fotografia_dia.cards_atendimentos
@@ -3904,15 +4215,11 @@
                 });
             });
 
-            // 2. Alertas e alocações já apurados no Controle de TU (dados_tu.js -> dadosDashboard)
+            // 1. Alertas explícitos vindos do Controle de TU (dados_tu.js)
             const dashTU = (typeof dadosDashboard !== 'undefined' && dadosDashboard) ? dadosDashboard : null;
-            const emAndamentoTU = (dashTU && Array.isArray(dashTU.atendimentos_em_andamento))
-                ? dashTU.atendimentos_em_andamento.map(s => String(s || '').toUpperCase())
-                : [];
             const alertasBrutosTU = (dashTU && Array.isArray(dashTU.alertas_atraso))
                 ? dashTU.alertas_atraso.map(s => String(s || '').trim()).filter(Boolean)
                 : [];
-
             const regexSemAtraso = /^(nenhum|sem\s+|tudo\s+em\s+dia|em\s+dia|ok\b|0\b|--|-+$)/i;
             const canaisConhecidos = ['MGC', 'SPI', 'SPC', 'MGI', 'VAREJO'];
 
@@ -3926,7 +4233,9 @@
                         achouCanal = true;
                         const chave = (ehEst && c !== 'VAREJO') ? `EST_${c}` : c;
                         const rotulo = (ehEst && c !== 'VAREJO') ? `Est. ${c}` : c;
-                        registrarAtraso(chave, rotulo, `${rotulo}: atraso no Controle de TU (${alerta})`);
+                        if ((volumePendPorChave.get(chave) || { pcs: 0 }).pcs > 0) {
+                            registrarAtraso(chave, rotulo, `${rotulo}: atraso no Controle de TU (${alerta})`);
+                        }
                     }
                 });
                 if (!achouCanal) {
@@ -3935,15 +4244,7 @@
                 }
             });
 
-            // 3. Demandas pendentes na Demanda Diária (WMS sem cartonizar ou TUs ainda não alocadas fora da tolerância)
-            const estaAlocadoNoControleTU = (canalUF, isEstojo) => {
-                return emAndamentoTU.some(txt => {
-                    if (!txt.includes(canalUF)) return false;
-                    const txtEhEstojo = txt.includes('ESTOJO') || txt.includes('KIT');
-                    return isEstojo ? txtEhEstojo : !txtEhEstojo;
-                });
-            };
-
+            // 2. Regra do Gestor: entrou atrasado no Controle de TU (ou segue só no WMS após +1d útil) -> saldo pendente é Backlog até zerar
             Object.keys(cardsAtend).forEach(atend => {
                 const ufsObj = cardsAtend[atend] || {};
                 Object.keys(ufsObj).forEach(uf => {
@@ -3963,27 +4264,50 @@
                         : ((Number(item.pendentes_fr_pcs) || 0) + (Number(item.pendentes_gv_pcs) || 0));
                     if ((pendCx + pendPcs) <= 0) return;
 
-                    const conclCx = isWms ? 0 : ((Number(item.finalizadas_fr_cx) || 0) + (Number(item.finalizadas_gv_cx) || 0));
-                    const conclPcs = isWms ? 0 : ((Number(item.finalizadas_fr_pcs) || 0) + (Number(item.finalizadas_gv_pcs) || 0));
+                    const chave = (isEstojo && canalUF !== 'VAREJO') ? `EST_${canalUF}` : canalUF;
+                    const rotulo = (isEstojo && canalUF !== 'VAREJO') ? `Est. ${canalUF}` : canalUF;
 
-                    // Se já foi alocado no Controle de TU ou já iniciou bipagem, já entrou na operação
-                    const jaEntrouOperacao = !isWms && ((conclCx + conclPcs) > 0 || estaAlocadoNoControleTU(canalUF, isEstojo));
-                    if (jaEntrouOperacao) return;
+                    // Se o Demanda_Diaria.py v4.0 já gravou a apuração exata da data de entrada no Controle de TU, usa direto
+                    if (item.em_atraso !== undefined) {
+                        if (Boolean(item.em_atraso)) {
+                            const pcsAtr = item.atraso_pcs !== undefined ? Number(item.atraso_pcs) : pendPcs;
+                            const cxsAtr = item.atraso_cxs !== undefined ? Number(item.atraso_cxs) : pendCx;
+                            if (pcsAtr > 0 || cxsAtr > 0) {
+                                registrarAtraso(chave, rotulo, item.motivo_atraso || `${rotulo}: em backlog`, pcsAtr, cxsAtr);
+                            }
+                        }
+                        return;
+                    }
 
                     const dtOndaWmsUTC = item.data_onda
                         ? parseISODateUTC(item.data_onda)
                         : buscarUltimaDataOndaWMS(canalUF, isEstojo, dtAvalISO);
-                    const dtBaseUTC = obterDataBaseCalendarioOnda(dtAvalUTC, canalUF, dtOndaWmsUTC);
-                    if (!dtBaseUTC || !dtAvalUTC) return;
+                    const dtEntradaTuUTC = item.data_entrada_tu ? parseISODateUTC(item.data_entrada_tu) : null;
+                    const dtBaseUTC = obterDataBaseCalendarioOnda(dtAvalUTC, canalUF, dtOndaWmsUTC, dtEntradaTuUTC);
+                    if (!dtBaseUTC) return;
 
-                    const diasUteis = contarDiasOperacionais(dtBaseUTC, dtAvalUTC);
-                    // Dia 0 = chegada | Dia 1 = tolerância | Dia >= 2 = ATRASO
-                    if (diasUteis >= 2) {
-                        const chave = (isEstojo && canalUF !== 'VAREJO') ? `EST_${canalUF}` : canalUF;
-                        const rotulo = (isEstojo && canalUF !== 'VAREJO') ? `Est. ${canalUF}` : canalUF;
-                        const ddBase = String(dtBaseUTC.getUTCDate()).padStart(2, '0');
-                        const mmBase = String(dtBaseUTC.getUTCMonth() + 1).padStart(2, '0');
-                        registrarAtraso(chave, rotulo, `${rotulo}: calendário/chegada ${ddBase}/${mmBase} (${diasUteis}d úteis sem alocação)`);
+                    if (isWms) {
+                        const diasUteisWms = contarDiasOperacionais(dtBaseUTC, dtAvalUTC);
+                        if (diasUteisWms >= 2) {
+                            const ddBase = String(dtBaseUTC.getUTCDate()).padStart(2, '0');
+                            const mmBase = String(dtBaseUTC.getUTCMonth() + 1).padStart(2, '0');
+                            registrarAtraso(chave, rotulo, `${rotulo}: onda ${ddBase}/${mmBase} (${diasUteisWms}d úteis sem cartonizar)`);
+                        }
+                    } else if (dtEntradaTuUTC) {
+                        const diasUteisTu = contarDiasOperacionais(dtBaseUTC, dtEntradaTuUTC);
+                        if (diasUteisTu >= 2) {
+                            const ddBase = String(dtBaseUTC.getUTCDate()).padStart(2, '0');
+                            const mmBase = String(dtBaseUTC.getUTCMonth() + 1).padStart(2, '0');
+                            registrarAtraso(chave, rotulo, `${rotulo}: onda ${ddBase}/${mmBase} entrou no Controle de TU após +${diasUteisTu}d úteis`);
+                        }
+                    } else if (canalUF in CALENDARIO_ATEND_DOW) {
+                        // Fallback legado caso dados_demanda_diaria.js ainda seja anterior à v4.0 (onda semanal com >= 5d úteis acumulados)
+                        const diasUteisLegado = contarDiasOperacionais(dtBaseUTC, dtAvalUTC);
+                        if (diasUteisLegado >= 5) {
+                            const ddBase = String(dtBaseUTC.getUTCDate()).padStart(2, '0');
+                            const mmBase = String(dtBaseUTC.getUTCMonth() + 1).padStart(2, '0');
+                            registrarAtraso(chave, rotulo, `${rotulo}: onda ${ddBase}/${mmBase} acumulada (${diasUteisLegado}d úteis)`);
+                        }
                     }
                 });
             });
@@ -3991,7 +4315,7 @@
             if (atrasadosMap.size === 0) {
                 return {
                     texto: 'Em dia • Sem atrasos',
-                    tooltip: 'Todas as demandas dentro do calendário e tolerância de 1 dia',
+                    tooltip: 'Todas as demandas entraram dentro do calendário e tolerância de 1 dia útil',
                     pecasAtraso: 0,
                     caixasAtraso: 0,
                     itensAtraso: [],
@@ -4016,13 +4340,15 @@
             chavesOrdenadas.forEach(k => {
                 const info = atrasadosMap.get(k);
                 const vol = volumePendPorChave.get(k) || { pcs: 0, cxs: 0 };
-                pecasAtraso += vol.pcs;
-                caixasAtraso += vol.cxs;
+                const pItem = info.pcsOverride !== null ? info.pcsOverride : vol.pcs;
+                const cItem = info.cxsOverride !== null ? info.cxsOverride : vol.cxs;
+                pecasAtraso += pItem;
+                caixasAtraso += cItem;
                 itensAtraso.push({
                     chave: k,
                     label: info.label,
-                    pcs: vol.pcs,
-                    cxs: vol.cxs,
+                    pcs: pItem,
+                    cxs: cItem,
                     detalhe: info.detalhe
                 });
             });
@@ -4070,31 +4396,59 @@
 
             if (dadosMes.length > 0) {
                 const ult = dadosMes[dadosMes.length - 1];
-                const [yy, mm, dd] = ult.data.split('-');
+                // Caso o último registro do mês seja domingo (sem abertura isolada), usa o último dia operacional p/ Total/Cap/Ondas nos cards
+                let refCardOp = ult;
+                if (ult.total_pecas === null) {
+                    for (let i = dadosMes.length - 2; i >= 0; i--) {
+                        if (dadosMes[i].total_pecas !== null) {
+                            refCardOp = dadosMes[i];
+                            break;
+                        }
+                    }
+                }
+
+                const [yy, mm, dd] = refCardOp.data.split('-');
                 const dtFmt = `${dd}/${mm}/${yy}`;
-                const pctOndas = (ult.total_pecas && ult.total_pecas > 0)
-                    ? ((ult.produzido / ult.total_pecas) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+                const pctOndas = (refCardOp.total_pecas && refCardOp.total_pecas > 0)
+                    ? ((refCardOp.produzido / refCardOp.total_pecas) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
                     : '--';
 
-                setTextoSeguro('bl-card-total', ult.total_pecas !== null ? formatarNumeroInteiro(ult.total_pecas) : '--');
+                setTextoSeguro('bl-card-total', refCardOp.total_pecas !== null ? formatarNumeroInteiro(refCardOp.total_pecas) : '--');
                 setTextoSeguro('bl-sub-total', `Ref: ${dtFmt} • Demanda Completa`);
 
-                setTextoSeguro('bl-card-capacidade', ult.capacidade !== null ? formatarNumeroInteiro(ult.capacidade) : 'N/D');
-                setTextoSeguro('bl-sub-capacidade', ult.perfil ? `Perfil Concluído: ${ult.perfil} • Base Sem VP` : 'Sem perfil definido no dia');
+                setTextoSeguro('bl-card-capacidade', refCardOp.capacidade !== null ? formatarNumeroInteiro(refCardOp.capacidade) : 'N/D');
+                if (refCardOp.perfil) {
+                    const tipoPf = refCardOp.temRealizadoFechado ? `Perfil Real 24h: ${refCardOp.perfil}` : `Perfil Concluído: ${refCardOp.perfil}`;
+                    setTextoSeguro('bl-sub-capacidade', `${tipoPf} • Base Sem VP`);
+                } else {
+                    setTextoSeguro('bl-sub-capacidade', 'Sem perfil definido no dia');
+                }
 
-                setTextoSeguro('bl-card-produzido', formatarNumeroInteiro(ult.produzido));
-                setTextoSeguro('bl-sub-produzido', ult.total_pecas ? `${pctOndas}% do total em mãos (ondas)` : 'Acumulado das ondas');
+                setTextoSeguro('bl-card-produzido', formatarNumeroInteiro(refCardOp.produzido));
+                setTextoSeguro('bl-sub-produzido', refCardOp.total_pecas ? `${pctOndas}% do total em mãos (ondas)` : 'Acumulado das ondas');
 
-                if (ult.realizado_dia && ult.realizado_dia > 0) {
-                    const pctCapReal = (ult.capacidade && ult.capacidade > 0)
-                        ? `${((ult.realizado_dia / ult.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da cap.`
-                        : 'Turno 24h fechado';
-                    const cxsTxt = ult.realizado_dia_cxs ? `${formatarNumeroInteiro(ult.realizado_dia_cxs)} cxs • ` : '';
-                    setTextoSeguro('bl-card-realizado-dia', formatarNumeroInteiro(ult.realizado_dia));
-                    setTextoSeguro('bl-sub-realizado-dia', `${cxsTxt}${pctCapReal}`);
+                // Card 4: mostra o Realizado 24h do dia se já fechou, ou o último Realizado 24h fechado (D-1 operacional) enquanto hoje está aberto
+                let regRealCard = (ult.realizado_dia && ult.realizado_dia > 0) ? ult : null;
+                if (!regRealCard) {
+                    for (let i = dadosMes.length - 2; i >= 0; i--) {
+                        if (dadosMes[i].realizado_dia && dadosMes[i].realizado_dia > 0) {
+                            regRealCard = dadosMes[i];
+                            break;
+                        }
+                    }
+                }
+                if (regRealCard) {
+                    const [, mmR, ddR] = regRealCard.data.split('-');
+                    const refPrefix = (regRealCard.data !== ult.data) ? `Ref ${ddR}/${mmR} • ` : '';
+                    const pctCapReal = (regRealCard.capacidade && regRealCard.capacidade > 0)
+                        ? `${((regRealCard.realizado_dia / regRealCard.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da cap.`
+                        : '24h fechado';
+                    const cxsTxt = regRealCard.realizado_dia_cxs ? `${formatarNumeroInteiro(regRealCard.realizado_dia_cxs)} cxs • ` : '';
+                    setTextoSeguro('bl-card-realizado-dia', formatarNumeroInteiro(regRealCard.realizado_dia));
+                    setTextoSeguro('bl-sub-realizado-dia', `${refPrefix}${cxsTxt}${pctCapReal}`);
                 } else {
                     setTextoSeguro('bl-card-realizado-dia', '--');
-                    setTextoSeguro('bl-sub-realizado-dia', 'Sem registro 24h nesta data');
+                    setTextoSeguro('bl-sub-realizado-dia', 'Aguardando fechamento 24h');
                 }
 
                 setTextoSeguro('bl-card-backlog', formatarNumeroInteiro(ult.backlog));
@@ -4106,7 +4460,7 @@
                     elSubBacklog.title = statusAtraso.tooltip || statusAtraso.texto;
                 }
 
-                // Card 6: Backlog Efetivo (somente peças das demandas em atraso)
+                // Card 6: Backlog (Atraso)
                 const elBoxEfetivo = document.getElementById('card-box-backlog-efetivo');
                 const elIconEfetivo = document.getElementById('icon-backlog-efetivo');
                 const elValEfetivo = document.getElementById('bl-card-atraso-pecas');
@@ -4193,6 +4547,9 @@
             dadosMes.forEach(r => {
                 const [yy, mm, dd] = r.data.split('-');
                 const dtBR = `${dd}/${mm}/${yy}`;
+                const realTxt = r.realizado_dia !== null
+                    ? formatarNumeroInteiro(r.realizado_dia)
+                    : (r.ehDomingo && r.domingo_pcs ? `<span style="color:#94a3b8;" title="Somado na segunda-feira">Dom &rarr; Seg (${formatarCompactoBarra(r.domingo_pcs)})</span>` : '-');
                 htmlRows += `
                     <tr style="background: rgba(15, 23, 42, 0.45); color: #ffffff;">
                         <td style="font-weight: 700; color: #ffffff;">${dtBR}</td>
@@ -4200,7 +4557,7 @@
                         <td style="color: #e0f2fe; font-weight: 700;">${r.total_pecas !== null ? formatarNumeroInteiro(r.total_pecas) : '-'}</td>
                         <td style="color: #fcd34d; font-weight: 700;">${r.capacidade !== null ? formatarNumeroInteiro(r.capacidade) : 'N/D'}</td>
                         <td style="color: #c084fc; font-weight: 700;">${formatarNumeroInteiro(r.produzido)}</td>
-                        <td style="color: #34d399; font-weight: 700;">${r.realizado_dia !== null ? formatarNumeroInteiro(r.realizado_dia) : '-'}</td>
+                        <td style="color: #34d399; font-weight: 700;">${realTxt}</td>
                         <td style="color: #ff6b6b; font-weight: 800;">${formatarNumeroInteiro(r.backlog)}</td>
                     </tr>`;
             });
@@ -4231,7 +4588,8 @@
 
             const totalColunasGrafico = dadosMes.length + diasProj.length;
             const larguraVisivel = (viewport && viewport.clientWidth > 0) ? viewport.clientWidth : 1180;
-            const larguraNecessaria = totalColunasGrafico * LARGURA_MIN_DIA_BACKLOG_PX;
+            const larguraDiaEfetiva = (window.innerWidth <= 768) ? 78 : LARGURA_MIN_DIA_BACKLOG_PX;
+            const larguraNecessaria = totalColunasGrafico * larguraDiaEfetiva;
             const usarScrollHorizontal = larguraNecessaria > larguraVisivel;
             if (inner) {
                 inner.style.width = usarScrollHorizontal ? `${larguraNecessaria}px` : '100%';
@@ -4241,7 +4599,7 @@
 
             const labelsReal = dadosMes.map(r => {
                 const p = r.data.split('-');
-                return `${p[2]}/${p[1]}`;
+                return r.ehDomingo ? `${p[2]}/${p[1]} (Dom)` : `${p[2]}/${p[1]}`;
             });
             const labelsProj = diasProj.map(d => d.ehDomingo ? `${d.dataCurta} (Dom)` : `${d.dataCurta}*`);
             const labels = [...labelsReal, ...labelsProj];
@@ -4258,15 +4616,17 @@
                     datasets: [
                         {
                             type: 'line',
-                            label: 'Peças Produzidas (Ondas)',
-                            data: [...dadosMes.map(r => r.produzido), ...diasProj.map(() => null)],
+                            label: 'Realizado no Dia (24h)',
+                            data: [...dadosMes.map(r => r.realizado_dia), ...diasProj.map(() => null)],
                             borderColor: 'rgba(0, 176, 155, 0.85)',
                             backgroundColor: 'rgba(0, 176, 155, 0.22)',
                             borderWidth: 2,
                             pointRadius: 2.5,
+                            pointHoverRadius: 5,
                             pointBackgroundColor: '#34d399',
                             fill: 'origin',
                             tension: 0.28,
+                            spanGaps: true,
                             order: 4
                         },
                         {
@@ -4283,7 +4643,7 @@
                         },
                         {
                             type: 'bar',
-                            label: 'Backlog',
+                            label: 'Pendente Total (Backlog)',
                             data: [...dadosMes.map(r => r.backlog), ...diasProj.map(d => d.backlog)],
                             zerouCapIndices: zerouCapIndices,
                             backgroundColor: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog)
@@ -4300,7 +4660,7 @@
                         },
                         {
                             type: 'line',
-                            label: 'Capacidade (Sem VP)',
+                            label: 'Capacidade do Perfil (Sem VP)',
                             data: [...dadosMes.map(r => r.capacidade), ...diasProj.map(() => null)],
                             borderColor: 'rgba(246, 185, 59, 0.9)',
                             backgroundColor: '#f6b93b',
@@ -4319,7 +4679,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
-                    layout: { padding: { top: 14, bottom: 4 } },
+                    layout: { padding: { top: 22, bottom: 4 } },
                     plugins: {
                         legend: { display: false },
                         tooltip: {
@@ -4329,12 +4689,16 @@
                                     const idx = items[0].dataIndex;
                                     if (idx < dadosMes.length) {
                                         const reg = dadosMes[idx];
-                                        const extra24 = (reg && reg.realizado_dia) ? ` • Realizado 24h: ${formatarNumeroInteiro(reg.realizado_dia)}` : '';
-                                        return `Dia ${items[0].label} • Perfil: ${reg && reg.perfil ? reg.perfil : 'N/D'}${extra24}`;
+                                        if (reg && reg.ehDomingo) {
+                                            const extraDom = reg.domingo_pcs ? ` • HE Dom: ${formatarNumeroInteiro(reg.domingo_pcs)} pçs (soma na Seg)` : '';
+                                            return `Dia ${items[0].label}${extraDom}`;
+                                        }
+                                        const tipoPf = (reg && reg.temRealizadoFechado) ? 'Perfil Real 24h' : 'Perfil Concluído (aberto)';
+                                        return `Dia ${items[0].label} • ${tipoPf}: ${reg && reg.perfil ? reg.perfil : 'N/D'}`;
                                     }
                                     const dProj = diasProj[idx - dadosMes.length];
                                     if (!dProj) return items[0].label;
-                                    const txtPerfProj = proj.perfilBase ? ` (Perfil ${proj.perfilBase})` : '';
+                                    const txtPerfProj = proj.perfilBase ? ` (Perfil Concluído ${proj.perfilBase})` : '';
                                     const infoRitmo = dProj.ehDomingo
                                         ? 'Domingo s/ expedição'
                                         : `Capacidade${txtPerfProj}: ${formatarNumeroInteiro(proj.ritmoBase)} pçs/dia`;
@@ -4343,6 +4707,16 @@
                                 label: ctx => {
                                     if (ctx.raw === null || ctx.raw === undefined) return null;
                                     const isProj = (ctx.dataIndex >= dadosMes.length);
+                                    if (!isProj && ctx.datasetIndex === 0) {
+                                        const reg = dadosMes[ctx.dataIndex];
+                                        const extraDom = (reg && reg.dom_somado_pcs && reg.segunda_puro_pcs)
+                                            ? ` (Dom: ${formatarNumeroInteiro(reg.dom_somado_pcs)} + Seg: ${formatarNumeroInteiro(reg.segunda_puro_pcs)})`
+                                            : '';
+                                        const pctCap = (reg && reg.capacidade && reg.capacidade > 0)
+                                            ? ` • ${((Number(ctx.raw) / reg.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da cap.`
+                                            : '';
+                                        return `Realizado no Dia (24h): ${Number(ctx.raw).toLocaleString('pt-BR')} peças${extraDom}${pctCap}`;
+                                    }
                                     const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Backlog Projetado' : ctx.dataset.label;
                                     const sufixoZero = (isProj && ctx.raw === 0) ? ' (ZERADO!)' : '';
                                     return `${nomeSerie}: ${Number(ctx.raw).toLocaleString('pt-BR')} peças${sufixoZero}`;
@@ -4359,7 +4733,7 @@
                             }
                         },
                         y: {
-                            grace: '8%',
+                            grace: '12%',
                             grid: {
                                 color: ctx => (ctx.tick && ctx.tick.value === 0) ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.06)',
                                 lineWidth: ctx => (ctx.tick && ctx.tick.value === 0) ? 1.5 : 1
@@ -4438,6 +4812,23 @@
                     enviarEventoClarity('Aba - ' + nomeAba);
                 }
             });
+        })();
+    </script>
+
+    <script>
+        (function() {
+            function aplicarWrappersMobileTabelas() {
+                if (window.innerWidth > 768) return;
+                document.querySelectorAll('#tab-demanda-diaria table.tabela-demanda').forEach(tbl => {
+                    if (tbl.parentElement && tbl.parentElement.classList.contains('mobile-table-wrap')) return;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'mobile-table-wrap';
+                    tbl.parentNode.insertBefore(wrap, tbl);
+                    wrap.appendChild(tbl);
+                });
+            }
+            window.addEventListener('DOMContentLoaded', aplicarWrappersMobileTabelas);
+            window.addEventListener('resize', aplicarWrappersMobileTabelas);
         })();
     </script>
 </body>
