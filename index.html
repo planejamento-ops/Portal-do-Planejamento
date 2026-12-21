@@ -290,38 +290,60 @@
         .btn-escopo-horas.active { background: rgba(0, 176, 155, 0.18); color: #34d399; border-color: rgba(0, 176, 155, 0.55); box-shadow: 0 0 10px rgba(0, 176, 155, 0.15); }
         .pd-sub-panel { display: none; flex-direction: column; gap: 16px; width: 100%; }
         .pd-sub-panel.active { display: flex; }
+        /* Wrapper de rolagem de tabelas (invisível no desktop, scroll limpo no mobile) */
+        .table-scroll-wrap {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+        .table-scroll-wrap::-webkit-scrollbar { height: 6px; width: 6px; }
+        .table-scroll-wrap::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.75); border-radius: 6px; }
+        .table-scroll-wrap::-webkit-scrollbar-thumb { background: rgba(0, 210, 255, 0.45); border-radius: 6px; }
+        .table-scroll-wrap::-webkit-scrollbar-thumb:hover { background: rgba(0, 210, 255, 0.75); }
+        .mobile-scroll-hint { display: none; }
+
         /* ========================================== */
         /* VISÃO MOBILE / SMARTPHONE (<= 768px)       */
         /* ========================================== */
         @media (max-width: 768px) {
             :root {
-                --fs-h1: clamp(1.15rem, 5vw, 1.5rem);
-                --fs-h2: clamp(0.9rem, 3.5vw, 1.08rem);
-                --fs-h3: clamp(1rem, 4.1vw, 1.2rem);
-                --fs-body: clamp(0.7rem, 2.7vw, 0.82rem);
-                --fs-label: clamp(0.56rem, 2.1vw, 0.66rem);
+                --m-h1: 1.22rem;
+                --m-h2: 0.94rem;
+                --m-h4: 0.84rem;
+                --m-kpi: 0.98rem;
+                --m-text: 0.72rem;
+                --m-sub: 0.64rem;
+                --m-th: 0.62rem;
             }
 
             body {
-                padding: 10px 8px 24px;
+                padding: 8px 6px 22px;
                 gap: 8px;
                 background-attachment: scroll;
                 align-items: stretch;
                 overflow-x: clip;
-                font-size: var(--fs-body);
+                font-size: var(--m-text);
             }
 
-            .top-bar, .main-layout, .bar-pilares, .rodape {
-                width: 100%;
-                max-width: 100%;
-                min-width: 0;
+            /* Garante que nenhum contêiner grid/flex estoure a largura da tela */
+            .top-bar, .main-layout, .dashboard-content, .tu-dashboard-container,
+            .tab-panel, .bar-pilares, .rodape,
+            .tab-panel > div,
+            .tab-panel > div > div,
+            .tu-details-grid > *,
+            .grid-mes-acumulado > *,
+            .fifo-triple-container > *,
+            .macro-grid > * {
+                min-width: 0 !important;
+                max-width: 100% !important;
             }
 
             .top-bar { flex-direction: row; align-items: center; gap: 8px; }
             .header { min-width: 0; flex: 1; }
-            .header h1 { font-size: var(--fs-h1); letter-spacing: 0.6px; }
-            .header p { font-size: clamp(0.66rem, 2.5vw, 0.78rem); }
-            .logo-topo { max-width: clamp(54px, 15vw, 72px); }
+            .welcome-text { font-size: 0.64rem; letter-spacing: 1.5px; }
+            .header h1 { font-size: var(--m-h1); letter-spacing: 0.6px; }
+            .header p { font-size: 0.70rem; }
+            .logo-topo { max-width: 62px; }
 
             .nav-tabs {
                 flex-wrap: nowrap;
@@ -330,83 +352,306 @@
                 padding-bottom: 6px;
                 gap: 6px;
             }
-            .btn-tab { flex-shrink: 0; padding: 6px 11px; font-size: clamp(0.68rem, 2.5vw, 0.76rem); }
+            .btn-tab { flex-shrink: 0; padding: 6px 11px; font-size: 0.72rem; }
+            .btn-tab .material-symbols-outlined { font-size: 16px; }
 
             .tu-dashboard-container {
-                padding: clamp(8px, 2.5vw, 12px);
+                padding: 10px 8px;
                 border-radius: 12px;
                 gap: 10px;
                 overflow: hidden;
             }
 
-            .tu-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-            .tu-header h2 { font-size: var(--fs-h2); flex-wrap: wrap; }
-            .header-badges { flex-wrap: wrap; gap: 6px; width: 100%; }
+            /* Reduz padding interno das caixas grandes de seção no mobile */
+            #tab-demanda-diaria > div > div,
+            #tab-pd .pd-sub-panel > div {
+                padding: 10px 8px !important;
+                gap: 10px !important;
+            }
 
+            .tu-header { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 8px; }
+            .tu-header h2 { font-size: var(--m-h2); flex-wrap: wrap; gap: 6px; }
+            .tu-header h2 .material-symbols-outlined { font-size: 20px; }
+            .header-badges { flex-wrap: wrap; gap: 6px; width: 100%; }
+            .btn-atalho, .tu-status-badge { font-size: 0.66rem; padding: 4px 10px; }
+
+            /* TODOS os grids multi-coluna viram minmax(0, 1fr) para não estourar tabelas */
             .grid-mes-acumulado,
             .fifo-triple-container,
             .tu-details-grid,
             .macro-grid,
             .ferramentas-grid,
-            #tab-demanda-diaria [style*="grid-template-columns: 1fr 1fr"] {
-                grid-template-columns: 1fr !important;
+            #tab-demanda-diaria [style*="grid-template-columns: 1fr 1fr"],
+            #tab-movimentacoes [style*="grid-template-columns: repeat(3, 1fr)"],
+            #tab-movimentacoes [style*="grid-template-columns: 2fr 1fr"],
+            #tab-pd [style*="grid-template-columns: 2fr 1fr"],
+            #tab-pd [style*="grid-template-columns: 1fr 1.8fr"],
+            #tab-pd [style*="grid-template-columns: 1fr 1fr 1.2fr"] {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 10px !important;
             }
 
+            /* Grids de KPI em 2 colunas simétricas */
             .tu-grid-main,
-            #grid-cards-backlog {
-                grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)) !important;
-                gap: 8px;
+            #grid-cards-backlog,
+            #grid-wms-globais,
+            #grid-wms-indicadores {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 7px !important;
             }
 
-            .tu-card { padding: 9px 10px; gap: 8px; min-width: 0; }
-            .tu-card .icon { font-size: 19px; padding: 5px; }
-            .tu-info .label { font-size: var(--fs-label); }
-            .tu-info h3 { font-size: var(--fs-h3); }
-            .tu-info small { font-size: clamp(0.58rem, 2.1vw, 0.66rem); white-space: normal; }
+            /* Card Progresso (5º item) ocupa linha inteira para não deixar buraco */
+            #tab-tu .tu-grid-main .card-progress {
+                grid-column: 1 / -1;
+            }
 
-            .tu-detail-box { padding: 10px; max-width: 100%; min-width: 0; overflow: hidden; }
-            .tu-detail-box h4 { flex-wrap: wrap; gap: 4px; font-size: clamp(0.76rem, 2.9vw, 0.88rem); }
+            /* Padronização total de cards e números (sem contraste estranho) */
+            .tu-card,
+            #grid-cards-backlog .tu-card {
+                padding: 8px 9px !important;
+                gap: 7px !important;
+                min-width: 0;
+            }
+            .tu-card .icon,
+            #grid-cards-backlog .tu-card .icon {
+                font-size: 17px !important;
+                padding: 5px !important;
+                border-radius: 7px;
+            }
+            .tu-info .label,
+            #grid-cards-backlog .tu-info .label {
+                font-size: 0.58rem !important;
+                line-height: 1.2;
+                letter-spacing: 0.15px;
+            }
+            .tu-info h3,
+            #grid-cards-backlog .tu-info h3,
+            .grid-mes-acumulado .tu-card h3 {
+                font-size: var(--m-kpi) !important;
+                line-height: 1.15 !important;
+                white-space: nowrap;
+                overflow: visible;
+                text-overflow: clip;
+            }
+            .tu-info small,
+            #grid-cards-backlog .tu-info small,
+            .grid-mes-acumulado .tu-card small {
+                font-size: var(--m-sub) !important;
+                white-space: normal;
+                line-height: 1.25;
+            }
+
+            /* Sub-cards do topo de Controle de TUs (Total / LN / GV) */
+            .grid-mes-acumulado > div {
+                padding: 10px 8px !important;
+            }
+            .grid-mes-acumulado > div > div {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 5px !important;
+            }
+            .grid-mes-acumulado .tu-card h3 {
+                font-size: 0.84rem !important;
+            }
+
+            /* Caixas de detalhe e cabeçalhos */
+            .tu-detail-box {
+                padding: 10px 9px !important;
+                border-radius: 11px;
+                overflow: hidden;
+            }
+            .tu-detail-box h4,
+            #tab-demanda-diaria h4,
+            #tab-tu h4,
+            #tab-pd h4 {
+                font-size: var(--m-h4) !important;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            #tab-demanda-diaria h4 small,
+            #tab-pd h4 small,
             .tu-detail-box h4 small {
                 border-left: none !important;
                 padding-left: 0 !important;
                 margin-left: 0 !important;
                 width: 100%;
+                font-size: var(--m-sub) !important;
+                line-height: 1.3;
             }
 
+            /* Controles de cabeçalho interno (PD / WMS / Demanda) */
+            #tab-pd .pd-sub-panel > div > div:first-child {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .wms-sub-toggles { flex-wrap: wrap; gap: 6px; }
+            .btn-sub-tab { font-size: 0.66rem; padding: 5px 11px; }
+            .date-picker-wrapper { padding: 4px 8px !important; }
+            .date-picker-wrapper input, .date-picker-wrapper select { font-size: 0.70rem !important; }
+
+            /* Legenda fixa e gráfico de Backlog no mobile */
             #backlog-fixed-legend {
                 justify-content: flex-start !important;
-                gap: 6px 10px !important;
-                font-size: clamp(9.5px, 2.4vw, 11px);
+                gap: 5px 10px !important;
+                padding-bottom: 6px !important;
+            }
+            #backlog-fixed-legend > span {
+                font-size: 10px !important;
             }
 
-            .mobile-table-wrap {
-                width: 100%;
-                max-width: 100%;
-                overflow-x: auto;
+            /* ===================================================== */
+            /* TABELAS NO MOBILE: BORDA INTEIRA + ROLAGEM + UNIFORME */
+            /* ===================================================== */
+            .mobile-scroll-hint {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 4px;
+                font-size: 0.62rem;
+                font-weight: 700;
+                color: #38bdf8;
+                margin: 0 2px 4px;
+                opacity: 0.9;
+            }
+
+            .table-scroll-wrap {
+                display: block;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                overflow-y: hidden;
                 -webkit-overflow-scrolling: touch;
-                border-radius: 12px;
+                border: 1px solid rgba(0, 210, 255, 0.32);
+                border-radius: 10px;
+                background: rgba(15, 23, 42, 0.65);
+                margin-bottom: 4px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
             }
 
-            .tabela-demanda,
-            .tu-table {
-                display: table;
-                width: max-content;
-                min-width: 100%;
-                table-layout: auto;
-                font-size: clamp(0.66rem, 2.4vw, 0.76rem);
-                margin-bottom: 0;
+            .table-scroll-wrap > table.tabela-demanda,
+            .table-scroll-wrap > table.tu-table {
+                display: table !important;
+                width: max-content !important;
+                min-width: 100% !important;
+                table-layout: auto !important;
+                margin: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+                background: transparent !important;
             }
-            .tabela-demanda th,
-            .tabela-demanda td,
-            .tu-table th,
-            .tu-table td {
-                white-space: nowrap;
-                padding: 7px 9px;
+
+            /* Tipografia 100% UNIFORME em todas as linhas (fim do grande vs pequenininho!) */
+            .table-scroll-wrap th {
+                font-size: var(--m-th) !important;
+                padding: 8px 7px !important;
+                white-space: nowrap !important;
+                width: auto !important;
+                letter-spacing: 0.3px;
+            }
+            .table-scroll-wrap td,
+            .table-scroll-wrap .row-header td,
+            .table-scroll-wrap .row-pendente td,
+            .table-scroll-wrap .row-concluido td,
+            .table-scroll-wrap .row-total td,
+            .table-scroll-wrap .row-total-pendente td,
+            .table-scroll-wrap .row-total-concluido td,
+            .table-scroll-wrap .tabela-geral-macro td {
+                font-size: var(--m-text) !important;
+                padding: 7px 7px !important;
+                white-space: nowrap !important;
                 width: auto !important;
             }
+            .table-scroll-wrap td small {
+                font-size: var(--m-sub) !important;
+                font-weight: 600;
+            }
 
-            .bar-pilares { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+            /* Coluna 1 fixa ao rolar tabelas largas (com fundo opaco por tipo de linha) */
+            .table-scroll-wrap.sticky-col th:first-child,
+            .table-scroll-wrap.sticky-col td:first-child {
+                position: sticky;
+                left: 0;
+                z-index: 2;
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+                box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45);
+            }
+            .table-scroll-wrap.sticky-col thead th:first-child { z-index: 3; background: #091326 !important; }
+            .table-scroll-wrap.sticky-col tbody tr td:first-child { background: #141f36 !important; }
+            .table-scroll-wrap.sticky-col tbody tr.row-header td:first-child { background: #263449 !important; }
+            .table-scroll-wrap.sticky-col tbody tr.row-pendente td:first-child { background: #121c30 !important; padding-left: 14px !important; }
+            .table-scroll-wrap.sticky-col tbody tr.row-concluido td:first-child { background: #121c30 !important; padding-left: 14px !important; }
+            .table-scroll-wrap.sticky-col tr.row-total td:first-child { background: #0d446b !important; }
+            .table-scroll-wrap.sticky-col tr.row-total-pendente td:first-child { background: #4a3312 !important; }
+            .table-scroll-wrap.sticky-col tr.row-total-concluido td:first-child { background: #0c3e32 !important; }
+
+            /* Linha vazia ("Sem dados para exibir") sempre visível à esquerda */
+            .table-scroll-wrap td[colspan] {
+                text-align: left !important;
+                padding: 14px 12px !important;
+                color: #94a3b8 !important;
+                position: sticky !important;
+                left: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            /* Tabelas de 4 colunas do Controle de TUs: padding justo para caber inteiro na tela com bordinha */
+            #tab-tu .table-scroll-wrap th { padding: 7px 5px !important; font-size: 0.60rem !important; }
+            #tab-tu .table-scroll-wrap td,
+            #tab-tu .table-scroll-wrap .row-header td,
+            #tab-tu .table-scroll-wrap .row-total td,
+            #tab-tu .table-scroll-wrap .row-total-pendente td {
+                padding: 6px 5px !important;
+                font-size: 0.70rem !important;
+            }
+            #tab-tu .table-scroll-wrap td:first-child { padding-left: 8px !important; }
+            #tab-tu .table-scroll-wrap tr:not(.row-header):not(.row-total):not(.row-total-pendente) td:first-child {
+                padding-left: 12px !important;
+            }
+
+            /* Cards compactos (Fechamento - Status por Atendimento) */
+            #container-cards-atendimentos > div {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 10px !important;
+            }
+            #container-cards-atendimentos .tu-detail-box {
+                max-width: 100% !important;
+                flex: 1 1 100% !important;
+                padding: 10px !important;
+            }
+            #container-cards-atendimentos table.tu-table {
+                width: 100% !important;
+                table-layout: fixed !important;
+                font-size: 0.68rem !important;
+            }
+            #container-cards-atendimentos table.tu-table th,
+            #container-cards-atendimentos table.tu-table td {
+                padding: 5px 4px !important;
+            }
+
+            /* WMS macro stats em 2x2 para não espremer 4 colunas */
+            .macro-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                padding: 10px !important;
+                gap: 8px !important;
+            }
+            .stat-item strong { font-size: 1.02rem !important; }
+
+            /* Movimentações: tabelas pequenas de 2 colunas ocupam 100% limpo */
+            #tab-movimentacoes .tu-detail-box .tu-table {
+                width: 100%;
+                font-size: var(--m-text);
+            }
+
+            /* Rodapé & Pilares */
+            .bar-pilares { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 8px; }
+            .pilar-item { padding: 0 4px; }
             .pilar-item:not(:last-child)::after { display: none; }
+            .pilar-text { font-size: 0.66rem; }
+            .pilar-text strong { font-size: 0.72rem; }
+            .rodape p { font-size: 0.64rem; line-height: 1.35; }
             .modal-container { width: 96%; height: 90vh; }
         }
         </style>
@@ -651,6 +896,8 @@
 
                             <!-- TABELA DIÁRIA RETRÁTIL (AUDITORIA DO MÊS) -->
                             <div id="box-tabela-backlog" style="display: none; max-height: 320px; overflow-y: auto; padding-right: 4px;" class="custom-scrollbar">
+                                <div class="mobile-scroll-hint">← Arraste para ver todas as colunas →</div>
+                                <div class="table-scroll-wrap sticky-col">
                                 <table class="tabela-demanda" style="margin-bottom: 0;">
                                     <thead style="position: sticky; top: 0; z-index: 2;">
                                         <tr>
@@ -665,6 +912,7 @@
                                     </thead>
                                     <tbody id="tbody-backlog-historico"></tbody>
                                 </table>
+                                </div>
                             </div>
                         </div>
 
@@ -691,6 +939,8 @@
                                     <h4 style="color: #00d2ff; font-size: 0.85rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">
                                         Carteira &amp; Varejo
                                     </h4>
+                                    <div class="mobile-scroll-hint">← Arraste para ver GV, Total e Perfil →</div>
+                                    <div class="table-scroll-wrap sticky-col">
                                     <table class="tabela-demanda" id="tbl-demanda-carteira" style="margin-bottom: 0;">
                                         <thead>
                                             <tr>
@@ -707,6 +957,7 @@
                                             <tr><td colspan="7" style="text-align:center; padding: 20px;">Carregando dados...</td></tr>
                                         </tbody>
                                     </table>
+                                    </div>
                                 </div>
 
                                 <!-- LADO DIREITO: ESTOJO -->
@@ -714,6 +965,8 @@
                                     <h4 style="color: #00d2ff; font-size: 0.85rem; font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">
                                         Estojo
                                     </h4>
+                                    <div class="mobile-scroll-hint">← Arraste para ver GV, Total e Perfil →</div>
+                                    <div class="table-scroll-wrap sticky-col">
                                     <table class="tabela-demanda" id="tbl-demanda-estojo" style="margin-bottom: 0;">
                                         <thead>
                                             <tr>
@@ -730,10 +983,13 @@
                                             <tr><td colspan="7" style="text-align:center; padding: 20px;">Carregando dados...</td></tr>
                                         </tbody>
                                     </table>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- TOTAL GERAL MACRO -->
+                            <div class="mobile-scroll-hint">← Arraste para ver GV, Total e Perfil →</div>
+                            <div class="table-scroll-wrap sticky-col">
                             <table class="tabela-demanda tabela-geral-macro" style="margin-bottom: 0; border: 2px solid rgba(0, 210, 255, 0.4);">
                                 <thead>
                                     <tr>
@@ -749,6 +1005,7 @@
                                 <tbody id="tbody-demanda-geral">
                                 </tbody>
                             </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -885,6 +1142,7 @@
                             <h4 style="color: #ffffff; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding-left: 4px;">
                                 <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 20px;">pie_chart</span> Perfil & Volume PLANEJADO
                             </h4>
+                            <div class="table-scroll-wrap">
                             <table class="tabela-demanda">
                                 <thead>
                                     <tr>
@@ -937,6 +1195,7 @@
                                     </tr>
                                 </tfoot>
                             </table>
+                            </div>
                         </div>
 
                         <!-- TABELA PENDENTE (COM VISUAL DEMANDA DIÁRIA) -->
@@ -944,6 +1203,7 @@
                             <h4 style="color: #ffffff; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding-left: 4px;">
                                 <span class="material-symbols-outlined" style="color: #f6b93b; font-size: 20px;">pending_actions</span> Perfil & Volume PENDENTE
                             </h4>
+                            <div class="table-scroll-wrap">
                             <table class="tabela-demanda">
                                 <thead>
                                     <tr>
@@ -996,6 +1256,7 @@
                                     </tr>
                                 </tfoot>
                             </table>
+                            </div>
                         </div>
                         
                         <div class="tu-detail-box box-red">
@@ -1205,10 +1466,12 @@
                     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-top: 4px;">
                         <div class="tu-detail-box box-warning" style="min-width: 0;">
                             <h4><span class="material-symbols-outlined">list_alt</span> Movimentações Pendentes</h4>
+                            <div class="table-scroll-wrap sticky-col">
                             <table class="tu-table">
                                 <thead><tr><th>DATA</th><th style="text-align: left;">ITEM</th><th>DEMANDA</th><th>DE</th><th>PARA</th><th>TIPO DEP.</th></tr></thead>
                                 <tbody id="tbl-mov-pendentes-body"><tr><td colspan="6" style="text-align: center; color: #a0aab5; padding: 15px;">Carregando...</td></tr></tbody>
                             </table>
+                            </div>
                         </div>
                         <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0;">
                             <div class="tu-detail-box box-purple">
@@ -1252,6 +1515,8 @@
                     <div class="tu-detail-box box-cyan" style="margin-top: 10px;">
                         <h4><span class="material-symbols-outlined">list_alt</span> Detalhamento de Carregamento por TU</h4>
                         <div style="max-height: 480px; overflow-y: auto; padding-right: 5px;">
+                            <div class="mobile-scroll-hint">← Arraste para ver todas as colunas →</div>
+                            <div class="table-scroll-wrap sticky-col">
                             <table class="tu-table" id="tbl-fechamento">
                                 <thead style="position: sticky; top: 0; z-index: 2;">
                                     <tr class="table-fechamento-header">
@@ -1268,6 +1533,7 @@
                                     <tr><td colspan="7" style="text-align: center; color: #a0aab5; padding: 15px;">Carregando dados do SAP...</td></tr>
                                 </tbody>
                             </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1641,6 +1907,8 @@
 
                             <!-- TABELA EXECUTIVA POR SETOR (BASE REAL) -->
                             <div>
+                                <div class="mobile-scroll-hint">← Arraste para ver todas as colunas →</div>
+                                <div class="table-scroll-wrap sticky-col">
                                 <table class="tabela-demanda" style="margin-bottom: 0;">
                                     <thead>
                                         <tr>
@@ -1658,6 +1926,7 @@
                                         <tr><td colspan="8" style="text-align:center; padding: 18px; color: #a0aab5;">Carregando horas reais do PD Digital...</td></tr>
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                         </div>
 
@@ -4816,19 +5085,21 @@
     </script>
 
     <script>
-        (function() {
-            function aplicarWrappersMobileTabelas() {
-                if (window.innerWidth > 768) return;
-                document.querySelectorAll('#tab-demanda-diaria table.tabela-demanda').forEach(tbl => {
-                    if (tbl.parentElement && tbl.parentElement.classList.contains('mobile-table-wrap')) return;
-                    const wrap = document.createElement('div');
-                    wrap.className = 'mobile-table-wrap';
-                    tbl.parentNode.insertBefore(wrap, tbl);
-                    wrap.appendChild(tbl);
-                });
-            }
-            window.addEventListener('DOMContentLoaded', aplicarWrappersMobileTabelas);
-            window.addEventListener('resize', aplicarWrappersMobileTabelas);
+        (function () {
+            let resizeTimer = null;
+            let ultimoMobile = window.innerWidth <= 768;
+            window.addEventListener('resize', function () {
+                const agoraMobile = window.innerWidth <= 768;
+                if (agoraMobile !== ultimoMobile) {
+                    ultimoMobile = agoraMobile;
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function () {
+                        if (typeof renderizarBacklogDemanda === 'function') {
+                            try { renderizarBacklogDemanda(); } catch (e) {}
+                        }
+                    }, 150);
+                }
+            });
         })();
     </script>
 </body>
