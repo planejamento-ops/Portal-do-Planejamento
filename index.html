@@ -364,9 +364,14 @@
 
             /* Reduz padding interno das caixas grandes de seção no mobile */
             #tab-demanda-diaria > div > div,
-            #tab-pd .pd-sub-panel > div {
+            #tab-pd .pd-sub-panel > div,
+            #tab-tu .tu-mes-section {
                 padding: 10px 8px !important;
                 gap: 10px !important;
+            }
+            #tab-tu .tu-mes-section > div {
+                min-width: 0 !important;
+                max-width: 100% !important;
             }
 
             .tu-header { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 8px; }
@@ -840,9 +845,9 @@
                                 <div class="tu-card card-cyan">
                                     <span class="material-symbols-outlined icon">inventory</span>
                                     <div class="tu-info">
-                                        <span class="label">Total em Mãos (Peças)</span>
+                                        <span class="label">Demanda Total</span>
                                         <h3 id="bl-card-total">--</h3>
-                                        <small id="bl-sub-total">Ref: -- • Demanda Completa</small>
+                                        <small id="bl-sub-total">Carregando atendimentos...</small>
                                     </div>
                                 </div>
                                 <div class="tu-card card-yellow">
@@ -850,23 +855,23 @@
                                     <div class="tu-info">
                                         <span class="label">Capacidade do Perfil</span>
                                         <h3 id="bl-card-capacidade">--</h3>
-                                        <small id="bl-sub-capacidade">Base Sem VP (900k @ Perfil 53)</small>
+                                        <small id="bl-sub-capacidade">Perfil Base: --</small>
                                     </div>
                                 </div>
                                 <div class="tu-card card-purple">
                                     <span class="material-symbols-outlined icon">layers</span>
                                     <div class="tu-info">
-                                        <span class="label">Produzido Acum. (Ondas)</span>
+                                        <span class="label">Concluído da Demanda</span>
                                         <h3 id="bl-card-produzido">--</h3>
-                                        <small id="bl-sub-produzido">--% do total em mãos</small>
+                                        <small id="bl-sub-produzido">--% da demanda total</small>
                                     </div>
                                 </div>
                                 <div class="tu-card card-green">
                                     <span class="material-symbols-outlined icon">bolt</span>
                                     <div class="tu-info">
-                                        <span class="label">Realizado no Dia (24h)</span>
+                                        <span class="label">Realizado do Dia</span>
                                         <h3 id="bl-card-realizado-dia">--</h3>
-                                        <small id="bl-sub-realizado-dia">-- caixas • --% da cap.</small>
+                                        <small id="bl-sub-realizado-dia">LN: -- | GV: --</small>
                                     </div>
                                 </div>
                                 <div class="tu-card card-red">
@@ -880,9 +885,9 @@
                                 <div class="tu-card card-red" id="card-box-backlog-efetivo" style="border-color: rgba(230, 67, 67, 0.52); box-shadow: inset 0 0 14px rgba(230, 67, 67, 0.08);">
                                     <span class="material-symbols-outlined icon" id="icon-backlog-efetivo">warning</span>
                                     <div class="tu-info">
-                                        <span class="label">Backlog (Atraso)</span>
+                                        <span class="label">Backlog</span>
                                         <h3 id="bl-card-atraso-pecas" style="color: #ff6b6b;">--</h3>
-                                        <small id="bl-sub-atraso-pecas" style="color: #cbd5e1; font-weight: 700;">Apurando peças em atraso...</small>
+                                        <small id="bl-sub-atraso-pecas" style="color: #cbd5e1; font-weight: 700;">--% da demanda pendente</small>
                                     </div>
                                 </div>
                             </div>
@@ -903,11 +908,11 @@
                                         <tr>
                                             <th style="text-align: left; padding-left: 16px; width: 14%;">DATA</th>
                                             <th style="width: 8%;">PERFIL</th>
-                                            <th style="width: 16%;">TOTAL EM PEÇAS</th>
-                                            <th style="width: 16%;">CAPACIDADE (SEM VP)</th>
-                                            <th style="width: 16%;">PROD. ACUM. (ONDAS)</th>
-                                            <th style="width: 15%;">REALIZADO DIA (24H)</th>
-                                            <th style="width: 15%;">BACKLOG</th>
+                                            <th style="width: 16%;">DEMANDA TOTAL</th>
+                                            <th style="width: 16%;">CAPACIDADE DO PERFIL</th>
+                                            <th style="width: 16%;">CONCLUÍDO DA DEMANDA</th>
+                                            <th style="width: 15%;">REALIZADO DO DIA</th>
+                                            <th style="width: 15%;">PENDENTE TOTAL</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbody-backlog-historico"></tbody>
@@ -1016,10 +1021,6 @@
                             <h2><span class="material-symbols-outlined">analytics</span> Controle de TUs</h2>
                         </div>
                         <div class="header-badges">
-                            <div class="date-picker-wrapper" title="Selecione a Semana Operacional">
-                                <span class="material-symbols-outlined" style="font-size: 18px; color: #00d2ff;">calendar_month</span>
-                                <input type="month" id="filtro-mes-tu" onchange="aplicarFiltroMesTU()">
-                            </div>
                             <a href="https://docs.google.com/spreadsheets/d/1MQ0zlahgcO6Y04dKfe2DQVnN_C0ReZL0kuOwv06-Iw8" target="_blank" class="btn-atalho btn-gsheets" title="Abrir Controle de TUs no Google Sheets">
                                 <span class="material-symbols-outlined">table_chart</span> Google Sheets
                             </a>
@@ -1033,7 +1034,57 @@
                         </div>
                     </div>
 
-                    <div class="grid-mes-acumulado" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <!-- BLOCO SUPERIOR: JANELA ATIVA / TEMPO REAL (INDEPENDENTE DO FILTRO DE MÊS) -->
+                    <div class="fifo-triple-container">
+                        <div class="fifo-alert-card">
+                            <div class="fifo-info">
+                                <span class="material-symbols-outlined">local_shipping</span>
+                                <div class="fifo-text"><span class="tag">Carteira</span><h3 id="fifo-cart-title">Sem pendências</h3></div>
+                            </div>
+                            <div class="fifo-details"><span>UF: <strong id="fifo-cart-uf">--</strong></span><span>Status: <strong id="fifo-cart-status">OK</strong></span></div>
+                        </div>
+                        <div class="fifo-alert-card fifo-card-varejo">
+                            <div class="fifo-info">
+                                <span class="material-symbols-outlined">storefront</span>
+                                <div class="fifo-text"><span class="tag">Varejo</span><h3 id="fifo-var-title">Sem pendências</h3></div>
+                            </div>
+                            <div class="fifo-details"><span>UF: <strong id="fifo-var-uf">--</strong></span><span>Status: <strong id="fifo-var-status">OK</strong></span></div>
+                        </div>
+                        <div class="fifo-alert-card fifo-card-estojo">
+                            <div class="fifo-info">
+                                <span class="material-symbols-outlined">inventory_2</span>
+                                <div class="fifo-text"><span class="tag">Estojo</span><h3 id="fifo-est-title">Sem pendências</h3></div>
+                            </div>
+                            <div class="fifo-details"><span>UF: <strong id="fifo-est-uf">--</strong></span><span>Status: <strong id="fifo-est-status">OK</strong></span></div>
+                        </div>
+                    </div>
+
+                    <div class="tu-grid-main" style="grid-template-columns: repeat(5, 1fr);">
+                        <div class="tu-card card-cyan"><span class="material-symbols-outlined icon">inventory_2</span><div class="tu-info"><span class="label">TUs Pendentes</span><h3 id="tus-pendentes">--</h3><small id="sub-tus">De -- TUs na Janela</small></div></div>
+                        <div class="tu-card card-red"><span class="material-symbols-outlined icon">local_shipping</span><div class="tu-info"><span class="label">Carretas Pendentes</span><h3 id="carretas-pendentes">--</h3><small>Pendentes de Rampa</small></div></div>
+                        <div class="tu-card card-yellow"><span class="material-symbols-outlined icon">package_2</span><div class="tu-info"><span class="label">Caixas Pendentes</span><h3 id="caixas-pendentes">--</h3><small id="sub-caixas">LN: -- | GV: --</small></div></div>
+                        <div class="tu-card card-purple"><span class="material-symbols-outlined icon">category</span><div class="tu-info"><span class="label">Peças Pendentes</span><h3 id="pecas-pendentes">--</h3><small id="sub-pecas">LN: -- | GV: --</small></div></div>
+                        <div class="tu-card card-green card-progress">
+                            <div class="card-progress-content"><span class="material-symbols-outlined icon">check_circle</span><div class="tu-info"><span class="label">Progresso</span><h3 id="progresso-pct">--%</h3><small id="sub-progresso">Alocado</small></div></div>
+                            <div class="progress-bar-container"><div class="progress-bar-fill" id="bar-progresso-fill"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO MENSAL: AFETADO PELO FILTRO DE MÊS -->
+                    <div class="tu-mes-section" style="background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(0, 210, 255, 0.22); border-left: 4px solid #00d2ff; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.03);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h4 style="color: #ffffff; font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0;">
+                                <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 20px;">calendar_month</span>
+                                Consolidado Mensal de TUs
+                                <small style="color: #00d2ff; font-size: 0.65rem; font-weight: 600; padding-left: 10px; border-left: 1px solid rgba(0,210,255,0.3); margin-left: 4px;">Totais planejados e perfil por mês selecionado</small>
+                            </h4>
+                            <div class="date-picker-wrapper" title="Selecione o Mês">
+                                <span class="material-symbols-outlined" style="font-size: 18px; color: #00d2ff;">calendar_month</span>
+                                <input type="month" id="filtro-mes-tu" onchange="aplicarFiltroMesTU()">
+                            </div>
+                        </div>
+
+                        <div class="grid-mes-acumulado" style="grid-template-columns: repeat(3, 1fr); gap: 10px;">
                         <!-- BLOCO CAIXAS -->
                         <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(0, 210, 255, 0.2); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
                             <span class="label" style="font-size: 0.75rem; color: #a0aab5; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 6px;">
@@ -1101,44 +1152,8 @@
                         </div>
                     </div>
 
-                    <div class="fifo-triple-container">
-                        <div class="fifo-alert-card">
-                            <div class="fifo-info">
-                                <span class="material-symbols-outlined">local_shipping</span>
-                                <div class="fifo-text"><span class="tag">Carteira</span><h3 id="fifo-cart-title">Sem pendências</h3></div>
-                            </div>
-                            <div class="fifo-details"><span>UF: <strong id="fifo-cart-uf">--</strong></span><span>Status: <strong id="fifo-cart-status">OK</strong></span></div>
-                        </div>
-                        <div class="fifo-alert-card fifo-card-varejo">
-                            <div class="fifo-info">
-                                <span class="material-symbols-outlined">storefront</span>
-                                <div class="fifo-text"><span class="tag">Varejo</span><h3 id="fifo-var-title">Sem pendências</h3></div>
-                            </div>
-                            <div class="fifo-details"><span>UF: <strong id="fifo-var-uf">--</strong></span><span>Status: <strong id="fifo-var-status">OK</strong></span></div>
-                        </div>
-                        <div class="fifo-alert-card fifo-card-estojo">
-                            <div class="fifo-info">
-                                <span class="material-symbols-outlined">inventory_2</span>
-                                <div class="fifo-text"><span class="tag">Estojo</span><h3 id="fifo-est-title">Sem pendências</h3></div>
-                            </div>
-                            <div class="fifo-details"><span>UF: <strong id="fifo-est-uf">--</strong></span><span>Status: <strong id="fifo-est-status">OK</strong></span></div>
-                        </div>
-                    </div>
-
-                    <div class="tu-grid-main" style="grid-template-columns: repeat(5, 1fr);">
-                        <div class="tu-card card-cyan"><span class="material-symbols-outlined icon">inventory_2</span><div class="tu-info"><span class="label">TUs Pendentes</span><h3 id="tus-pendentes">--</h3><small id="sub-tus">De -- TUs na Janela</small></div></div>
-                        <div class="tu-card card-red"><span class="material-symbols-outlined icon">local_shipping</span><div class="tu-info"><span class="label">Carretas Pendentes</span><h3 id="carretas-pendentes">--</h3><small>Pendentes de Rampa</small></div></div>
-                        <div class="tu-card card-yellow"><span class="material-symbols-outlined icon">package_2</span><div class="tu-info"><span class="label">Caixas Pendentes</span><h3 id="caixas-pendentes">--</h3><small id="sub-caixas">LN: -- | GV: --</small></div></div>
-                        <div class="tu-card card-purple"><span class="material-symbols-outlined icon">category</span><div class="tu-info"><span class="label">Peças Pendentes</span><h3 id="pecas-pendentes">--</h3><small id="sub-pecas">LN: -- | GV: --</small></div></div>
-                        <div class="tu-card card-green card-progress">
-                            <div class="card-progress-content"><span class="material-symbols-outlined icon">check_circle</span><div class="tu-info"><span class="label">Progresso</span><h3 id="progresso-pct">--%</h3><small id="sub-progresso">Alocado</small></div></div>
-                            <div class="progress-bar-container"><div class="progress-bar-fill" id="bar-progresso-fill"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="tu-details-grid">
-                        <!-- TABELA PLANEJADO (COM VISUAL DEMANDA DIÁRIA) -->
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div class="tu-details-grid">
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
                             <h4 style="color: #ffffff; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding-left: 4px;">
                                 <span class="material-symbols-outlined" style="color: #00d2ff; font-size: 20px;">pie_chart</span> Perfil & Volume PLANEJADO
                             </h4>
@@ -1198,8 +1213,7 @@
                             </div>
                         </div>
 
-                        <!-- TABELA PENDENTE (COM VISUAL DEMANDA DIÁRIA) -->
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
                             <h4 style="color: #ffffff; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px; padding-left: 4px;">
                                 <span class="material-symbols-outlined" style="color: #f6b93b; font-size: 20px;">pending_actions</span> Perfil & Volume PENDENTE
                             </h4>
@@ -1258,7 +1272,11 @@
                             </table>
                             </div>
                         </div>
-                        
+                        </div>
+                    </div>
+
+                    <!-- RODAPÉ DA ABA: ACOMPANHAMENTO E PENDÊNCIAS ATUAIS -->
+                    <div class="tu-details-grid">
                         <div class="tu-detail-box box-red">
                             <h4><span class="material-symbols-outlined">verified</span> Acompanhamento </h4>
                             <div class="detail-row"><span>Atendimento(s) em Andamento:</span><span id="txt-atendimentos-andamento" class="val" style="color: #00d2ff;">--</span></div>
@@ -3994,10 +4012,10 @@
         function renderizarLegendaFixaBacklog(legendBar, chart, temProjecaoNoGrafico = false) {
             if (!legendBar || !chart) return;
             const itens = [
-                { dsIndex: 3, label: 'Capacidade do Perfil (Sem VP)', cor: '#f6b93b' },
-                { dsIndex: 0, label: 'Realizado no Dia (24h)', cor: '#00b09b' },
-                { dsIndex: 1, label: 'Total em Peças (Em Mãos)', cor: '#00d2ff' },
-                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Backlog Real / Predição (Capacidade)' : 'Backlog', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
+                { dsIndex: 3, label: 'Capacidade do Perfil', cor: '#f6b93b' },
+                { dsIndex: 0, label: 'Realizado do Dia', cor: '#00b09b' },
+                { dsIndex: 1, label: 'Demanda Total (Peças)', cor: '#00d2ff' },
+                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Pendente Total / Predição' : 'Pendente Total', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
             ];
 
             legendBar.innerHTML = '';
@@ -4130,10 +4148,20 @@
                     const rDia = numOuNull(r.realizado_dia);
                     const rCxs = numOuNull(r.realizado_dia_cxs);
 
+                    const rLn = numOuNull(r.realizado_dia_ln);
+                    const rGv = numOuNull(r.realizado_dia_gv);
                     if (dtK in HISTORICO_BACKLOG_SEED) {
                         if (ehSchemaV2) {
                             if (rDia !== null && !mapa[dtK].realizado_dia) mapa[dtK].realizado_dia = rDia;
                             if (rCxs !== null && !mapa[dtK].realizado_dia_cxs) mapa[dtK].realizado_dia_cxs = rCxs;
+                            if (rLn !== null && rGv !== null) {
+                                mapa[dtK].realizado_dia_ln = rLn;
+                                mapa[dtK].realizado_dia_gv = rGv;
+                            }
+                            if (numOuNull(r.domingo_ln_pcs) !== null && numOuNull(r.domingo_gv_pcs) !== null) {
+                                mapa[dtK].domingo_ln_pcs = numOuNull(r.domingo_ln_pcs);
+                                mapa[dtK].domingo_gv_pcs = numOuNull(r.domingo_gv_pcs);
+                            }
                         }
                         return;
                     }
@@ -4157,10 +4185,18 @@
                     if (ehSchemaV2) {
                         if (rDia !== null && !ehDomK) novo.realizado_dia = rDia;
                         if (rCxs !== null && !ehDomK) novo.realizado_dia_cxs = rCxs;
+                        if (rLn !== null && rGv !== null && !ehDomK) {
+                            novo.realizado_dia_ln = rLn;
+                            novo.realizado_dia_gv = rGv;
+                        }
                         if (numOuNull(r.domingo_pcs) !== null) novo.domingo_pcs = numOuNull(r.domingo_pcs);
                         if (numOuNull(r.domingo_cxs) !== null) novo.domingo_cxs = numOuNull(r.domingo_cxs);
+                        if (numOuNull(r.domingo_ln_pcs) !== null) novo.domingo_ln_pcs = numOuNull(r.domingo_ln_pcs);
+                        if (numOuNull(r.domingo_gv_pcs) !== null) novo.domingo_gv_pcs = numOuNull(r.domingo_gv_pcs);
                         if (numOuNull(r.segunda_puro_pcs) !== null) novo.segunda_puro_pcs = numOuNull(r.segunda_puro_pcs);
                         if (numOuNull(r.segunda_puro_cxs) !== null) novo.segunda_puro_cxs = numOuNull(r.segunda_puro_cxs);
+                        if (numOuNull(r.segunda_puro_ln_pcs) !== null) novo.segunda_puro_ln_pcs = numOuNull(r.segunda_puro_ln_pcs);
+                        if (numOuNull(r.segunda_puro_gv_pcs) !== null) novo.segunda_puro_gv_pcs = numOuNull(r.segunda_puro_gv_pcs);
                     } else if (rDia && rDia > 0) {
                         // Migração automática caso o JS carregado ainda esteja no formato antigo (realizado salvo em D+1)
                         const dtRealISO = deslocarDiaISO(dtK, -1);
@@ -4189,21 +4225,47 @@
                 const { dtFechadoISO, dtAberturaISO } = extrairDatasDaFoto(foto.data_referencia);
                 const r24Pcs = numOuNull(foto.realizado_24h_pcs);
                 const r24Cxs = numOuNull(foto.realizado_24h_cxs);
+                const r24Ln = numOuNull(foto.realizado_24h_ln_pcs);
+                const r24Gv = numOuNull(foto.realizado_24h_gv_pcs);
 
-                if (dtFechadoISO && !(dtFechadoISO in HISTORICO_BACKLOG_SEED) && r24Pcs && r24Pcs > 0) {
+                if (dtFechadoISO && r24Pcs && r24Pcs > 0) {
                     const dowFech = parseISODateUTC(dtFechadoISO).getUTCDay();
                     const regFech = mapa[dtFechadoISO] || { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0 };
-                    if (dowFech === 0) {
+                    if (dtFechadoISO in HISTORICO_BACKLOG_SEED) {
+                        if (r24Ln !== null && r24Gv !== null) {
+                            if (dowFech === 0) {
+                                regFech.domingo_ln_pcs = r24Ln;
+                                regFech.domingo_gv_pcs = r24Gv;
+                            } else {
+                                regFech.realizado_dia_ln = r24Ln;
+                                regFech.realizado_dia_gv = r24Gv;
+                            }
+                        }
+                    } else if (dowFech === 0) {
                         regFech.domingo_pcs = r24Pcs;
                         regFech.domingo_cxs = r24Cxs;
+                        if (r24Ln !== null && r24Gv !== null) {
+                            regFech.domingo_ln_pcs = r24Ln;
+                            regFech.domingo_gv_pcs = r24Gv;
+                        }
                         regFech.realizado_dia = null;
                         regFech.realizado_dia_cxs = null;
+                        regFech.realizado_dia_ln = null;
+                        regFech.realizado_dia_gv = null;
                     } else if (dowFech === 1) {
                         regFech.segunda_puro_pcs = r24Pcs;
                         regFech.segunda_puro_cxs = r24Cxs;
+                        if (r24Ln !== null && r24Gv !== null) {
+                            regFech.segunda_puro_ln_pcs = r24Ln;
+                            regFech.segunda_puro_gv_pcs = r24Gv;
+                        }
                     } else {
                         regFech.realizado_dia = r24Pcs;
                         regFech.realizado_dia_cxs = r24Cxs;
+                        if (r24Ln !== null && r24Gv !== null) {
+                            regFech.realizado_dia_ln = r24Ln;
+                            regFech.realizado_dia_gv = r24Gv;
+                        }
                     }
                     mapa[dtFechadoISO] = regFech;
                 }
@@ -4305,15 +4367,21 @@
 
                 let rdPcs = numOuNull(reg.realizado_dia);
                 let rdCxs = numOuNull(reg.realizado_dia_cxs);
+                let rdLn = numOuNull(reg.realizado_dia_ln);
+                let rdGv = numOuNull(reg.realizado_dia_gv);
                 const domPcs = numOuNull(reg.domingo_pcs);
                 const domCxs = numOuNull(reg.domingo_cxs);
                 const segPcs = numOuNull(reg.segunda_puro_pcs);
                 const segCxs = numOuNull(reg.segunda_puro_cxs);
+                const segLn = numOuNull(reg.segunda_puro_ln_pcs);
+                const segGv = numOuNull(reg.segunda_puro_gv_pcs);
                 let domSomadoPcs = null;
 
                 if (ehDom) {
                     rdPcs = null;
                     rdCxs = null;
+                    rdLn = null;
+                    rdGv = null;
                     pf = null;
                 } else if (ehSeg && !(dt in HISTORICO_BACKLOG_SEED)) {
                     if (segPcs && segPcs > 0) {
@@ -4324,9 +4392,17 @@
                         rdPcs = segPcs + dP;
                         rdCxs = (segCxs || 0) + dC;
                         if (dP > 0) domSomadoPcs = dP;
+                        const dLn = numOuNull(antDom.domingo_ln_pcs);
+                        const dGv = numOuNull(antDom.domingo_gv_pcs);
+                        if (segLn !== null && segGv !== null && (dP === 0 || (dLn !== null && dGv !== null))) {
+                            rdLn = segLn + (dLn || 0);
+                            rdGv = segGv + (dGv || 0);
+                        }
                     } else if (!rdPcs) {
                         rdPcs = null;
                         rdCxs = null;
+                        rdLn = null;
+                        rdGv = null;
                     }
                 } else if (ehSeg && (dt in HISTORICO_BACKLOG_SEED) && segPcs) {
                     const domISO = deslocarDiaISO(dt, -1);
@@ -4362,6 +4438,8 @@
                     produzido: prod,
                     realizado_dia: rdPcs,
                     realizado_dia_cxs: rdCxs,
+                    realizado_dia_ln: rdLn,
+                    realizado_dia_gv: rdGv,
                     domingo_pcs: domPcs,
                     segunda_puro_pcs: segPcs,
                     dom_somado_pcs: domSomadoPcs,
@@ -4632,6 +4710,38 @@
             };
         }
 
+        function obterAtendimentosConsideradosDemanda() {
+            const fonteDD = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
+            const cardsAtend = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.cards_atendimentos)
+                ? fonteDD.fotografia_dia.cards_atendimentos
+                : {};
+            const listaSet = new Set();
+            Object.keys(cardsAtend).forEach(atend => {
+                const ufsObj = cardsAtend[atend] || {};
+                Object.keys(ufsObj).forEach(uf => {
+                    const it = ufsObj[uf];
+                    if (!it) return;
+                    const tot = it.is_wms
+                        ? ((Number(it.backlog_wms_fr_cx) || 0) + (Number(it.backlog_wms_gv_cx) || 0) + (Number(it.backlog_wms_fr_pcs) || 0) + (Number(it.backlog_wms_gv_pcs) || 0))
+                        : ((Number(it.finalizadas_fr_cx) || 0) + (Number(it.finalizadas_gv_cx) || 0) + (Number(it.pendentes_fr_cx) || 0) + (Number(it.pendentes_gv_cx) || 0) + (Number(it.finalizadas_fr_pcs) || 0) + (Number(it.finalizadas_gv_pcs) || 0) + (Number(it.pendentes_fr_pcs) || 0) + (Number(it.pendentes_gv_pcs) || 0));
+                    if (tot <= 0) return;
+                    const isEstojo = (atend === 'ESTOJO');
+                    if (atend === 'VAREJO' || uf === 'SP') listaSet.add('Varejo');
+                    else if (isEstojo) listaSet.add(`Est. ${String(uf).toUpperCase()}`);
+                    else listaSet.add(String(atend).toUpperCase());
+                });
+            });
+            const ordem = ['MGC', 'SPI', 'SPC', 'MGI', 'Varejo', 'Est. MGC', 'Est. SPI', 'Est. SPC', 'Est. MGI'];
+            return Array.from(listaSet).sort((a, b) => {
+                const ia = ordem.indexOf(a);
+                const ib = ordem.indexOf(b);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.localeCompare(b);
+            });
+        }
+
         function renderizarBacklogDemanda() {
             const elCanvas = document.getElementById('chartBacklogDemanda');
             if (!elCanvas) return;
@@ -4682,21 +4792,29 @@
                     ? ((refCardOp.produzido / refCardOp.total_pecas) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
                     : '--';
 
+                // Card 1: Demanda Total + atendimentos considerados
                 setTextoSeguro('bl-card-total', refCardOp.total_pecas !== null ? formatarNumeroInteiro(refCardOp.total_pecas) : '--');
-                setTextoSeguro('bl-sub-total', `Ref: ${dtFmt} • Demanda Completa`);
-
-                setTextoSeguro('bl-card-capacidade', refCardOp.capacidade !== null ? formatarNumeroInteiro(refCardOp.capacidade) : 'N/D');
-                if (refCardOp.perfil) {
-                    const tipoPf = refCardOp.temRealizadoFechado ? `Perfil Real 24h: ${refCardOp.perfil}` : `Perfil Concluído: ${refCardOp.perfil}`;
-                    setTextoSeguro('bl-sub-capacidade', `${tipoPf} • Base Sem VP`);
-                } else {
-                    setTextoSeguro('bl-sub-capacidade', 'Sem perfil definido no dia');
+                const atendConsiderados = (mesSel === mesMaisRecente) ? obterAtendimentosConsideradosDemanda() : [];
+                const txtSubTotal = atendConsiderados.length > 0
+                    ? atendConsiderados.join(', ')
+                    : `Ref: ${dtFmt}`;
+                setTextoSeguro('bl-sub-total', txtSubTotal);
+                const elSubTotal = document.getElementById('bl-sub-total');
+                if (elSubTotal) {
+                    elSubTotal.title = atendConsiderados.length > 0
+                        ? `Ref: ${dtFmt} • Atendimentos: ${atendConsiderados.join(', ')}`
+                        : `Ref: ${dtFmt}`;
                 }
 
-                setTextoSeguro('bl-card-produzido', formatarNumeroInteiro(refCardOp.produzido));
-                setTextoSeguro('bl-sub-produzido', refCardOp.total_pecas ? `${pctOndas}% do total em mãos (ondas)` : 'Acumulado das ondas');
+                // Card 2: Capacidade do Perfil -> Perfil Base: X
+                setTextoSeguro('bl-card-capacidade', refCardOp.capacidade !== null ? formatarNumeroInteiro(refCardOp.capacidade) : 'N/D');
+                setTextoSeguro('bl-sub-capacidade', refCardOp.perfil ? `Perfil Base: ${refCardOp.perfil}` : 'Perfil Base: --');
 
-                // Card 4: mostra o Realizado 24h do dia se já fechou, ou o último Realizado 24h fechado (D-1 operacional) enquanto hoje está aberto
+                // Card 3: Concluído da Demanda -> apenas % em relação ao total
+                setTextoSeguro('bl-card-produzido', formatarNumeroInteiro(refCardOp.produzido));
+                setTextoSeguro('bl-sub-produzido', refCardOp.total_pecas ? `${pctOndas}% da demanda total` : '--');
+
+                // Card 4: Realizado do Dia -> LN | GV embaixo
                 let regRealCard = (ult.realizado_dia && ult.realizado_dia > 0) ? ult : null;
                 if (!regRealCard) {
                     for (let i = dadosMes.length - 2; i >= 0; i--) {
@@ -4706,6 +4824,7 @@
                         }
                     }
                 }
+                const elSubReal = document.getElementById('bl-sub-realizado-dia');
                 if (regRealCard) {
                     const [, mmR, ddR] = regRealCard.data.split('-');
                     const refPrefix = (regRealCard.data !== ult.data) ? `Ref ${ddR}/${mmR} • ` : '';
@@ -4714,12 +4833,21 @@
                         : '24h fechado';
                     const cxsTxt = regRealCard.realizado_dia_cxs ? `${formatarNumeroInteiro(regRealCard.realizado_dia_cxs)} cxs • ` : '';
                     setTextoSeguro('bl-card-realizado-dia', formatarNumeroInteiro(regRealCard.realizado_dia));
-                    setTextoSeguro('bl-sub-realizado-dia', `${refPrefix}${cxsTxt}${pctCapReal}`);
+                    if (regRealCard.realizado_dia_ln !== null && regRealCard.realizado_dia_ln !== undefined && regRealCard.realizado_dia_gv !== null && regRealCard.realizado_dia_gv !== undefined) {
+                        setTextoSeguro('bl-sub-realizado-dia', `LN: ${formatarNumeroInteiro(regRealCard.realizado_dia_ln)} | GV: ${formatarNumeroInteiro(regRealCard.realizado_dia_gv)}`);
+                    } else {
+                        setTextoSeguro('bl-sub-realizado-dia', `${refPrefix}${cxsTxt}${pctCapReal}`);
+                    }
+                    if (elSubReal) {
+                        elSubReal.title = `${refPrefix}${cxsTxt}${pctCapReal}`;
+                    }
                 } else {
                     setTextoSeguro('bl-card-realizado-dia', '--');
-                    setTextoSeguro('bl-sub-realizado-dia', 'Aguardando fechamento 24h');
+                    setTextoSeguro('bl-sub-realizado-dia', 'LN: -- | GV: --');
+                    if (elSubReal) elSubReal.title = 'Aguardando fechamento do dia';
                 }
 
+                // Card 5: Demanda Pendente (mantido exatamente como está)
                 setTextoSeguro('bl-card-backlog', formatarNumeroInteiro(ult.backlog));
                 const statusAtraso = avaliarDemandasAtrasadasCard(ult.data, mesSel === mesMaisRecente);
                 setTextoSeguro('bl-sub-backlog', statusAtraso.texto);
@@ -4729,7 +4857,7 @@
                     elSubBacklog.title = statusAtraso.tooltip || statusAtraso.texto;
                 }
 
-                // Card 6: Backlog (Atraso)
+                // Card 6: Backlog -> apenas % da Demanda Pendente embaixo
                 const elBoxEfetivo = document.getElementById('card-box-backlog-efetivo');
                 const elIconEfetivo = document.getElementById('icon-backlog-efetivo');
                 const elValEfetivo = document.getElementById('bl-card-atraso-pecas');
@@ -4750,16 +4878,14 @@
                     const valorNegativo = -Math.abs(statusAtraso.pecasAtraso);
                     const pendenteAbs = Math.abs(Number(ult.backlog || 0));
                     const pctDoPendente = pendenteAbs > 0
-                        ? `${Math.min(100, (statusAtraso.pecasAtraso / pendenteAbs) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% do pend.`
-                        : '';
-                    const cxsTxt = statusAtraso.caixasAtraso > 0 ? `${formatarNumeroInteiro(statusAtraso.caixasAtraso)} cxs` : '';
-                    const subEfetivo = [cxsTxt, pctDoPendente].filter(Boolean).join(' • ') || statusAtraso.texto;
+                        ? `${Math.min(100, (statusAtraso.pecasAtraso / pendenteAbs) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da demanda pendente`
+                        : statusAtraso.texto;
                     const tooltipDetalhado = statusAtraso.itensAtraso
                         .map(it => `${it.label}: ${formatarNumeroInteiro(it.pcs)} pçs (${formatarNumeroInteiro(it.cxs)} cxs)`)
                         .join(' | ');
 
                     setTextoSeguro('bl-card-atraso-pecas', formatarNumeroInteiro(valorNegativo));
-                    setTextoSeguro('bl-sub-atraso-pecas', subEfetivo);
+                    setTextoSeguro('bl-sub-atraso-pecas', pctDoPendente);
                     if (elValEfetivo) elValEfetivo.style.color = '#ff6b6b';
                     if (elSubEfetivo) {
                         elSubEfetivo.style.color = '#ffffff';
@@ -4773,7 +4899,7 @@
                     if (elIconEfetivo) elIconEfetivo.textContent = 'warning';
                 } else {
                     setTextoSeguro('bl-card-atraso-pecas', '0');
-                    setTextoSeguro('bl-sub-atraso-pecas', 'Zero backlog em atraso');
+                    setTextoSeguro('bl-sub-atraso-pecas', '0% da demanda pendente');
                     if (elValEfetivo) elValEfetivo.style.color = '#34d399';
                     if (elSubEfetivo) {
                         elSubEfetivo.style.color = '#6ee7b7';
@@ -4885,7 +5011,7 @@
                     datasets: [
                         {
                             type: 'line',
-                            label: 'Realizado no Dia (24h)',
+                            label: 'Realizado do Dia',
                             data: [...dadosMes.map(r => r.realizado_dia), ...diasProj.map(() => null)],
                             borderColor: 'rgba(0, 176, 155, 0.85)',
                             backgroundColor: 'rgba(0, 176, 155, 0.22)',
@@ -4900,7 +5026,7 @@
                         },
                         {
                             type: 'bar',
-                            label: 'Total em Peças (Em Mãos)',
+                            label: 'Demanda Total (Peças)',
                             data: [...dadosMes.map(r => r.total_pecas), ...diasProj.map(() => null)],
                             backgroundColor: 'rgba(2, 155, 198, 0.84)',
                             borderColor: 'rgba(0, 210, 255, 1)',
@@ -4912,7 +5038,7 @@
                         },
                         {
                             type: 'bar',
-                            label: 'Pendente Total (Backlog)',
+                            label: 'Pendente Total',
                             data: [...dadosMes.map(r => r.backlog), ...diasProj.map(d => d.backlog)],
                             zerouCapIndices: zerouCapIndices,
                             backgroundColor: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog)
@@ -4929,7 +5055,7 @@
                         },
                         {
                             type: 'line',
-                            label: 'Capacidade do Perfil (Sem VP)',
+                            label: 'Capacidade do Perfil',
                             data: [...dadosMes.map(r => r.capacidade), ...diasProj.map(() => null)],
                             borderColor: 'rgba(246, 185, 59, 0.9)',
                             backgroundColor: '#f6b93b',
@@ -4984,7 +5110,7 @@
                                         const pctCap = (reg && reg.capacidade && reg.capacidade > 0)
                                             ? ` • ${((Number(ctx.raw) / reg.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da cap.`
                                             : '';
-                                        return `Realizado no Dia (24h): ${Number(ctx.raw).toLocaleString('pt-BR')} peças${extraDom}${pctCap}`;
+                                        return `Realizado do Dia: ${Number(ctx.raw).toLocaleString('pt-BR')} peças${extraDom}${pctCap}`;
                                     }
                                     const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Backlog Projetado' : ctx.dataset.label;
                                     const sufixoZero = (isProj && ctx.raw === 0) ? ' (ZERADO!)' : '';
