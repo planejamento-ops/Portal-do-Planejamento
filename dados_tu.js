@@ -1,12 +1,12 @@
 window.dadosDashboard = {
-  "atualizado_em": "21/12/2026 04:38",
-  "total_tus": 66,
-  "caixas_total_mes": 284710,
-  "caixas_ln_mes": 146963,
-  "caixas_gv_mes": 137747,
-  "pecas_total_mes": 12061294,
-  "pecas_ln_mes": 6253739,
-  "pecas_gv_mes": 5807555,
+  "atualizado_em": "21/12/2026 05:11",
+  "total_tus": 69,
+  "caixas_total_mes": 285651,
+  "caixas_ln_mes": 147795,
+  "caixas_gv_mes": 137856,
+  "pecas_total_mes": 12073644,
+  "pecas_ln_mes": 6264732,
+  "pecas_gv_mes": 5808912,
   "totais_por_mes": {
     "2025-01": {
       "caixas": 17712,
@@ -1233,22 +1233,22 @@ window.dadosDashboard = {
       }
     },
     "2026-12": {
-      "caixas": 284710,
-      "caixas_ln": 146963,
-      "caixas_gv": 137747,
-      "pecas": 12061294,
-      "pecas_ln": 6253739,
-      "pecas_gv": 5807555,
+      "caixas": 285651,
+      "caixas_ln": 147795,
+      "caixas_gv": 137856,
+      "pecas": 12073644,
+      "pecas_ln": 6264732,
+      "pecas_gv": 5808912,
       "perfis_geral": {
         "varejo_ln": {
           "perfil": 15,
-          "cx": 26371,
-          "pcs": 397845
+          "cx": 27203,
+          "pcs": 408838
         },
         "varejo_gv": {
-          "perfil": 30,
-          "cx": 1562,
-          "pcs": 47390
+          "perfil": 29,
+          "cx": 1671,
+          "pcs": 48747
         },
         "carteira_ln": {
           "perfil": 49,
@@ -1281,8 +1281,8 @@ window.dadosDashboard = {
           "pcs": 53912
         },
         "total_geral": {
-          "cx": 284710,
-          "pcs": 12061294,
+          "cx": 285651,
+          "pcs": 12073644,
           "perfil": 42
         }
       },
@@ -1363,13 +1363,13 @@ window.dadosDashboard = {
   "perfis_geral": {
     "varejo_ln": {
       "perfil": 15,
-      "cx": 26371,
-      "pcs": 397845
+      "cx": 27203,
+      "pcs": 408838
     },
     "varejo_gv": {
-      "perfil": 30,
-      "cx": 1562,
-      "pcs": 47390
+      "perfil": 29,
+      "cx": 1671,
+      "pcs": 48747
     },
     "carteira_ln": {
       "perfil": 49,
@@ -1402,8 +1402,8 @@ window.dadosDashboard = {
       "pcs": 53912
     },
     "total_geral": {
-      "cx": 284710,
-      "pcs": 12061294,
+      "cx": 285651,
+      "pcs": 12073644,
       "perfil": 42
     }
   },
