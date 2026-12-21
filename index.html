@@ -501,6 +501,7 @@
             }
             #backlog-fixed-legend > span {
                 font-size: 10px !important;
+                padding: 3px 8px !important;
             }
 
             /* ===================================================== */
@@ -887,7 +888,7 @@
                                     <div class="tu-info">
                                         <span class="label">Backlog</span>
                                         <h3 id="bl-card-atraso-pecas" style="color: #ff6b6b;">--</h3>
-                                        <small id="bl-sub-atraso-pecas" style="color: #cbd5e1; font-weight: 700;">--% da demanda pendente</small>
+                                        <small id="bl-sub-atraso-pecas" style="color: #cbd5e1; font-weight: 700;">--% do pendente</small>
                                     </div>
                                 </div>
                             </div>
@@ -3866,7 +3867,23 @@
             '2026-12-20': { domingo_pcs: 170334, domingo_cxs: 4386 }
         };
 
-        function calcularCapacidadeSemVP(perfil) {
+        const DATA_INICIO_ESCALA_5X2 = '2026-12-21';
+
+        function obterFatorCapacidade5x2(isoStr) {
+            if (!isoStr) return 1;
+            const dt = parseISODateUTC(isoStr);
+            if (!dt) return 1;
+            const dow = dt.getUTCDay();
+            if (dow === 0) return 0; // Domingo
+            if (isoStr >= DATA_INICIO_ESCALA_5X2) {
+                if (dow === 1) return 0.70; // Segunda: 70%
+                if (dow === 6) return 0.60; // Sábado: 60%
+                return 1.00;                // Terça a Sexta: 100%
+            }
+            return 1.00;
+        }
+
+        function calcularCapacidadeBasePerfil(perfil) {
             const p = Number(perfil);
             if (!p || isNaN(p) || p <= 0) return null;
             const pInt = Math.round(p);
@@ -3874,6 +3891,15 @@
                 return TABELA_CAPACIDADE_PERFIL[pInt];
             }
             return Math.round(pInt * (900000 / 53));
+        }
+
+        function calcularCapacidadeSemVP(perfil, isoStr = null) {
+            const capBase = calcularCapacidadeBasePerfil(perfil);
+            if (capBase === null) return null;
+            if (!isoStr) return capBase;
+            const fator = obterFatorCapacidade5x2(isoStr);
+            if (fator <= 0) return null;
+            return Math.round(capBase * fator);
         }
 
         function extrairDatasDaFoto(dataRefStr) {
@@ -3917,11 +3943,96 @@
             return `${sinal}${Math.round(abs)}`;
         }
 
-        // Plugin para desenhar rótulos nas barras de Realizado 24h, Pendente Total e Capacidade do dia aberto
+        function desenharRetanguloArredondado(ctx, x, y, w, h, r) {
+            const raio = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + raio, y);
+            ctx.arcTo(x + w, y, x + w, y + h, raio);
+            ctx.arcTo(x + w, y + h, x, y + h, raio);
+            ctx.arcTo(x, y + h, x, y, raio);
+            ctx.arcTo(x, y, x + w, y, raio);
+            ctx.closePath();
+        }
+
+        // Plugin da Zona de Projeção (fundo âmbar sutil + divisória tracejada + tag PROJEÇÃO →)
+        const backlogProjectionZonePlugin = {
+            id: 'backlogProjectionZonePlugin',
+            beforeDatasetsDraw(chart) {
+                const totalLabels = (chart.data && chart.data.labels) ? chart.data.labels.length : 0;
+                if (!qtdHistoricoGraficoBacklog || totalLabels <= qtdHistoricoGraficoBacklog) return;
+                const { ctx, chartArea, scales } = chart;
+                if (!chartArea || !scales || !scales.x) return;
+
+                const xPrev = scales.x.getPixelForValue(qtdHistoricoGraficoBacklog - 1);
+                const xNext = scales.x.getPixelForValue(qtdHistoricoGraficoBacklog);
+                const xDiv = (xPrev + xNext) / 2;
+                if (!isFinite(xDiv) || xDiv >= chartArea.right) return;
+
+                const xStart = Math.max(chartArea.left, xDiv);
+                ctx.save();
+
+                const gradZona = ctx.createLinearGradient(xStart, 0, chartArea.right, 0);
+                gradZona.addColorStop(0, 'rgba(246, 185, 59, 0.068)');
+                gradZona.addColorStop(1, 'rgba(246, 185, 59, 0.014)');
+                ctx.fillStyle = gradZona;
+                ctx.fillRect(xStart, chartArea.top, chartArea.right - xStart, chartArea.bottom - chartArea.top);
+
+                if (xDiv >= chartArea.left) {
+                    ctx.beginPath();
+                    ctx.setLineDash([4, 4]);
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+                    ctx.lineWidth = 1.25;
+                    ctx.moveTo(xDiv, chartArea.top + 2);
+                    ctx.lineTo(xDiv, chartArea.bottom);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                ctx.restore();
+            },
+            afterDatasetsDraw(chart) {
+                const totalLabels = (chart.data && chart.data.labels) ? chart.data.labels.length : 0;
+                if (!qtdHistoricoGraficoBacklog || totalLabels <= qtdHistoricoGraficoBacklog) return;
+                const { ctx, chartArea, scales } = chart;
+                if (!chartArea || !scales || !scales.x) return;
+
+                const xPrev = scales.x.getPixelForValue(qtdHistoricoGraficoBacklog - 1);
+                const xNext = scales.x.getPixelForValue(qtdHistoricoGraficoBacklog);
+                const xDiv = (xPrev + xNext) / 2;
+                if (!isFinite(xDiv)) return;
+
+                const xStart = Math.max(chartArea.left, xDiv);
+                if ((chartArea.right - xStart) < 76) return;
+
+                ctx.save();
+                const textoTag = 'PROJEÇÃO →';
+                ctx.font = '800 9px "Plus Jakarta Sans", sans-serif';
+                const wTag = Math.ceil(ctx.measureText(textoTag).width) + 14;
+                const hTag = 17;
+                const xTag = xStart + 8;
+                const yTag = chartArea.top + 4;
+
+                desenharRetanguloArredondado(ctx, xTag, yTag, wTag, hTag, 8.5);
+                ctx.fillStyle = 'rgba(246, 185, 59, 0.14)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.fillStyle = '#fcd34d';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(textoTag, xTag + (wTag / 2), yTag + (hTag / 2) + 0.5);
+                ctx.restore();
+            }
+        };
+
+        // Plugin para desenhar rótulos externos nas pontas das barras (sem brigar com as linhas no centro)
         const backlogBarLabelsPlugin = {
             id: 'backlogBarLabelsPlugin',
             afterDatasetsDraw(chart) {
-                const { ctx } = chart;
+                const { ctx, chartArea } = chart;
+                if (!chartArea) return;
                 ctx.save();
                 chart.data.datasets.forEach((dataset, dsIndex) => {
                     if (dataset.type !== 'bar' || !chart.isDatasetVisible(dsIndex)) return;
@@ -3931,32 +4042,47 @@
                         const isProj = (idx >= qtdHistoricoGraficoBacklog);
                         if (rawVal === null || rawVal === undefined || isNaN(rawVal)) return;
 
-                        let txt = '';
+                        const x = barEl.x;
+
                         if (rawVal === 0 && isProj && dataset.zerouCapIndices && dataset.zerouCapIndices[idx]) {
-                            txt = 'ZERADO';
-                        } else {
-                            txt = formatarCompactoBarra(rawVal);
+                            const txtZero = '✓ ZERADO';
+                            ctx.font = '800 9px "Plus Jakarta Sans", sans-serif';
+                            const wPill = Math.ceil(ctx.measureText(txtZero).width) + 12;
+                            const hPill = 16;
+                            const yPill = Math.min(chartArea.bottom - hPill - 2, barEl.base + 7);
+                            ctx.shadowBlur = 0;
+                            desenharRetanguloArredondado(ctx, x - (wPill / 2), yPill, wPill, hPill, 8);
+                            ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+                            ctx.fill();
+                            ctx.strokeStyle = 'rgba(52, 211, 153, 0.50)';
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+
+                            ctx.fillStyle = '#34d399';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(txtZero, x, yPill + (hPill / 2) + 0.5);
+                            return;
                         }
+
+                        const txt = formatarCompactoBarra(rawVal);
                         if (!txt) return;
 
-                        const alturaBarra = Math.abs(barEl.base - barEl.y);
-                        const x = barEl.x;
                         let y;
-
-                        if (rawVal === 0 && txt === 'ZERADO') {
-                            y = barEl.base + 11;
-                        } else if (alturaBarra >= 22) {
-                            y = (barEl.y + barEl.base) / 2;
+                        if (rawVal > 0) {
+                            y = Math.max(chartArea.top + 8, barEl.y - 9);
                         } else {
-                            y = rawVal >= 0 ? (barEl.y - 9) : (barEl.y + 10);
+                            y = Math.min(chartArea.bottom - 8, barEl.y + 11);
                         }
 
-                        ctx.font = isProj ? '800 9.5px "Plus Jakarta Sans", sans-serif' : '800 10.5px "Plus Jakarta Sans", sans-serif';
+                        ctx.font = isProj ? '800 9.8px "Plus Jakarta Sans", sans-serif' : '800 10.5px "Plus Jakarta Sans", sans-serif';
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
-                        ctx.shadowColor = 'rgba(9, 19, 38, 0.92)';
-                        ctx.shadowBlur = 4;
-                        ctx.fillStyle = (rawVal === 0 && txt === 'ZERADO') ? '#34d399' : (isProj ? '#fde68a' : '#ffffff');
+                        ctx.shadowColor = 'rgba(6, 12, 26, 0.95)';
+                        ctx.shadowBlur = 5;
+                        ctx.fillStyle = rawVal > 0
+                            ? '#e0f2fe'
+                            : (isProj ? '#fde68a' : '#ffe4e6');
                         ctx.fillText(txt, x, y);
                     });
                 });
@@ -3973,6 +4099,7 @@
                     .backlog-scroll-viewport::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); border-radius: 6px; }
                     .backlog-scroll-viewport::-webkit-scrollbar-thumb { background: rgba(0, 210, 255, 0.38); border-radius: 6px; }
                     .backlog-scroll-viewport::-webkit-scrollbar-thumb:hover { background: rgba(0, 210, 255, 0.7); }
+                    .backlog-legend-pill:hover { background: rgba(30, 41, 59, 0.85) !important; border-color: rgba(0, 210, 255, 0.32) !important; }
                 `;
                 document.head.appendChild(st);
             }
@@ -3985,10 +4112,10 @@
                 const parentOrig = elCanvas.parentElement;
                 const boxCard = parentOrig ? parentOrig.parentElement : null;
                 if (boxCard) {
-                    boxCard.style.height = '430px';
+                    boxCard.style.height = '435px';
                     legendBar = document.createElement('div');
                     legendBar.id = 'backlog-fixed-legend';
-                    legendBar.style.cssText = 'display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 6px; flex-shrink: 0; user-select: none;';
+                    legendBar.style.cssText = 'display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; flex-shrink: 0; user-select: none;';
                     boxCard.insertBefore(legendBar, parentOrig);
                 }
 
@@ -4012,20 +4139,30 @@
         function renderizarLegendaFixaBacklog(legendBar, chart, temProjecaoNoGrafico = false) {
             if (!legendBar || !chart) return;
             const itens = [
-                { dsIndex: 3, label: 'Capacidade do Perfil', cor: '#f6b93b' },
-                { dsIndex: 0, label: 'Realizado do Dia', cor: '#00b09b' },
-                { dsIndex: 1, label: 'Demanda Total (Peças)', cor: '#00d2ff' },
-                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Pendente Total / Predição' : 'Pendente Total', cor: '#e64343', corExtra: temProjecaoNoGrafico ? '#f6b93b' : null }
+                { dsIndex: 3, label: 'Capacidade do Perfil', tipoIcone: 'dash', cor: '#fbbf24' },
+                { dsIndex: 0, label: 'Realizado do Dia', tipoIcone: 'ring', cor: '#34d399' },
+                { dsIndex: 1, label: 'Demanda Total (Peças)', tipoIcone: 'bar-cyan', cor: '#00d2ff' },
+                { dsIndex: 2, label: temProjecaoNoGrafico ? 'Pendente Total / Predição' : 'Pendente Total', tipoIcone: 'bar-red', cor: '#f43f5e', corExtra: temProjecaoNoGrafico ? '#fbbf24' : null }
             ];
 
             legendBar.innerHTML = '';
             itens.forEach(it => {
                 const visivel = chart.isDatasetVisible(it.dsIndex);
                 const btn = document.createElement('span');
-                btn.style.cssText = `display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #cbd5e1; cursor: pointer; opacity: ${visivel ? '1' : '0.4'}; text-decoration: ${visivel ? 'none' : 'line-through'}; transition: opacity 0.2s;`;
-                let iconeHtml = `<span style="width: 10px; height: 10px; border-radius: 50%; background: ${it.cor}; display: inline-block; box-shadow: 0 0 6px ${it.cor}66;"></span>`;
-                if (it.corExtra) {
-                    iconeHtml += `<span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(246, 185, 59, 0.38); border: 1.5px dashed ${it.corExtra}; display: inline-block; margin-left: -3px;"></span>`;
+                btn.className = 'backlog-legend-pill';
+                btn.style.cssText = `display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; color: #e2e8f0; cursor: pointer; padding: 4px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.58); border: 1px solid rgba(255, 255, 255, 0.08); opacity: ${visivel ? '1' : '0.38'}; text-decoration: ${visivel ? 'none' : 'line-through'}; transition: all 0.2s ease;`;
+                let iconeHtml = '';
+                if (it.tipoIcone === 'dash') {
+                    iconeHtml = `<span style="width: 14px; height: 0; border-top: 2px dashed ${it.cor}; display: inline-block;"></span>`;
+                } else if (it.tipoIcone === 'ring') {
+                    iconeHtml = `<span style="width: 9px; height: 9px; border-radius: 50%; background: #0b1326; border: 2.2px solid ${it.cor}; display: inline-block; box-shadow: 0 0 6px ${it.cor}66;"></span>`;
+                } else if (it.tipoIcone === 'bar-cyan') {
+                    iconeHtml = `<span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(180deg, #00daff 0%, rgba(2, 118, 175, 0.45) 100%); border: 1px solid #38e0ff; display: inline-block; box-shadow: 0 0 6px rgba(0, 210, 255, 0.35);"></span>`;
+                } else {
+                    iconeHtml = `<span style="width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(180deg, rgba(190, 36, 58, 0.45) 0%, #f44456 100%); border: 1px solid #fb7185; display: inline-block; box-shadow: 0 0 6px rgba(244, 63, 94, 0.35);"></span>`;
+                    if (it.corExtra) {
+                        iconeHtml += `<span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(246, 185, 59, 0.34); border: 1.5px dashed ${it.corExtra}; display: inline-block; margin-left: -3px;"></span>`;
+                    }
                 }
                 btn.innerHTML = `${iconeHtml}${it.label}`;
                 btn.onclick = () => {
@@ -4058,28 +4195,29 @@
             const ult = serieCompleta[serieCompleta.length - 1];
             const backlogInicial = Number(ult.backlog || 0);
 
-            // Usa a Capacidade do Perfil atual (no dia aberto, o Perfil de Concluído) como ritmo da projeção
-            let ritmoBase = 0;
+            let capBase100 = 0;
             let perfilBase = null;
             for (let i = serieCompleta.length - 1; i >= 0; i--) {
                 const it = serieCompleta[i];
-                if (it && it.capacidade && Number(it.capacidade) > 0) {
-                    ritmoBase = Number(it.capacidade);
-                    perfilBase = it.perfil || null;
+                if (it && !it.ehDomingo && it.perfil && Number(it.perfil) > 0) {
+                    perfilBase = Number(it.perfil);
+                    capBase100 = calcularCapacidadeBasePerfil(perfilBase) || 0;
                     break;
                 }
             }
-            if (!ritmoBase) {
+            if (!capBase100) {
                 for (let i = serieCompleta.length - 1; i >= 0; i--) {
-                    if (serieCompleta[i].realizado_dia && Number(serieCompleta[i].realizado_dia) > 0) {
-                        ritmoBase = Number(serieCompleta[i].realizado_dia);
+                    const it = serieCompleta[i];
+                    if (it && !it.ehDomingo && it.realizado_dia && Number(it.realizado_dia) > 0) {
+                        const fat = obterFatorCapacidade5x2(it.data) || 1;
+                        capBase100 = Math.round(Number(it.realizado_dia) / fat);
                         break;
                     }
                 }
             }
 
-            if (backlogInicial >= 0 || !ritmoBase) {
-                return { zerado: backlogInicial >= 0, ritmoBase: ritmoBase, perfilBase: perfilBase, diasProj: [], ultimoPasso: null, diasExatos: 0 };
+            if (backlogInicial >= 0 || !capBase100) {
+                return { zerado: backlogInicial >= 0, ritmoBase: capBase100, perfilBase: perfilBase, diasProj: [], ultimoPasso: null, diasExatos: 0 };
             }
 
             const saldoAbs = Math.abs(backlogInicial);
@@ -4098,18 +4236,38 @@
                 const yy = cursor.getUTCFullYear();
                 const mm = String(cursor.getUTCMonth() + 1).padStart(2, '0');
                 const dd = String(cursor.getUTCDate()).padStart(2, '0');
+                const dataISO = `${yy}-${mm}-${dd}`;
 
                 let queima = 0;
+                let capOp = 0;
+                let fatorOp = 0;
+                let infoOpCurta = '';
+
                 if (!ehDom) {
-                    queima = Math.min(saldo, ritmoBase);
-                    saldo = Math.max(0, saldo - ritmoBase);
+                    // Cada barra é fotografia de abertura (00:00): Segunda reflete a queima de Sábado (-2d); Ter..Sáb refletem D-1
+                    const deltaOp = (dow === 1) ? -2 : -1;
+                    const dtOpISO = deslocarDiaISO(dataISO, deltaOp);
+                    const dtOpUTC = parseISODateUTC(dtOpISO);
+                    const dowOp = dtOpUTC.getUTCDay();
+                    const ddOp = String(dtOpUTC.getUTCDate()).padStart(2, '0');
+                    const mmOp = String(dtOpUTC.getUTCMonth() + 1).padStart(2, '0');
+
+                    fatorOp = obterFatorCapacidade5x2(dtOpISO);
+                    capOp = Math.round(capBase100 * fatorOp);
+                    queima = Math.min(saldo, capOp);
+                    saldo = Math.max(0, saldo - capOp);
+                    infoOpCurta = `${nomesCurto[dowOp]} ${ddOp}/${mmOp} (${Math.round(fatorOp * 100)}%)`;
                 }
+
                 todosPassos.push({
-                    data: `${yy}-${mm}-${dd}`,
+                    data: dataISO,
                     dataCurta: `${dd}/${mm}`,
                     dataBR: `${dd}/${mm}/${yy}`,
                     diaCurto: nomesCurto[dow],
                     ehDomingo: ehDom,
+                    capDia: capOp,
+                    fatorCap: fatorOp,
+                    infoOpCurta: infoOpCurta,
                     queima: queima,
                     backlog: -saldo,
                     zerouNesteDia: (!ehDom && saldo === 0)
@@ -4118,9 +4276,9 @@
 
             return {
                 zerado: false,
-                ritmoBase: ritmoBase,
+                ritmoBase: capBase100,
                 perfilBase: perfilBase,
-                diasExatos: saldoAbs / ritmoBase,
+                diasExatos: saldoAbs / capBase100,
                 ultimoPasso: todosPassos.length ? todosPassos[todosPassos.length - 1] : null,
                 diasProj: todosPassos.slice(0, MAX_DIAS_GRAFICO_PROJ_BACKLOG)
             };
@@ -4133,6 +4291,13 @@
             });
 
             const numOuNull = v => (v !== undefined && v !== null && v !== '' && v !== '-' && !isNaN(Number(v))) ? Number(v) : null;
+            const CAMPOS_EXTRAS_V3_JS = [
+                'realizado_dia_ln', 'realizado_dia_gv',
+                'domingo_ln_pcs', 'domingo_gv_pcs',
+                'segunda_puro_ln_pcs', 'segunda_puro_gv_pcs',
+                'domingo_he_pcs', 'domingo_he_cxs', 'domingo_he_ln_pcs', 'domingo_he_gv_pcs',
+                'domingo_noturno_pcs', 'domingo_noturno_cxs', 'domingo_noturno_ln_pcs', 'domingo_noturno_gv_pcs'
+            ];
 
             const fonte = (typeof window.dadosDemandaDiaria !== 'undefined') ? window.dadosDemandaDiaria : null;
             if (fonte) {
@@ -4147,20 +4312,20 @@
                     const dtK = String(r.data).trim().substring(0, 10);
                     const rDia = numOuNull(r.realizado_dia);
                     const rCxs = numOuNull(r.realizado_dia_cxs);
-
                     const rLn = numOuNull(r.realizado_dia_ln);
                     const rGv = numOuNull(r.realizado_dia_gv);
+
                     if (dtK in HISTORICO_BACKLOG_SEED) {
                         if (ehSchemaV2) {
-                            if (rDia !== null && !mapa[dtK].realizado_dia) mapa[dtK].realizado_dia = rDia;
-                            if (rCxs !== null && !mapa[dtK].realizado_dia_cxs) mapa[dtK].realizado_dia_cxs = rCxs;
-                            if (rLn !== null && rGv !== null) {
-                                mapa[dtK].realizado_dia_ln = rLn;
-                                mapa[dtK].realizado_dia_gv = rGv;
-                            }
-                            if (numOuNull(r.domingo_ln_pcs) !== null && numOuNull(r.domingo_gv_pcs) !== null) {
-                                mapa[dtK].domingo_ln_pcs = numOuNull(r.domingo_ln_pcs);
-                                mapa[dtK].domingo_gv_pcs = numOuNull(r.domingo_gv_pcs);
+                            if (rDia !== null && !mapa[dtK].realizado_dia && !r.domingo_separado_22h) mapa[dtK].realizado_dia = rDia;
+                            if (rCxs !== null && !mapa[dtK].realizado_dia_cxs && !r.domingo_separado_22h) mapa[dtK].realizado_dia_cxs = rCxs;
+                            CAMPOS_EXTRAS_V3_JS.forEach(cEx => {
+                                if (numOuNull(r[cEx]) !== null) mapa[dtK][cEx] = numOuNull(r[cEx]);
+                            });
+                            if (r.domingo_separado_22h) {
+                                mapa[dtK].domingo_separado_22h = true;
+                                if (numOuNull(r.domingo_pcs) !== null) mapa[dtK].domingo_pcs = numOuNull(r.domingo_pcs);
+                                if (numOuNull(r.domingo_cxs) !== null) mapa[dtK].domingo_cxs = numOuNull(r.domingo_cxs);
                             }
                         }
                         return;
@@ -4185,20 +4350,15 @@
                     if (ehSchemaV2) {
                         if (rDia !== null && !ehDomK) novo.realizado_dia = rDia;
                         if (rCxs !== null && !ehDomK) novo.realizado_dia_cxs = rCxs;
-                        if (rLn !== null && rGv !== null && !ehDomK) {
-                            novo.realizado_dia_ln = rLn;
-                            novo.realizado_dia_gv = rGv;
-                        }
                         if (numOuNull(r.domingo_pcs) !== null) novo.domingo_pcs = numOuNull(r.domingo_pcs);
                         if (numOuNull(r.domingo_cxs) !== null) novo.domingo_cxs = numOuNull(r.domingo_cxs);
-                        if (numOuNull(r.domingo_ln_pcs) !== null) novo.domingo_ln_pcs = numOuNull(r.domingo_ln_pcs);
-                        if (numOuNull(r.domingo_gv_pcs) !== null) novo.domingo_gv_pcs = numOuNull(r.domingo_gv_pcs);
                         if (numOuNull(r.segunda_puro_pcs) !== null) novo.segunda_puro_pcs = numOuNull(r.segunda_puro_pcs);
                         if (numOuNull(r.segunda_puro_cxs) !== null) novo.segunda_puro_cxs = numOuNull(r.segunda_puro_cxs);
-                        if (numOuNull(r.segunda_puro_ln_pcs) !== null) novo.segunda_puro_ln_pcs = numOuNull(r.segunda_puro_ln_pcs);
-                        if (numOuNull(r.segunda_puro_gv_pcs) !== null) novo.segunda_puro_gv_pcs = numOuNull(r.segunda_puro_gv_pcs);
+                        CAMPOS_EXTRAS_V3_JS.forEach(cEx => {
+                            if (numOuNull(r[cEx]) !== null) novo[cEx] = numOuNull(r[cEx]);
+                        });
+                        if (r.domingo_separado_22h) novo.domingo_separado_22h = true;
                     } else if (rDia && rDia > 0) {
-                        // Migração automática caso o JS carregado ainda esteja no formato antigo (realizado salvo em D+1)
                         const dtRealISO = deslocarDiaISO(dtK, -1);
                         if (dtRealISO) {
                             const dowReal = parseISODateUTC(dtRealISO).getUTCDay();
@@ -4220,7 +4380,6 @@
                     mapa[dtK] = novo;
                 });
 
-                // Aplica a fotografia atual: Realizado 24h no dia fechado (D-1) e abertura no dia operacional atual (exceto domingo)
                 const foto = fonte.fotografia_dia || {};
                 const { dtFechadoISO, dtAberturaISO } = extrairDatasDaFoto(foto.data_referencia);
                 const r24Pcs = numOuNull(foto.realizado_24h_pcs);
@@ -4228,46 +4387,59 @@
                 const r24Ln = numOuNull(foto.realizado_24h_ln_pcs);
                 const r24Gv = numOuNull(foto.realizado_24h_gv_pcs);
 
-                if (dtFechadoISO && r24Pcs && r24Pcs > 0) {
+                if (dtFechadoISO) {
                     const dowFech = parseISODateUTC(dtFechadoISO).getUTCDay();
                     const regFech = mapa[dtFechadoISO] || { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0 };
-                    if (dtFechadoISO in HISTORICO_BACKLOG_SEED) {
-                        if (r24Ln !== null && r24Gv !== null) {
-                            if (dowFech === 0) {
-                                regFech.domingo_ln_pcs = r24Ln;
-                                regFech.domingo_gv_pcs = r24Gv;
-                            } else {
-                                regFech.realizado_dia_ln = r24Ln;
-                                regFech.realizado_dia_gv = r24Gv;
-                            }
-                        }
-                    } else if (dowFech === 0) {
-                        regFech.domingo_pcs = r24Pcs;
-                        regFech.domingo_cxs = r24Cxs;
+                    if (dowFech === 0 && foto.domingo_separado_22h) {
+                        regFech.domingo_separado_22h = true;
+                        [
+                            'domingo_he_pcs', 'domingo_he_cxs', 'domingo_he_ln_pcs', 'domingo_he_gv_pcs',
+                            'domingo_noturno_pcs', 'domingo_noturno_cxs', 'domingo_noturno_ln_pcs', 'domingo_noturno_gv_pcs'
+                        ].forEach(kDom => {
+                            if (numOuNull(foto[kDom]) !== null) regFech[kDom] = numOuNull(foto[kDom]);
+                        });
+                        if (r24Pcs !== null) regFech.domingo_pcs = r24Pcs;
+                        if (r24Cxs !== null) regFech.domingo_cxs = r24Cxs;
                         if (r24Ln !== null && r24Gv !== null) {
                             regFech.domingo_ln_pcs = r24Ln;
                             regFech.domingo_gv_pcs = r24Gv;
                         }
-                        regFech.realizado_dia = null;
-                        regFech.realizado_dia_cxs = null;
-                        regFech.realizado_dia_ln = null;
-                        regFech.realizado_dia_gv = null;
-                    } else if (dowFech === 1) {
-                        regFech.segunda_puro_pcs = r24Pcs;
-                        regFech.segunda_puro_cxs = r24Cxs;
-                        if (r24Ln !== null && r24Gv !== null) {
-                            regFech.segunda_puro_ln_pcs = r24Ln;
-                            regFech.segunda_puro_gv_pcs = r24Gv;
+                        mapa[dtFechadoISO] = regFech;
+                    } else if (r24Pcs && r24Pcs > 0) {
+                        if (dtFechadoISO in HISTORICO_BACKLOG_SEED) {
+                            if (r24Ln !== null && r24Gv !== null) {
+                                if (dowFech === 0) {
+                                    regFech.domingo_ln_pcs = r24Ln;
+                                    regFech.domingo_gv_pcs = r24Gv;
+                                } else {
+                                    regFech.realizado_dia_ln = r24Ln;
+                                    regFech.realizado_dia_gv = r24Gv;
+                                }
+                            }
+                        } else if (dowFech === 0) {
+                            regFech.domingo_pcs = r24Pcs;
+                            regFech.domingo_cxs = r24Cxs;
+                            if (r24Ln !== null && r24Gv !== null) {
+                                regFech.domingo_ln_pcs = r24Ln;
+                                regFech.domingo_gv_pcs = r24Gv;
+                            }
+                        } else if (dowFech === 1) {
+                            regFech.segunda_puro_pcs = r24Pcs;
+                            regFech.segunda_puro_cxs = r24Cxs;
+                            if (r24Ln !== null && r24Gv !== null) {
+                                regFech.segunda_puro_ln_pcs = r24Ln;
+                                regFech.segunda_puro_gv_pcs = r24Gv;
+                            }
+                        } else {
+                            regFech.realizado_dia = r24Pcs;
+                            regFech.realizado_dia_cxs = r24Cxs;
+                            if (r24Ln !== null && r24Gv !== null) {
+                                regFech.realizado_dia_ln = r24Ln;
+                                regFech.realizado_dia_gv = r24Gv;
+                            }
                         }
-                    } else {
-                        regFech.realizado_dia = r24Pcs;
-                        regFech.realizado_dia_cxs = r24Cxs;
-                        if (r24Ln !== null && r24Gv !== null) {
-                            regFech.realizado_dia_ln = r24Ln;
-                            regFech.realizado_dia_gv = r24Gv;
-                        }
+                        mapa[dtFechadoISO] = regFech;
                     }
-                    mapa[dtFechadoISO] = regFech;
                 }
 
                 const cardsAtend = foto.cards_atendimentos || {};
@@ -4296,7 +4468,6 @@
                             });
                         });
                         if (pcsTot > 0 || pcsConcl > 0) {
-                            // No dia em aberto, usa o Perfil de Concluído para definir a Capacidade e a Projeção
                             let perfilConclHoje = null;
                             if (cxConcl > 0 && pcsConcl > 0) perfilConclHoje = Math.round(pcsConcl / cxConcl);
                             else if (cxTot > 0 && pcsTot > 0) perfilConclHoje = Math.round(pcsTot / cxTot);
@@ -4316,7 +4487,6 @@
                 }
             }
 
-            // Preenche apenas lacunas não atualizadas no fim de semana (preservando 18/12 se já existir no histórico)
             Object.keys(FALLBACK_DIAS_CONHECIDOS_JS).forEach(dtFb => {
                 const valsFb = FALLBACK_DIAS_CONHECIDOS_JS[dtFb];
                 const regFb = mapa[dtFb] || { perfil: null, perfil_estimado: null, total_pecas: null, produzido: 0 };
@@ -4336,7 +4506,6 @@
                 mapa[dtFb] = regFb;
             });
 
-            // Garante continuidade diária de calendário sem buracos
             const chaves = Object.keys(mapa).sort();
             if (chaves.length > 1) {
                 let cur = parseISODateUTC(chaves[0]);
@@ -4350,7 +4519,6 @@
                 }
             }
 
-            // Consolida Dom + Seg, recalcula Perfil/Capacidade nos dias fechados e encadeia o Backlog
             const datasOrdenadas = Object.keys(mapa).sort();
             let backlogAnterior = 0;
 
@@ -4369,58 +4537,78 @@
                 let rdCxs = numOuNull(reg.realizado_dia_cxs);
                 let rdLn = numOuNull(reg.realizado_dia_ln);
                 let rdGv = numOuNull(reg.realizado_dia_gv);
+
+                const domSep = Boolean(reg.domingo_separado_22h);
                 const domPcs = numOuNull(reg.domingo_pcs);
-                const domCxs = numOuNull(reg.domingo_cxs);
+                const domHePcs = numOuNull(reg.domingo_he_pcs);
+                const domHeCxs = numOuNull(reg.domingo_he_cxs);
+                const domNotPcs = numOuNull(reg.domingo_noturno_pcs);
+
                 const segPcs = numOuNull(reg.segunda_puro_pcs);
                 const segCxs = numOuNull(reg.segunda_puro_cxs);
                 const segLn = numOuNull(reg.segunda_puro_ln_pcs);
                 const segGv = numOuNull(reg.segunda_puro_gv_pcs);
                 let domSomadoPcs = null;
+                let domSomadoApenas22h = false;
 
                 if (ehDom) {
-                    rdPcs = null;
-                    rdCxs = null;
-                    rdLn = null;
-                    rdGv = null;
-                    pf = null;
-                } else if (ehSeg && !(dt in HISTORICO_BACKLOG_SEED)) {
-                    if (segPcs && segPcs > 0) {
-                        const domISO = deslocarDiaISO(dt, -1);
-                        const antDom = (domISO && mapa[domISO]) ? mapa[domISO] : {};
-                        const dP = numOuNull(antDom.domingo_pcs) || 0;
-                        const dC = numOuNull(antDom.domingo_cxs) || 0;
-                        rdPcs = segPcs + dP;
-                        rdCxs = (segCxs || 0) + dC;
-                        if (dP > 0) domSomadoPcs = dP;
-                        const dLn = numOuNull(antDom.domingo_ln_pcs);
-                        const dGv = numOuNull(antDom.domingo_gv_pcs);
-                        if (segLn !== null && segGv !== null && (dP === 0 || (dLn !== null && dGv !== null))) {
-                            rdLn = segLn + (dLn || 0);
-                            rdGv = segGv + (dGv || 0);
-                        }
-                    } else if (!rdPcs) {
+                    if (domSep && domHePcs && domHePcs > 0) {
+                        rdPcs = domHePcs;
+                        rdCxs = domHeCxs;
+                        rdLn = numOuNull(reg.domingo_he_ln_pcs);
+                        rdGv = numOuNull(reg.domingo_he_gv_pcs);
+                        pf = (domHeCxs && domHeCxs > 0) ? Math.round(domHePcs / domHeCxs) : null;
+                    } else {
                         rdPcs = null;
                         rdCxs = null;
                         rdLn = null;
                         rdGv = null;
+                        pf = null;
                     }
-                } else if (ehSeg && (dt in HISTORICO_BACKLOG_SEED) && segPcs) {
+                } else if (ehSeg) {
                     const domISO = deslocarDiaISO(dt, -1);
                     const antDom = (domISO && mapa[domISO]) ? mapa[domISO] : {};
-                    if (numOuNull(antDom.domingo_pcs)) domSomadoPcs = numOuNull(antDom.domingo_pcs);
+                    const antDomSep = Boolean(antDom.domingo_separado_22h);
+
+                    if (antDomSep || !(dt in HISTORICO_BACKLOG_SEED)) {
+                        if (segPcs && segPcs > 0) {
+                            const dP = antDomSep ? (numOuNull(antDom.domingo_noturno_pcs) || 0) : (numOuNull(antDom.domingo_pcs) || 0);
+                            const dC = antDomSep ? (numOuNull(antDom.domingo_noturno_cxs) || 0) : (numOuNull(antDom.domingo_cxs) || 0);
+                            const dLn = antDomSep ? numOuNull(antDom.domingo_noturno_ln_pcs) : numOuNull(antDom.domingo_ln_pcs);
+                            const dGv = antDomSep ? numOuNull(antDom.domingo_noturno_gv_pcs) : numOuNull(antDom.domingo_gv_pcs);
+                            rdPcs = segPcs + dP;
+                            rdCxs = (segCxs || 0) + dC;
+                            if (dP > 0) {
+                                domSomadoPcs = dP;
+                                domSomadoApenas22h = antDomSep;
+                            }
+                            if (segLn !== null && segGv !== null && (dP === 0 || (dLn !== null && dGv !== null))) {
+                                rdLn = segLn + (dLn || 0);
+                                rdGv = segGv + (dGv || 0);
+                            } else {
+                                rdLn = null;
+                                rdGv = null;
+                            }
+                        } else if (!rdPcs || antDomSep) {
+                            rdPcs = null;
+                            rdCxs = null;
+                            rdLn = null;
+                            rdGv = null;
+                        }
+                    } else if (segPcs && numOuNull(antDom.domingo_pcs)) {
+                        domSomadoPcs = numOuNull(antDom.domingo_pcs);
+                    }
                 }
 
-                // Dia fechado com Realizado 24h atualiza para o Perfil Real finalizado; dia aberto mantém Perfil Concluído
                 const temRealizadoFechado = Boolean(!ehDom && rdPcs && rdPcs > 0);
                 if (temRealizadoFechado && rdCxs && rdCxs > 0) {
                     pf = Math.round(rdPcs / rdCxs);
-                } else if (ehDom) {
-                    pf = null;
-                } else if (pf === null) {
+                } else if (!ehDom && pf === null) {
                     pf = pfEst;
                 }
 
-                const cap = calcularCapacidadeSemVP(pf);
+                const fatorCap = ehDom ? 0 : obterFatorCapacidade5x2(dt);
+                const cap = ehDom ? null : calcularCapacidadeSemVP(pf, dt);
                 const usaTotalSeedDom = (ehDom && (dt in HISTORICO_BACKLOG_SEED) && reg.total_pecas !== null && reg.total_pecas !== undefined);
                 const backlog = (temTotal || usaTotalSeedDom)
                     ? -1 * (Number(reg.total_pecas) - prod)
@@ -4430,11 +4618,14 @@
                 return {
                     data: dt,
                     ehDomingo: ehDom,
+                    domingo_separado_22h: domSep,
+                    domingo_noturno_pcs: domNotPcs,
                     perfil: pf,
                     perfil_estimado: pfEst,
                     temRealizadoFechado: temRealizadoFechado,
                     total_pecas: (temTotal || usaTotalSeedDom) ? Number(reg.total_pecas) : null,
                     capacidade: cap,
+                    fator_capacidade: fatorCap,
                     produzido: prod,
                     realizado_dia: rdPcs,
                     realizado_dia_cxs: rdCxs,
@@ -4443,6 +4634,7 @@
                     domingo_pcs: domPcs,
                     segunda_puro_pcs: segPcs,
                     dom_somado_pcs: domSomadoPcs,
+                    dom_somado_apenas_22h: domSomadoApenas22h,
                     backlog: backlog
                 };
             });
@@ -4806,9 +4998,12 @@
                         : `Ref: ${dtFmt}`;
                 }
 
-                // Card 2: Capacidade do Perfil -> Perfil Base: X
+                // Card 2: Capacidade do Perfil -> Perfil Base: X (mostra % quando escala < 100%, ex.: Seg 70% e Sáb 60%)
                 setTextoSeguro('bl-card-capacidade', refCardOp.capacidade !== null ? formatarNumeroInteiro(refCardOp.capacidade) : 'N/D');
-                setTextoSeguro('bl-sub-capacidade', refCardOp.perfil ? `Perfil Base: ${refCardOp.perfil}` : 'Perfil Base: --');
+                const sufixoEscalaCard = (refCardOp.fator_capacidade && refCardOp.fator_capacidade < 1)
+                    ? ` • ${Math.round(refCardOp.fator_capacidade * 100)}%`
+                    : '';
+                setTextoSeguro('bl-sub-capacidade', refCardOp.perfil ? `Perfil Base: ${refCardOp.perfil}${sufixoEscalaCard}` : 'Perfil Base: --');
 
                 // Card 3: Concluído da Demanda -> apenas % em relação ao total
                 setTextoSeguro('bl-card-produzido', formatarNumeroInteiro(refCardOp.produzido));
@@ -4878,7 +5073,7 @@
                     const valorNegativo = -Math.abs(statusAtraso.pecasAtraso);
                     const pendenteAbs = Math.abs(Number(ult.backlog || 0));
                     const pctDoPendente = pendenteAbs > 0
-                        ? `${Math.min(100, (statusAtraso.pecasAtraso / pendenteAbs) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da demanda pendente`
+                        ? `${Math.min(100, (statusAtraso.pecasAtraso / pendenteAbs) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% do pendente`
                         : statusAtraso.texto;
                     const tooltipDetalhado = statusAtraso.itensAtraso
                         .map(it => `${it.label}: ${formatarNumeroInteiro(it.pcs)} pçs (${formatarNumeroInteiro(it.cxs)} cxs)`)
@@ -4899,7 +5094,7 @@
                     if (elIconEfetivo) elIconEfetivo.textContent = 'warning';
                 } else {
                     setTextoSeguro('bl-card-atraso-pecas', '0');
-                    setTextoSeguro('bl-sub-atraso-pecas', '0% da demanda pendente');
+                    setTextoSeguro('bl-sub-atraso-pecas', '0% do pendente');
                     if (elValEfetivo) elValEfetivo.style.color = '#34d399';
                     if (elSubEfetivo) {
                         elSubEfetivo.style.color = '#6ee7b7';
@@ -5004,6 +5199,66 @@
                 if (d.zerouNesteDia) zerouCapIndices[dadosMes.length + idxP] = true;
             });
 
+            let ultIndiceCap = -1;
+            for (let i = dadosMes.length - 1; i >= 0; i--) {
+                if (dadosMes[i].capacidade !== null && dadosMes[i].capacidade > 0) {
+                    ultIndiceCap = i;
+                    break;
+                }
+            }
+
+            const criarGradienteBarraPositiva = context => {
+                const fallback = 'rgba(2, 155, 198, 0.72)';
+                const chart = context && context.chart;
+                if (!chart || !chart.chartArea || !chart.scales || !chart.scales.y) return fallback;
+                const raw = Number(context.raw);
+                if (!raw || !isFinite(raw) || raw <= 0) return fallback;
+                const yZero = chart.scales.y.getPixelForValue(0);
+                const yTop = chart.scales.y.getPixelForValue(raw);
+                if (!isFinite(yZero) || !isFinite(yTop) || Math.abs(yZero - yTop) < 1) return fallback;
+                const grad = chart.ctx.createLinearGradient(0, yTop, 0, yZero);
+                grad.addColorStop(0, 'rgba(0, 218, 255, 0.92)');
+                grad.addColorStop(0.52, 'rgba(2, 148, 208, 0.58)');
+                grad.addColorStop(1, 'rgba(2, 102, 160, 0.18)');
+                return grad;
+            };
+
+            const criarGradienteBarraNegativa = context => {
+                const isProj = (context.dataIndex >= qtdHistoricoGraficoBacklog);
+                const fallback = isProj ? 'rgba(246, 185, 59, 0.36)' : 'rgba(235, 64, 82, 0.76)';
+                const chart = context && context.chart;
+                if (!chart || !chart.chartArea || !chart.scales || !chart.scales.y) return fallback;
+                const raw = Number(context.raw);
+                if (!raw || !isFinite(raw) || raw >= 0) return fallback;
+                const yZero = chart.scales.y.getPixelForValue(0);
+                const yBot = chart.scales.y.getPixelForValue(raw);
+                if (!isFinite(yZero) || !isFinite(yBot) || Math.abs(yBot - yZero) < 1) return fallback;
+                const grad = chart.ctx.createLinearGradient(0, yZero, 0, yBot);
+                if (isProj) {
+                    grad.addColorStop(0, 'rgba(246, 185, 59, 0.10)');
+                    grad.addColorStop(0.55, 'rgba(246, 185, 59, 0.28)');
+                    grad.addColorStop(1, 'rgba(251, 191, 36, 0.52)');
+                } else {
+                    grad.addColorStop(0, 'rgba(190, 36, 58, 0.20)');
+                    grad.addColorStop(0.48, 'rgba(225, 54, 72, 0.64)');
+                    grad.addColorStop(1, 'rgba(244, 68, 86, 0.92)');
+                }
+                return grad;
+            };
+
+            const criarGradienteAreaRealizado = context => {
+                const fallback = 'rgba(16, 185, 129, 0.12)';
+                const chart = context && context.chart;
+                if (!chart || !chart.chartArea || !chart.scales || !chart.scales.y) return fallback;
+                const yZero = chart.scales.y.getPixelForValue(0);
+                const yTopoReal = chart.scales.y.getPixelForValue(1150000);
+                if (!isFinite(yZero) || !isFinite(yTopoReal) || Math.abs(yZero - yTopoReal) < 1) return fallback;
+                const grad = chart.ctx.createLinearGradient(0, yTopoReal, 0, yZero);
+                grad.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+                grad.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
+                return grad;
+            };
+
             chartBacklogDemanda = new Chart(elCanvas.getContext('2d'), {
                 type: 'bar',
                 data: {
@@ -5013,60 +5268,76 @@
                             type: 'line',
                             label: 'Realizado do Dia',
                             data: [...dadosMes.map(r => r.realizado_dia), ...diasProj.map(() => null)],
-                            borderColor: 'rgba(0, 176, 155, 0.85)',
-                            backgroundColor: 'rgba(0, 176, 155, 0.22)',
-                            borderWidth: 2,
-                            pointRadius: 2.5,
-                            pointHoverRadius: 5,
-                            pointBackgroundColor: '#34d399',
+                            borderColor: '#10b981',
+                            backgroundColor: criarGradienteAreaRealizado,
+                            borderWidth: 2.4,
+                            pointRadius: 3.6,
+                            pointHoverRadius: 6,
+                            pointHitRadius: 14,
+                            pointBackgroundColor: '#0b1326',
+                            pointBorderColor: '#34d399',
+                            pointBorderWidth: 2.2,
+                            pointHoverBackgroundColor: '#34d399',
+                            pointHoverBorderColor: '#ffffff',
+                            pointHoverBorderWidth: 2,
                             fill: 'origin',
-                            tension: 0.28,
+                            tension: 0.34,
                             spanGaps: true,
-                            order: 4
+                            order: 1
                         },
                         {
                             type: 'bar',
                             label: 'Demanda Total (Peças)',
                             data: [...dadosMes.map(r => r.total_pecas), ...diasProj.map(() => null)],
-                            backgroundColor: 'rgba(2, 155, 198, 0.84)',
-                            borderColor: 'rgba(0, 210, 255, 1)',
-                            borderWidth: 1,
-                            borderRadius: 4,
-                            categoryPercentage: 0.78,
-                            barPercentage: 0.88,
-                            order: 2
+                            grouped: false,
+                            backgroundColor: criarGradienteBarraPositiva,
+                            borderColor: 'rgba(56, 224, 255, 0.95)',
+                            borderWidth: 1.2,
+                            borderRadius: 7,
+                            borderSkipped: 'start',
+                            categoryPercentage: 0.48,
+                            barPercentage: 0.86,
+                            maxBarThickness: 44,
+                            order: 3
                         },
                         {
                             type: 'bar',
                             label: 'Pendente Total',
                             data: [...dadosMes.map(r => r.backlog), ...diasProj.map(d => d.backlog)],
                             zerouCapIndices: zerouCapIndices,
-                            backgroundColor: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog)
-                                ? 'rgba(246, 185, 59, 0.38)'
-                                : 'rgba(195, 55, 55, 0.86)',
+                            grouped: false,
+                            backgroundColor: criarGradienteBarraNegativa,
                             borderColor: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog)
-                                ? 'rgba(246, 185, 59, 0.95)'
-                                : 'rgba(230, 67, 67, 1)',
-                            borderWidth: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog) ? 1.5 : 1,
-                            borderRadius: 4,
-                            categoryPercentage: 0.78,
-                            barPercentage: 0.88,
-                            order: 2
+                                ? 'rgba(251, 191, 36, 0.92)'
+                                : 'rgba(251, 113, 133, 0.95)',
+                            borderWidth: ctx => (ctx.dataIndex >= qtdHistoricoGraficoBacklog) ? 1.4 : 1.2,
+                            borderRadius: 7,
+                            borderSkipped: 'start',
+                            categoryPercentage: 0.48,
+                            barPercentage: 0.86,
+                            maxBarThickness: 44,
+                            order: 3
                         },
                         {
                             type: 'line',
                             label: 'Capacidade do Perfil',
                             data: [...dadosMes.map(r => r.capacidade), ...diasProj.map(() => null)],
-                            borderColor: 'rgba(246, 185, 59, 0.9)',
-                            backgroundColor: '#f6b93b',
-                            borderWidth: 1.8,
-                            borderDash: [6, 4],
-                            pointRadius: 2,
+                            borderColor: 'rgba(251, 191, 36, 0.90)',
+                            backgroundColor: '#fbbf24',
+                            borderWidth: 1.6,
+                            borderDash: [5, 5],
+                            pointRadius: ctx => (ctx.dataIndex === ultIndiceCap) ? 3.2 : 0,
                             pointHoverRadius: 5,
+                            pointHitRadius: 14,
+                            pointBackgroundColor: '#0b1326',
+                            pointBorderColor: '#fbbf24',
+                            pointBorderWidth: 2,
+                            pointHoverBackgroundColor: '#fbbf24',
+                            pointHoverBorderColor: '#ffffff',
                             spanGaps: true,
                             fill: false,
                             tension: 0.2,
-                            order: 3
+                            order: 2
                         }
                     ]
                 },
@@ -5074,29 +5345,56 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
-                    layout: { padding: { top: 22, bottom: 4 } },
+                    layout: { padding: { top: 24, bottom: 6 } },
                     plugins: {
                         legend: { display: false },
                         tooltip: {
+                            backgroundColor: 'rgba(9, 15, 30, 0.95)',
+                            borderColor: 'rgba(0, 210, 255, 0.30)',
+                            borderWidth: 1,
+                            cornerRadius: 10,
+                            padding: 11,
+                            boxPadding: 5,
+                            titleColor: '#ffffff',
+                            bodyColor: '#e2e8f0',
+                            itemSort: (a, b) => [1, 2, 3, 0].indexOf(a.datasetIndex) - [1, 2, 3, 0].indexOf(b.datasetIndex),
                             callbacks: {
+                                labelColor: ctx => {
+                                    const isProj = (ctx.dataIndex >= dadosMes.length);
+                                    if (ctx.datasetIndex === 1) return { borderColor: '#38e0ff', backgroundColor: 'rgba(0, 210, 255, 0.9)', borderWidth: 1, borderRadius: 3 };
+                                    if (ctx.datasetIndex === 2) return isProj
+                                        ? { borderColor: '#fbbf24', backgroundColor: 'rgba(246, 185, 59, 0.78)', borderWidth: 1, borderRadius: 3 }
+                                        : { borderColor: '#fb7185', backgroundColor: 'rgba(244, 68, 86, 0.9)', borderWidth: 1, borderRadius: 3 };
+                                    if (ctx.datasetIndex === 3) return { borderColor: '#fbbf24', backgroundColor: '#fbbf24', borderWidth: 1, borderRadius: 3 };
+                                    return { borderColor: '#34d399', backgroundColor: 'rgba(16, 185, 129, 0.9)', borderWidth: 1, borderRadius: 3 };
+                                },
                                 title: items => {
                                     if (!items.length) return '';
                                     const idx = items[0].dataIndex;
                                     if (idx < dadosMes.length) {
                                         const reg = dadosMes[idx];
                                         if (reg && reg.ehDomingo) {
+                                            if (reg.domingo_separado_22h) {
+                                                const pfHe = reg.perfil ? ` • Perfil HE: ${reg.perfil}` : '';
+                                                const notTxt = (reg.domingo_noturno_pcs && reg.domingo_noturno_pcs > 0)
+                                                    ? ` • ≥22h → Seg: ${formatarNumeroInteiro(reg.domingo_noturno_pcs)} pçs`
+                                                    : '';
+                                                return `Dia ${items[0].label}${pfHe}${notTxt}`;
+                                            }
                                             const extraDom = reg.domingo_pcs ? ` • HE Dom: ${formatarNumeroInteiro(reg.domingo_pcs)} pçs (soma na Seg)` : '';
                                             return `Dia ${items[0].label}${extraDom}`;
                                         }
                                         const tipoPf = (reg && reg.temRealizadoFechado) ? 'Perfil Real 24h' : 'Perfil Concluído (aberto)';
-                                        return `Dia ${items[0].label} • ${tipoPf}: ${reg && reg.perfil ? reg.perfil : 'N/D'}`;
+                                        const escTxt = (reg && reg.fator_capacidade && reg.fator_capacidade < 1)
+                                            ? ` • Escala ${Math.round(reg.fator_capacidade * 100)}%`
+                                            : '';
+                                        return `Dia ${items[0].label} • ${tipoPf}: ${reg && reg.perfil ? reg.perfil : 'N/D'}${escTxt}`;
                                     }
                                     const dProj = diasProj[idx - dadosMes.length];
                                     if (!dProj) return items[0].label;
-                                    const txtPerfProj = proj.perfilBase ? ` (Perfil Concluído ${proj.perfilBase})` : '';
                                     const infoRitmo = dProj.ehDomingo
-                                        ? 'Domingo s/ expedição'
-                                        : `Capacidade${txtPerfProj}: ${formatarNumeroInteiro(proj.ritmoBase)} pçs/dia`;
+                                        ? 'Domingo s/ abertura'
+                                        : `Queima ${dProj.infoOpCurta}: ${formatarNumeroInteiro(dProj.capDia)} pçs`;
                                     return `PREDIÇÃO • ${dProj.dataCurta} (${dProj.diaCurto}) • ${infoRitmo}`;
                                 },
                                 label: ctx => {
@@ -5104,13 +5402,24 @@
                                     const isProj = (ctx.dataIndex >= dadosMes.length);
                                     if (!isProj && ctx.datasetIndex === 0) {
                                         const reg = dadosMes[ctx.dataIndex];
+                                        if (reg && reg.ehDomingo) {
+                                            return `Realizado do Dia: ${Number(ctx.raw).toLocaleString('pt-BR')} peças • HE (<22h)`;
+                                        }
+                                        const lblDom = (reg && reg.dom_somado_apenas_22h) ? 'Dom ≥22h' : 'Dom';
                                         const extraDom = (reg && reg.dom_somado_pcs && reg.segunda_puro_pcs)
-                                            ? ` (Dom: ${formatarNumeroInteiro(reg.dom_somado_pcs)} + Seg: ${formatarNumeroInteiro(reg.segunda_puro_pcs)})`
+                                            ? ` (${lblDom}: ${formatarNumeroInteiro(reg.dom_somado_pcs)} + Seg: ${formatarNumeroInteiro(reg.segunda_puro_pcs)})`
                                             : '';
                                         const pctCap = (reg && reg.capacidade && reg.capacidade > 0)
                                             ? ` • ${((Number(ctx.raw) / reg.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da cap.`
                                             : '';
                                         return `Realizado do Dia: ${Number(ctx.raw).toLocaleString('pt-BR')} peças${extraDom}${pctCap}`;
+                                    }
+                                    if (!isProj && ctx.datasetIndex === 3) {
+                                        const reg = dadosMes[ctx.dataIndex];
+                                        const escSuf = (reg && reg.fator_capacidade && reg.fator_capacidade < 1)
+                                            ? ` (${Math.round(reg.fator_capacidade * 100)}%)`
+                                            : '';
+                                        return `Capacidade do Perfil: ${Number(ctx.raw).toLocaleString('pt-BR')} peças${escSuf}`;
                                     }
                                     const nomeSerie = (isProj && ctx.datasetIndex === 2) ? 'Backlog Projetado' : ctx.dataset.label;
                                     const sufixoZero = (isProj && ctx.raw === 0) ? ' (ZERADO!)' : '';
@@ -5122,26 +5431,30 @@
                     scales: {
                         x: {
                             grid: { display: false },
+                            border: { display: false },
                             ticks: {
                                 color: ctx => (ctx.index >= qtdHistoricoGraficoBacklog) ? '#fcd34d' : '#cbd5e1',
-                                font: { size: 10.5, weight: 'bold' }
+                                font: { size: 10.5, weight: 'bold' },
+                                padding: 6
                             }
                         },
                         y: {
-                            grace: '12%',
+                            grace: '18%',
+                            border: { display: false },
                             grid: {
-                                color: ctx => (ctx.tick && ctx.tick.value === 0) ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.06)',
+                                color: ctx => (ctx.tick && ctx.tick.value === 0) ? 'rgba(226, 232, 240, 0.32)' : 'rgba(148, 163, 184, 0.07)',
                                 lineWidth: ctx => (ctx.tick && ctx.tick.value === 0) ? 1.5 : 1
                             },
                             ticks: {
-                                color: '#a0aab5',
+                                color: '#94a3b8',
                                 font: { size: 10 },
+                                padding: 6,
                                 callback: v => formatarEixoMilhoes(v)
                             }
                         }
                     }
                 },
-                plugins: [backlogBarLabelsPlugin]
+                plugins: [backlogProjectionZonePlugin, backlogBarLabelsPlugin]
             });
 
             renderizarLegendaFixaBacklog(legendBar, chartBacklogDemanda, exibirProjNoGrafico);
