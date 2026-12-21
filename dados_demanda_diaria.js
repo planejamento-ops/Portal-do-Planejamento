@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "3.0",
-  "atualizado_em": "21/12/2026 06:29",
+  "atualizado_em": "21/12/2026 08:32",
   "fotografia_dia": {
     "data_referencia": "20/12/2026 (23:59:59)",
     "realizado_24h_pcs": 173649,
