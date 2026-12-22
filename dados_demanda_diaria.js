@@ -1,10 +1,10 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "4.2",
-  "atualizado_em": "22/12/2026 04:14",
+  "atualizado_em": "22/12/2026 06:27",
   "fotografia_dia": {
     "data_referencia": "21/12/2026 (23:59:59)",
     "realizado_24h_pcs": 412280,
-    "realizado_24h_cxs": 9800,
+    "realizado_24h_cxs": 9808,
     "realizado_24h_ln_pcs": 202967,
     "realizado_24h_gv_pcs": 209313,
     "cards_atendimentos": {
@@ -53,8 +53,8 @@ window.dadosDemandaDiaria = {
           "total_tu_gv_cx": 19011,
           "total_tu_fr_pcs": 822652,
           "total_tu_gv_pcs": 860594,
-          "finalizadas_fr_cx": 14805,
-          "pendentes_fr_cx": 2565,
+          "finalizadas_fr_cx": 14813,
+          "pendentes_fr_cx": 2557,
           "finalizadas_gv_cx": 15509,
           "pendentes_gv_cx": 3502,
           "finalizadas_fr_pcs": 503278,
@@ -65,7 +65,7 @@ window.dadosDemandaDiaria = {
           "is_parcial": false,
           "em_atraso": true,
           "atraso_pcs": 698316,
-          "atraso_cxs": 6067,
+          "atraso_cxs": 6059,
           "motivo_atraso": "SPI: onda de 15/12 entrou no Controle de TU em 18/12 (+3d úteis)",
           "data_onda": "2026-12-18",
           "data_entrada_tu": "2026-12-18",
@@ -140,8 +140,8 @@ window.dadosDemandaDiaria = {
       }
     }
   },
-  "etapa_meia_noite": "04H",
-  "congelado_definitivo": false,
+  "etapa_meia_noite": "FINAL",
+  "congelado_definitivo": true,
   "historico_backlog": [
     {
       "schema_v": 3,
@@ -1052,14 +1052,14 @@ window.dadosDemandaDiaria = {
       "fator_capacidade": 0.7,
       "produzido": 987506,
       "realizado_dia": 432921,
-      "realizado_dia_cxs": 10441,
+      "realizado_dia_cxs": 10449,
       "realizado_dia_ln": 212741,
       "realizado_dia_gv": 220180,
       "backlog": -1532985,
       "backlog_atraso": -1515546,
       "pendente_prazo": -17439,
       "segunda_puro_pcs": 412280,
-      "segunda_puro_cxs": 9800,
+      "segunda_puro_cxs": 9808,
       "segunda_puro_ln_pcs": 202967,
       "segunda_puro_gv_pcs": 209313
     },
