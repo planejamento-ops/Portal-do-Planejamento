@@ -1,9 +1,9 @@
 window.dadosFechamento = {
-  "atualizado_em": "22/12/2026 03:01",
-  "progresso_geral_pct": 88,
-  "total_cxs_geral": 37322,
+  "atualizado_em": "22/12/2026 03:35",
+  "progresso_geral_pct": 78,
+  "total_cxs_geral": 42260,
   "total_loaded_cxs_geral": 32969,
-  "total_pending_cxs_geral": 4353,
+  "total_pending_cxs_geral": 9291,
   "cards_atendimentos": {
     "CARTEIRA": {
       "SPI": {
@@ -17,6 +17,18 @@ window.dadosFechamento = {
         "pendentes_fr_cx": 1764,
         "pct": 88,
         "status_atend": "EM ANDAMENTO"
+      },
+      "MGI": {
+        "total_cxs": 4938,
+        "loaded_cxs": 0,
+        "rampa_cxs": 0,
+        "pending_cxs": 4938,
+        "finalizadas_gv_cx": 0,
+        "finalizadas_fr_cx": 0,
+        "pendentes_gv_cx": 2336,
+        "pendentes_fr_cx": 2602,
+        "pct": 0,
+        "status_atend": "PENDENTE"
       }
     },
     "VAREJO": {
@@ -164,6 +176,58 @@ window.dadosFechamento = {
       "caixas_processadas": 347,
       "pct": 20,
       "status": "EM RAMPA"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 01 Lona",
+      "tu": "610000014096",
+      "total_caixas": 534,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 534,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 02",
+      "tu": "610000014097",
+      "total_caixas": 1872,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1872,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 01",
+      "tu": "610000014122",
+      "total_caixas": 579,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 579,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
+    },
+    {
+      "uf": "MGI",
+      "atendimento": "CARTEIRA",
+      "carreta": "Carreta 03",
+      "tu": "610000014123",
+      "total_caixas": 1953,
+      "caixas_carregadas": 0,
+      "caixas_rampa": 0,
+      "caixas_pendentes_sap": 1953,
+      "caixas_processadas": 0,
+      "pct": 0,
+      "status": "PENDENTE"
     }
   ]
 };
