@@ -660,6 +660,1220 @@
             .rodape p { font-size: 0.64rem; line-height: 1.35; }
             .modal-container { width: 96%; height: 90vh; }
         }
+
+        /* ========================================== */
+        /* ABA ONE PAGE (DESIGN UNIFICADO & SEMÂNTICO) */
+        /* ========================================== */
+        .btn-tab.btn-tab-onepage {
+            border-color: rgba(56, 189, 248, 0.48);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(45, 212, 191, 0.10) 55%, rgba(15, 23, 42, 0.65) 100%);
+            color: #e0f2fe;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+        .btn-tab.btn-tab-onepage .material-symbols-outlined {
+            color: #38bdf8;
+            opacity: 1;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+        }
+        .btn-tab.btn-tab-onepage:hover {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.24) 0%, rgba(45, 212, 191, 0.16) 60%, rgba(30, 41, 59, 0.85) 100%);
+            border-color: #7dd3fc;
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(56, 189, 248, 0.2);
+        }
+        .btn-tab.btn-tab-onepage.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.26) 0%, rgba(45, 212, 191, 0.18) 55%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1px solid #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.24);
+        }
+
+        /* Remove a "caixa em volta de caixas" apenas quando o One Page está ativo */
+        .tu-dashboard-container:has(#tab-onepage.active) {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            padding: 2px 0 6px;
+        }
+
+        #tab-onepage {
+            gap: 20px;
+        }
+
+        /* Barra Superior Limpa do One Page */
+        .op-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 12px 20px;
+            border-radius: 15px;
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.56) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+        }
+        .op-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .op-topbar-left h2 {
+            font-size: 1.08rem;
+            color: #f8fafc;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.1px;
+        }
+        .op-topbar-left h2 .material-symbols-outlined {
+            color: #38bdf8;
+            font-size: 22px;
+        }
+        .op-flow-steps {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #94a3b8;
+            padding-left: 14px;
+            border-left: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .op-flow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .op-sync-pill {
+            font-size: 0.68rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .op-sync-pill .material-symbols-outlined { font-size: 14px; }
+        .op-pill-foto {
+            background: rgba(148, 163, 184, 0.10);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+        .op-pill-foto .material-symbols-outlined { color: #7dd3fc; }
+        .op-pill-live {
+            background: rgba(16, 185, 129, 0.10);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.26);
+        }
+        .op-btn-tv {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #e2e8f0;
+            font-weight: 700;
+            padding: 5px 13px;
+        }
+        .op-btn-tv:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: rgba(56, 189, 248, 0.48);
+            color: #ffffff;
+        }
+        .op-btn-tv.active {
+            background: rgba(246, 185, 59, 0.16);
+            border-color: rgba(251, 191, 36, 0.55);
+            color: #fde68a;
+        }
+
+        /* ========================================================= */
+        /* OS 3 GRANDES PAINÉIS UNIFICADOS (DEGRADÊ SUAVE POR ETAPA) */
+        /* ========================================================= */
+        .op-grand-card {
+            border-radius: 18px;
+            padding: 22px 26px;
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Etapa 01: Degradê Oceano / Ciano Suave (Recebimento & Capacidade) */
+        .op-stage-1 {
+            background:
+                radial-gradient(900px 260px at 12% 0%, rgba(56, 189, 248, 0.10), transparent 70%),
+                linear-gradient(180deg, rgba(15, 26, 48, 0.84) 0%, rgba(10, 17, 34, 0.88) 100%);
+            border-top: 1px solid rgba(56, 189, 248, 0.38);
+        }
+        /* Etapa 02: Degradê Índigo / Slate Calmo (Processamento, Escala & Piso) */
+        .op-stage-2 {
+            background:
+                radial-gradient(900px 240px at 50% 0%, rgba(99, 102, 241, 0.09), transparent 72%),
+                linear-gradient(180deg, rgba(15, 25, 46, 0.82) 0%, rgba(10, 17, 33, 0.88) 100%);
+            border-top: 1px solid rgba(129, 140, 248, 0.34);
+        }
+        /* Bloco Intermediário (02B): Capacidade Líquida por Setor (Disponível vs. Alocado) */
+        .op-stage-setores {
+            background:
+                radial-gradient(900px 220px at 50% 0%, rgba(56, 189, 248, 0.08), transparent 72%),
+                linear-gradient(180deg, rgba(14, 24, 44, 0.82) 0%, rgba(9, 16, 32, 0.88) 100%);
+            border-top: 1px solid rgba(56, 189, 248, 0.30);
+            padding: 18px 26px;
+            gap: 14px;
+        }
+        .op-stage-setores .op-step-num {
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .op-setores-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 268px;
+            gap: 0;
+            align-items: stretch;
+        }
+        .op-setores-left {
+            padding-right: 22px;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            min-width: 0;
+        }
+        .op-setores-chart-wrap {
+            position: relative;
+            height: 218px;
+            width: 100%;
+            min-height: 0;
+        }
+        .op-setores-cards {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 9px;
+            min-width: 0;
+        }
+        .op-setor-mini-card {
+            flex: 1;
+            padding: 10px 13px;
+            border-radius: 11px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            min-width: 0;
+        }
+        .op-setor-mini-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(56, 189, 248, 0.34);
+        }
+        .op-setor-mini-lbl {
+            font-size: 0.59rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-setor-mini-val {
+            font-size: 1.24rem;
+            font-weight: 800;
+            color: #f8fafc;
+            letter-spacing: -0.3px;
+            font-feature-settings: 'tnum' on;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-setor-mini-val.is-motivo {
+            font-size: 0.92rem;
+            letter-spacing: -0.15px;
+            color: #e9d5ff;
+        }
+        .op-setor-mini-sub {
+            font-size: 0.63rem;
+            color: #64748b;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-setores-subnote {
+            font-size: 0.67rem;
+            color: #64748b;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        body.modo-tv-ativo .op-stage-setores {
+            padding: 12px 22px !important;
+            gap: 10px !important;
+        }
+        body.modo-tv-ativo .op-setores-chart-wrap {
+            height: 176px !important;
+        }
+        body.modo-tv-ativo .op-setor-mini-val {
+            font-size: 1.08rem !important;
+        }
+        @media (max-width: 1024px) {
+            .op-setores-split {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 14px;
+            }
+            .op-setores-left {
+                padding-right: 0;
+                padding-bottom: 14px;
+                border-right: none;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            }
+            .op-setores-cards {
+                padding-left: 0;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 9px;
+            }
+        }
+        @media (max-width: 768px) {
+            .op-stage-setores { padding: 14px 13px !important; gap: 12px !important; }
+            .op-setores-chart-wrap { height: 185px !important; }
+            .op-setores-cards {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 8px;
+            }
+        }
+
+        /* Etapa 03: Degradê Verde-Água / Teal Suave (Fluxo & Expedição Ao Vivo) */
+        .op-stage-3 {
+            background:
+                radial-gradient(900px 260px at 88% 0%, rgba(45, 212, 191, 0.09), transparent 72%),
+                linear-gradient(180deg, rgba(14, 25, 45, 0.84) 0%, rgba(9, 16, 32, 0.90) 100%);
+            border-top: 1px solid rgba(45, 212, 191, 0.34);
+        }
+
+        /* Cabeçalho de Etapa dentro de cada Grande Card */
+        .op-stage-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .op-stage-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .op-step-num {
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .op-stage-1 .op-step-num { color: #7dd3fc; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); }
+        .op-stage-2 .op-step-num { color: #c7d2fe; background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.25); }
+        .op-stage-3 .op-step-num { color: #99f6e4; background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.25); }
+
+        .op-stage-heading {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            letter-spacing: 0.2px;
+            margin: 0;
+        }
+        .op-proj-callout {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #fde68a;
+            background: rgba(245, 158, 11, 0.11);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            padding: 2.5px 10px;
+            border-radius: 999px;
+        }
+        .op-proj-callout:empty { display: none; }
+
+        .op-hairline-h {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(148, 163, 184, 0.04) 0%, rgba(148, 163, 184, 0.16) 50%, rgba(148, 163, 184, 0.04) 100%);
+        }
+
+        .op-link-chip {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            padding: 4px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .op-link-chip:hover {
+            background: rgba(56, 189, 248, 0.14);
+            color: #f8fafc;
+            border-color: rgba(56, 189, 248, 0.42);
+        }
+
+        /* ========================================================= */
+        /* ETAPA 01: FAIXA UNIFICADA DE 5 KPIs + GRÁFICO INTEGRADO   */
+        /* ========================================================= */
+        .op-kpi-ribbon {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0;
+            align-items: stretch;
+        }
+        .op-kpi-item {
+            padding: 6px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 5px;
+            cursor: pointer;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+            transition: background 0.2s ease;
+            min-width: 0;
+        }
+        .op-kpi-item:first-child { padding-left: 4px; }
+        .op-kpi-item:last-child { border-right: none; padding-right: 4px; }
+        .op-kpi-item:hover {
+            background: rgba(255, 255, 255, 0.025);
+            border-radius: 10px;
+        }
+        .op-kpi-item.is-overdue {
+            background: radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.11), transparent 72%);
+            border-radius: 10px;
+            padding-left: 18px;
+            padding-right: 12px;
+        }
+        .op-kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .op-kpi-lbl {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.55px;
+            color: #94a3b8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-kpi-meta {
+            font-size: 0.57rem;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .op-kpi-meta.meta-alert {
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(251, 113, 133, 0.3);
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .op-kpi-meta.meta-ok {
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .op-kpi-val {
+            font-size: 1.52rem;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.12;
+            letter-spacing: -0.4px;
+            font-feature-settings: 'tnum' on;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-kpi-sub {
+            font-size: 0.70rem;
+            color: #94a3b8;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-slim-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(148, 163, 184, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 2px 0 1px;
+        }
+        .op-slim-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.6s ease;
+        }
+
+        .op-backlog-chart-wrap {
+            position: relative;
+            height: 205px;
+            width: 100%;
+            min-height: 0;
+        }
+        .op-mini-legend {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .op-mini-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+
+        /* ========================================================= */
+        /* ETAPA 02 (CAMINHO 2): 2 ZONAS VISUAIS (56% / 44%)         */
+        /* ========================================================= */
+        .op-process-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+            gap: 0;
+            align-items: stretch;
+        }
+        .op-proc-left {
+            padding-right: 26px;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            min-width: 0;
+        }
+        .op-proc-right {
+            padding-left: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        /* Bloco Inferior Esquerdo: Atendimentos no Momento + Barras de Progresso */
+        .op-atend-visual {
+            display: grid;
+            grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.26fr);
+            gap: 24px;
+            align-items: center;
+            padding: 4px 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .op-atend-visual:hover {
+            background: rgba(255, 255, 255, 0.022);
+        }
+        .op-atend-hero {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+        .op-micro-kicker {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.55px;
+            color: #94a3b8;
+        }
+        .op-hero-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .op-hero-num {
+            font-size: 1.54rem;
+            font-weight: 800;
+            color: #f8fafc;
+            letter-spacing: -0.4px;
+            font-feature-settings: 'tnum' on;
+            line-height: 1.08;
+            white-space: nowrap;
+        }
+        .op-hero-caption {
+            font-size: 0.68rem;
+            color: #94a3b8;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Cartãozinho de Pendências de Alocação (Peças & Caixas - Controle de TUs) */
+        .op-pend-alocar-wrap {
+            padding-left: 20px;
+            border-left: 1px solid rgba(148, 163, 184, 0.10);
+            min-width: 0;
+            display: flex;
+            align-items: stretch;
+        }
+        .op-pend-alocar-card {
+            width: 100%;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 23, 42, 0.56) 65%);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .op-pend-alocar-card.is-clear {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.52) 65%);
+            border-color: rgba(52, 211, 153, 0.26);
+        }
+        .op-pend-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .op-pend-card-title {
+            font-size: 0.59rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.55px;
+            color: #fcd34d;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .op-pend-alocar-card.is-clear .op-pend-card-title {
+            color: #6ee7b7;
+        }
+        .op-pend-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+            align-items: stretch;
+        }
+        .op-pend-metric {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            padding-right: 12px;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .op-pend-metric:last-child {
+            padding-right: 0;
+            padding-left: 14px;
+            border-right: none;
+        }
+        .op-pend-metric-lbl {
+            font-size: 0.58rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+        .op-pend-metric-val {
+            font-size: 1.16rem;
+            font-weight: 800;
+            color: #f8fafc;
+            letter-spacing: -0.3px;
+            font-feature-settings: 'tnum' on;
+            line-height: 1.12;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-pend-metric-sub {
+            font-size: 0.61rem;
+            color: #94a3b8;
+            font-weight: 500;
+            font-feature-settings: 'tnum' on;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        body.modo-tv-ativo .op-pend-alocar-card {
+            padding: 8px 12px !important;
+            gap: 5px !important;
+        }
+        body.modo-tv-ativo .op-pend-metric-val {
+            font-size: 1.04rem !important;
+        }
+
+        /* Faixa Inferior Esquerda: Foco no Volume do Mês (Peças Totais, Caixas Totais e Perfil) */
+        .op-mes-strip {
+            display: grid;
+            grid-template-columns: minmax(0, 1.48fr) minmax(0, 1.02fr) minmax(0, 0.88fr);
+            gap: 0;
+            align-items: stretch;
+            padding: 2px 0;
+        }
+        .op-mes-cell {
+            padding: 4px 22px;
+            border-right: 1px solid rgba(148, 163, 184, 0.10);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 5px;
+            cursor: pointer;
+            min-width: 0;
+            transition: background 0.18s ease;
+        }
+        .op-mes-cell:first-child { padding-left: 6px; }
+        .op-mes-cell:last-child { border-right: none; padding-right: 6px; }
+        .op-mes-cell:hover {
+            background: rgba(255, 255, 255, 0.024);
+            border-radius: 9px;
+        }
+        .op-strip-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .op-strip-lbl {
+            font-size: 0.60rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+        .op-mes-mini-tag {
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: #c7d2fe;
+            background: rgba(129, 140, 248, 0.13);
+            border: 1px solid rgba(129, 140, 248, 0.26);
+            padding: 1px 6px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .op-strip-val {
+            font-size: 1.16rem;
+            font-weight: 800;
+            color: #f8fafc;
+            letter-spacing: -0.25px;
+            font-feature-settings: 'tnum' on;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-strip-val.is-pecas-focus {
+            font-size: 1.32rem;
+            color: #ffffff;
+            letter-spacing: -0.35px;
+        }
+        .op-strip-val small {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        .op-strip-sub {
+            font-size: 0.64rem;
+            font-weight: 500;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .op-mes-mix-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .op-dual-bar {
+            width: 74px;
+            height: 4.5px;
+            border-radius: 999px;
+            background: rgba(129, 140, 248, 0.38);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .op-dual-bar-ln {
+            height: 100%;
+            width: 50%;
+            border-radius: 999px;
+            background: #38bdf8;
+            transition: width 0.6s ease;
+        }
+
+        /* Zona Direita: Lista Alinhada de 5 Filas & Alertas Operacionais (FIFO, Piso & PD) */
+        .op-queue-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 6px;
+        }
+        .op-queue-row {
+            display: grid;
+            grid-template-columns: 126px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 6.5px 13px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(148, 163, 184, 0.09);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            min-width: 0;
+        }
+        .op-queue-row:hover {
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(148, 163, 184, 0.22);
+            transform: translateX(2px);
+        }
+        .op-queue-row.is-active-queue {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 23, 42, 0.42) 65%);
+            border-color: rgba(251, 191, 36, 0.24);
+        }
+        .op-queue-row.is-alert-queue {
+            background: linear-gradient(90deg, rgba(244, 63, 94, 0.10) 0%, rgba(15, 23, 42, 0.42) 65%);
+            border-color: rgba(251, 113, 133, 0.30);
+        }
+        .op-q-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.61rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: #94a3b8;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .op-q-tag strong {
+            color: #e2e8f0;
+            font-weight: 800;
+        }
+        .op-q-main {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #94a3b8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-feature-settings: 'tnum' on;
+        }
+        .op-queue-row.is-active-queue .op-q-main,
+        .op-queue-row.is-alert-queue .op-q-main {
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        .op-fifo-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Pills Semânticas Suaves */
+        .op-stage-pill {
+            font-size: 0.59rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .op-st-live { color: #7dd3fc; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25); }
+        .op-st-cart { color: #fde68a; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(251, 191, 36, 0.28); }
+        .op-st-wms  { color: #cbd5e1; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.24); }
+        .op-st-ok   { color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.26); }
+        .op-st-idle { color: #94a3b8; background: rgba(148, 163, 184, 0.08); border: 1px solid rgba(148, 163, 184, 0.16); }
+        .op-st-atr  { color: #fda4af; background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(251, 113, 133, 0.35); }
+
+        /* ========================================================= */
+        /* ETAPA 03: MATRIZ INTEGRADA + PULSO DA EXPEDIÇÃO           */
+        /* ========================================================= */
+        .op-expedicao-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+            gap: 0;
+            align-items: stretch;
+        }
+        .op-exp-left {
+            padding-right: 26px;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+        .op-exp-right {
+            padding-left: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        /* Tabela Matriz Limpa e Integrada ao Card (sem borda pesada externa) */
+        #tab-onepage .op-clean-table-wrap {
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+        .op-matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            table-layout: auto !important;
+            font-size: 0.76rem !important;
+        }
+        .op-matrix-table thead th {
+            background: transparent !important;
+            color: #94a3b8 !important;
+            font-size: 0.63rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.55px !important;
+            padding: 8px 8px 10px !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+            width: auto !important;
+        }
+        .op-matrix-table td {
+            width: auto !important;
+            padding: 9px 8px !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08) !important;
+            font-feature-settings: 'tnum' on;
+        }
+        .op-matrix-table th:first-child,
+        .op-matrix-table td:first-child {
+            text-align: left !important;
+            padding-left: 6px !important;
+        }
+        .op-matrix-table tbody tr {
+            background: transparent !important;
+            transition: background 0.18s ease;
+        }
+        .op-matrix-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03) !important;
+        }
+        .op-matrix-table tfoot tr.op-foot-row td {
+            background: rgba(56, 189, 248, 0.055) !important;
+            border-top: 1px solid rgba(56, 189, 248, 0.25) !important;
+            border-bottom: none !important;
+            color: #f8fafc;
+            font-weight: 800;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+
+        .op-cell-click { cursor: pointer; }
+        .op-cell-click:hover strong {
+            text-decoration: underline;
+            text-decoration-color: rgba(125, 211, 252, 0.55);
+        }
+        .op-canal-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .op-canal-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .op-canal-nome {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .op-canal-sub {
+            font-size: 0.62rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .op-val-main {
+            display: block;
+            color: #f1f5f9;
+            font-weight: 700;
+            font-size: 0.78rem;
+            line-height: 1.2;
+        }
+        .op-val-sub {
+            display: block;
+            color: #64748b;
+            font-size: 0.62rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .op-exp-bar-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+        }
+        .op-mini-progress {
+            width: 100%;
+            max-width: 116px;
+            height: 4px;
+            background: rgba(148, 163, 184, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .op-mini-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.6s ease;
+        }
+
+        /* Zona Direita: Pulso da Expedição (Sem Caixinhas) */
+        .op-exp-hero {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .op-exp-counters-inline {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            padding: 8px 0 10px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+        }
+        .op-exp-stat-clean {
+            padding: 0 14px;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .op-exp-stat-clean:first-child { padding-left: 0; }
+        .op-exp-stat-clean:last-child { border-right: none; padding-right: 0; }
+        .op-exp-stat-clean span {
+            font-size: 0.60rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 0.45px;
+        }
+        .op-exp-stat-clean strong {
+            font-size: 1.22rem;
+            font-weight: 800;
+            font-feature-settings: 'tnum' on;
+            line-height: 1.15;
+        }
+
+        .op-active-canais-clean {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            max-height: 210px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .op-rampa-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 8px;
+            transition: background 0.18s ease;
+        }
+        .op-rampa-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .op-rampa-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 0.74rem;
+        }
+
+        /* ========================================================= */
+        /* MODO TV / REUNIÃO (1080p CONFORTÁVEL E SEM CORTAR VAREJO) */
+        /* ========================================================= */
+        body.modo-tv-ativo {
+            padding: 1.2vh 1.8vw !important;
+            gap: 8px !important;
+        }
+        body.modo-tv-ativo .top-bar,
+        body.modo-tv-ativo .nav-tabs,
+        body.modo-tv-ativo .bar-pilares,
+        body.modo-tv-ativo .rodape {
+            display: none !important;
+        }
+        body.modo-tv-ativo .main-layout {
+            max-width: 96.5vw !important;
+        }
+        body.modo-tv-ativo .tu-dashboard-container {
+            padding: 0 !important;
+        }
+        body.modo-tv-ativo #tab-onepage {
+            gap: 13px !important;
+        }
+        body.modo-tv-ativo .op-topbar {
+            padding: 9px 18px !important;
+        }
+        body.modo-tv-ativo .op-grand-card {
+            padding: 14px 22px !important;
+            gap: 12px !important;
+        }
+        body.modo-tv-ativo .op-kpi-val {
+            font-size: 1.36rem !important;
+        }
+        body.modo-tv-ativo .op-hero-num {
+            font-size: 1.34rem !important;
+        }
+        body.modo-tv-ativo .op-strip-val {
+            font-size: 1.06rem !important;
+        }
+        body.modo-tv-ativo .op-strip-val.is-pecas-focus {
+            font-size: 1.20rem !important;
+        }
+        body.modo-tv-ativo .op-queue-row {
+            padding: 5px 11px !important;
+        }
+        body.modo-tv-ativo .op-queue-list {
+            gap: 5px !important;
+        }
+        body.modo-tv-ativo .op-backlog-chart-wrap {
+            height: 158px !important;
+        }
+        body.modo-tv-ativo .op-matrix-table thead th {
+            padding: 5px 7px 7px !important;
+        }
+        body.modo-tv-ativo .op-matrix-table td {
+            padding: 6px 7px !important;
+        }
+
+        /* ========================================================= */
+        /* RESPONSIVIDADE TABLET & SMARTPHONE                        */
+        /* ========================================================= */
+        @media (max-width: 1180px) {
+            .op-kpi-ribbon {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                row-gap: 14px;
+            }
+            .op-kpi-item:nth-child(3) { border-right: none; }
+            .op-kpi-item:nth-child(4) { padding-left: 4px; }
+            .op-process-split,
+            .op-expedicao-split {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 20px;
+            }
+            .op-proc-left,
+            .op-exp-left {
+                padding-right: 0;
+                padding-bottom: 18px;
+                border-right: none;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            }
+            .op-proc-right,
+            .op-exp-right { padding-left: 0; }
+        }
+        @media (max-width: 768px) {
+            #tab-onepage { gap: 14px !important; }
+            .op-topbar { padding: 10px 12px !important; }
+            .op-flow-steps { display: none !important; }
+            .op-grand-card { padding: 14px 13px !important; border-radius: 14px !important; gap: 14px !important; }
+            .op-kpi-ribbon {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+            }
+            .op-kpi-item {
+                padding: 8px 10px !important;
+                border-right: none !important;
+                background: rgba(15, 23, 42, 0.45);
+                border: 1px solid rgba(148, 163, 184, 0.12);
+                border-radius: 10px;
+            }
+            .op-kpi-item:last-child { grid-column: 1 / -1; }
+            .op-kpi-val { font-size: 1.18rem !important; }
+            .op-backlog-chart-wrap { height: 180px !important; }
+            .op-mini-legend { display: none !important; }
+            .op-atend-visual {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 14px !important;
+                padding: 2px 0 !important;
+            }
+            .op-pend-alocar-wrap {
+                padding-left: 0 !important;
+                padding-top: 10px !important;
+                border-left: none !important;
+                border-top: 1px solid rgba(148, 163, 184, 0.10) !important;
+            }
+            .op-mes-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 10px !important;
+            }
+            .op-mes-cell {
+                padding: 8px 10px !important;
+                border-right: none !important;
+                background: rgba(15, 23, 42, 0.38);
+                border: 1px solid rgba(148, 163, 184, 0.10);
+                border-radius: 9px;
+            }
+            .op-mes-cell:first-child {
+                grid-column: 1 / -1;
+            }
+            .op-queue-row {
+                grid-template-columns: 106px minmax(0, 1fr) auto !important;
+                gap: 8px !important;
+                padding: 8px 10px !important;
+            }
+            .op-exp-stat-clean strong { font-size: 0.98rem !important; }
+        }
         </style>
 </head>
 <body>
@@ -681,10 +1895,13 @@
                 <button class="btn-tab btn-tab-ferramentas" onclick="trocarAba('tab-ferramentas', this)">
                     <span class="material-symbols-outlined">apps</span> Ferramentas
                 </button>
+                <button class="btn-tab btn-tab-onepage active" id="btn-nav-onepage" onclick="trocarAba('tab-onepage', this)">
+                    <span class="material-symbols-outlined">dashboard</span> One Page
+                </button>
                 <button class="btn-tab" onclick="trocarAba('tab-demanda-diaria', this)">
                     <span class="material-symbols-outlined">today</span> Demanda Diária
                 </button>
-                <button class="btn-tab active" onclick="trocarAba('tab-tu', this)">
+                <button class="btn-tab" onclick="trocarAba('tab-tu', this)">
                     <span class="material-symbols-outlined">analytics</span> Controle de TUs
                 </button>
                 <button class="btn-tab" onclick="trocarAba('tab-wms', this)">
@@ -800,6 +2017,412 @@
                             <span class="material-symbols-outlined app-arrow">arrow_outward</span>
                         </a>
                     </div>
+                </div>
+                <!-- ABA PRINCIPAL: ONE PAGE (TORRE DE CONTROLE 24H) -->
+                <div id="tab-onepage" class="tab-panel active">
+                    <!-- BARRA DE TOPO SUTIL & CONTROLES -->
+                    <div class="op-topbar">
+                        <div class="op-topbar-left">
+                            <h2>
+                                <span class="material-symbols-outlined">dashboard</span>
+                                One Page • Visão Executiva 24h
+                            </h2>
+                            <div class="op-flow-steps">
+                                <span><i class="op-flow-dot" style="background:#38bdf8;"></i> 01 Recebimento &amp; Backlog</span>
+                                <span>&rarr;</span>
+                                <span><i class="op-flow-dot" style="background:#818cf8;"></i> 02 Planejamento &amp; Piso</span>
+                                <span>&rarr;</span>
+                                <span><i class="op-flow-dot" style="background:#38bdf8;"></i> 03 Horas / Setor</span>
+                                <span>&rarr;</span>
+                                <span><i class="op-flow-dot" style="background:#2dd4bf;"></i> 04 Expedição Ao Vivo</span>
+                            </div>
+                        </div>
+                        <div class="header-badges">
+                            <span class="op-sync-pill op-pill-foto" title="Fotografia congelada de meia-noite (Demanda Diária & Backlog)">
+                                <span class="material-symbols-outlined">ac_unit</span>
+                                <span id="op-txt-foto-ref">Foto 00h • Sincronizando...</span>
+                            </span>
+                            <span class="op-sync-pill op-pill-live" title="Atualização em tempo real (Fechamento SAP, Controle de TUs, WMS e Movimentações)">
+                                <span class="status-dot" style="background-color: #34d399; box-shadow: 0 0 8px #34d399;"></span>
+                                <span id="op-txt-live-ref">Ao Vivo • Sincronizando...</span>
+                            </span>
+                            <button type="button" class="btn-atalho op-btn-tv" id="btn-op-modo-tv" onclick="alternarModoTVOnePage()" title="Modo TV / Reunião: expande o painel para tela cheia (Esc para sair)">
+                                <span class="material-symbols-outlined" id="icon-op-modo-tv">tv</span>
+                                <span id="lbl-op-modo-tv">Modo TV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================================= -->
+                    <!-- GRANDE PAINEL 01: RECEBIMENTO, CAPACIDADE & CURVA DE BACKLOG UNIFICADOS   -->
+                    <!-- ========================================================================= -->
+                    <section class="op-grand-card op-stage-1">
+                        <div class="op-stage-bar">
+                            <div class="op-stage-title-wrap">
+                                <span class="op-step-num">01 • Recebimento</span>
+                                <h3 class="op-stage-heading">Demanda em Mãos, Capacidade &amp; Queima do Backlog</h3>
+                                <span id="op-proj-resumo" class="op-proj-callout"></span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                                <div class="op-mini-legend">
+                                    <span class="op-mini-legend-item"><span style="width: 12px; height: 0; border-top: 2px dashed #fbbf24; display: inline-block;"></span>Capacidade</span>
+                                    <span class="op-mini-legend-item"><span style="width: 8px; height: 8px; border-radius: 50%; border: 2px solid #34d399; background: #0b1326; display: inline-block;"></span>Realizado 24h</span>
+                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(56, 189, 248, 0.8); display: inline-block;"></span>Demanda Total</span>
+                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(251, 113, 133, 0.82); display: inline-block;"></span>Pendente / Proj.</span>
+                                </div>
+                                <span class="op-link-chip op-drill" onclick="irParaAba('tab-demanda-diaria')">
+                                    Abrir Demanda Diária &rarr;
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- FAIXA CONTÍNUA DOS 5 KPIs (SEM CAIXINHAS INDIVIDUAIS) -->
+                        <div class="op-kpi-ribbon" id="op-grid-kpis">
+                            <div class="op-kpi-item op-drill" onclick="irParaAba('tab-demanda-diaria')" title="Clique para abrir Análise de Demanda Diária">
+                                <div class="op-kpi-top">
+                                    <span class="op-kpi-lbl">Demanda Total em Mãos</span>
+                                    <span class="op-kpi-meta">Foto 00h</span>
+                                </div>
+                                <strong class="op-kpi-val" id="op-kpi-total">--</strong>
+                                <span class="op-kpi-sub" id="op-sub-total">Carregando atendimentos...</span>
+                            </div>
+
+                            <div class="op-kpi-item op-drill" onclick="irParaAba('tab-demanda-diaria')" title="Capacidade operacional do dia • Clique para detalhes">
+                                <div class="op-kpi-top">
+                                    <span class="op-kpi-lbl">Capacidade do Dia</span>
+                                    <span class="op-kpi-meta" id="op-tag-capacidade">Foto 00h</span>
+                                </div>
+                                <strong class="op-kpi-val" id="op-kpi-capacidade">--</strong>
+                                <span class="op-kpi-sub" id="op-sub-capacidade">Perfil Base: --</span>
+                            </div>
+
+                            <div class="op-kpi-item op-drill" onclick="irParaAba('tab-demanda-diaria')" title="Produção realizada nas últimas 24h fechadas">
+                                <div class="op-kpi-top">
+                                    <span class="op-kpi-lbl">Realizado 24h</span>
+                                    <span class="op-kpi-meta" id="op-tag-realizado">24h</span>
+                                </div>
+                                <strong class="op-kpi-val" id="op-kpi-realizado" style="color: #34d399;">--</strong>
+                                <span class="op-kpi-sub" id="op-sub-realizado">LN: -- | GV: --</span>
+                            </div>
+
+                            <div class="op-kpi-item op-drill" onclick="irParaAba('tab-demanda-diaria')" title="Saldo pendente na virada e progresso concluído">
+                                <div class="op-kpi-top">
+                                    <span class="op-kpi-lbl">Demanda Pendente</span>
+                                    <span class="op-kpi-meta">Foto 00h</span>
+                                </div>
+                                <strong class="op-kpi-val" id="op-kpi-pendente" style="color: #fbbf24;">--</strong>
+                                <span class="op-kpi-sub" id="op-sub-pendente">Concluído: --</span>
+                            </div>
+
+                            <div class="op-kpi-item op-drill" id="op-card-backlog-box" onclick="irParaAba('tab-demanda-diaria')" title="Volume fora da tolerância de +1 dia útil">
+                                <div class="op-kpi-top">
+                                    <span class="op-kpi-lbl">Backlog (Fora do Prazo)</span>
+                                    <span class="op-kpi-meta meta-alert" id="op-tag-backlog">Verificando</span>
+                                </div>
+                                <strong class="op-kpi-val" id="op-kpi-backlog" style="color: #fb7185;">--</strong>
+                                <span class="op-kpi-sub" id="op-sub-backlog">Verificando...</span>
+                            </div>
+                        </div>
+
+                        <div class="op-hairline-h"></div>
+
+                        <!-- GRÁFICO INTEGRADO NA MESMA SUPERFÍCIE -->
+                        <div class="op-backlog-chart-wrap">
+                            <canvas id="chartOnePageBacklog"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- ========================================================================= -->
+                    <!-- GRANDE PAINEL 02 (CAMINHO 2): RECURSOS & ESCALA (56%) | FILAS AGORA (44%) -->
+                    <!-- ========================================================================= -->
+                    <section class="op-grand-card op-stage-2">
+                        <div class="op-process-split">
+                            <!-- ZONA ESQUERDA (56%): VOLUME DO MÊS (TOPO) + ATENDIMENTOS NO MOMENTO & PROGRESSO (BASE) -->
+                            <div class="op-proc-left">
+                                <div class="op-stage-bar">
+                                    <div class="op-stage-title-wrap">
+                                        <span class="op-step-num">02 • Processamento</span>
+                                        <h3 class="op-stage-heading">Planejado no Mês &amp; Atendimentos no Momento</h3>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+                                        <span class="op-stage-pill op-st-live" id="op-atend-badge">OPERAÇÃO ATIVA</span>
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-tu')">Controle de TUs &rarr;</span>
+                                    </div>
+                                </div>
+
+                                <!-- FAIXA SUPERIOR: VOLUME PLANEJADO NO MÊS (PEÇAS, CAIXAS & PERFIL) -->
+                                <div class="op-mes-strip">
+                                    <div class="op-mes-cell op-drill" id="op-cell-mes-pecas" onclick="irParaAba('tab-tu')" title="Abrir Consolidado Mensal em Controle de TUs">
+                                        <div class="op-strip-top">
+                                            <span class="op-strip-lbl">Peças Totais (Mês)</span>
+                                            <span class="op-mes-mini-tag" id="op-mes-badge">MÊS</span>
+                                        </div>
+                                        <strong class="op-strip-val is-pecas-focus" id="op-mes-pecas">--</strong>
+                                        <div class="op-mes-mix-wrap">
+                                            <div class="op-dual-bar"><div class="op-dual-bar-ln" id="op-mes-bar-ln"></div></div>
+                                            <span class="op-strip-sub" id="op-mes-mix-pcs">LN --% · GV --%</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="op-mes-cell op-drill" id="op-cell-mes-caixas" onclick="irParaAba('tab-tu')" title="Abrir Consolidado Mensal em Controle de TUs">
+                                        <span class="op-strip-lbl">Caixas Totais (Mês)</span>
+                                        <strong class="op-strip-val" id="op-mes-caixas">--</strong>
+                                        <span class="op-strip-sub" id="op-mes-caixas-det">volume planejado</span>
+                                    </div>
+
+                                    <div class="op-mes-cell op-drill" id="op-cell-mes-perfil" onclick="irParaAba('tab-tu')" title="Abrir Consolidado Mensal em Controle de TUs">
+                                        <span class="op-strip-lbl">Perfil Médio</span>
+                                        <strong class="op-strip-val"><span id="op-mes-perfil">--</span> <small>pç/cx</small></strong>
+                                        <span class="op-strip-sub" id="op-mes-perfil-det">média mensal</span>
+                                    </div>
+                                </div>
+
+                                <div class="op-hairline-h"></div>
+
+                                <!-- FAIXA INFERIOR: PROGRESSO DE CARRETAS ALOCADAS (CONTROLE DE TUs) + CARTÃO DE PENDENTES -->
+                                <div class="op-atend-visual op-drill" id="op-atend-visual-box" onclick="irParaAba('tab-tu')" title="Clique para abrir o Controle de TUs">
+                                    <div class="op-atend-hero">
+                                        <span class="op-micro-kicker">Progresso Carretas Alocadas • Controle de TUs</span>
+                                        <div class="op-hero-row">
+                                            <strong class="op-hero-num" id="op-atend-pct-geral">--%</strong>
+                                            <span class="op-stage-pill op-st-ok" id="op-atend-qtd-pill">-- carr. pend.</span>
+                                        </div>
+                                        <div class="op-slim-bar" style="height: 5px;">
+                                            <div class="op-slim-bar-fill" id="op-atend-bar-geral" style="width: 0%; background: linear-gradient(90deg, #10b981, #38bdf8);"></div>
+                                        </div>
+                                        <span class="op-hero-caption" id="op-atend-caption">Verificando carretas alocadas...</span>
+                                    </div>
+
+                                    <div class="op-pend-alocar-wrap">
+                                        <div class="op-pend-alocar-card" id="op-pend-alocar-card">
+                                            <div class="op-pend-card-head">
+                                                <span class="op-pend-card-title" id="op-pend-card-title">Pendente de Alocar</span>
+                                                <span class="op-stage-pill op-st-cart" id="op-pend-carretas-pill">-- carr.</span>
+                                            </div>
+                                            <div class="op-pend-card-grid">
+                                                <div class="op-pend-metric">
+                                                    <span class="op-pend-metric-lbl">Peças</span>
+                                                    <strong class="op-pend-metric-val" id="op-pend-alocar-pcs">--</strong>
+                                                    <span class="op-pend-metric-sub" id="op-pend-alocar-pcs-sub">LN -- · GV --</span>
+                                                </div>
+                                                <div class="op-pend-metric">
+                                                    <span class="op-pend-metric-lbl">Caixas</span>
+                                                    <strong class="op-pend-metric-val" id="op-pend-alocar-cxs">--</strong>
+                                                    <span class="op-pend-metric-sub" id="op-pend-alocar-cxs-sub">LN -- · GV --</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ZONA DIREITA (44%): LISTA ÚNICA ALINHADA DE 5 FILAS & ALERTAS (CARTEIRA, VAREJO, ESTOJO, PISO & PD) -->
+                            <div class="op-proc-right">
+                                <div class="op-stage-bar">
+                                    <h3 class="op-stage-heading" style="display: flex; align-items: center; gap: 7px;">
+                                        <span class="material-symbols-outlined" style="color: #a5b4fc; font-size: 20px;">playlist_play</span>
+                                        Filas Operacionais Agora
+                                    </h3>
+                                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-tu')">TUs &rarr;</span>
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-movimentacoes')">Piso &rarr;</span>
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-pd')">PD &rarr;</span>
+                                    </div>
+                                </div>
+
+                                <div class="op-queue-list">
+                                    <div class="op-queue-row op-drill" id="op-row-fifo-cart" onclick="irParaAba('tab-tu')" title="Próxima prioridade FIFO de Carteira">
+                                        <span class="op-q-tag">
+                                            <span class="op-fifo-dot" id="op-fifo-cart-dot" style="background: #34d399;"></span>
+                                            Carteira &middot; <strong id="op-fifo-cart-uf">--</strong>
+                                        </span>
+                                        <span class="op-q-main" id="op-fifo-cart-main">Fila livre • Sem pendências</span>
+                                        <span id="op-fifo-cart-qtd" class="op-stage-pill op-st-ok">Livre</span>
+                                    </div>
+
+                                    <div class="op-queue-row op-drill" id="op-row-fifo-var" onclick="irParaAba('tab-tu')" title="Próxima prioridade FIFO de Varejo">
+                                        <span class="op-q-tag">
+                                            <span class="op-fifo-dot" id="op-fifo-var-dot" style="background: #34d399;"></span>
+                                            Varejo &middot; <strong id="op-fifo-var-uf">--</strong>
+                                        </span>
+                                        <span class="op-q-main" id="op-fifo-var-main">Fila livre • Sem pendências</span>
+                                        <span id="op-fifo-var-qtd" class="op-stage-pill op-st-ok">Livre</span>
+                                    </div>
+
+                                    <div class="op-queue-row op-drill" id="op-row-fifo-est" onclick="irParaAba('tab-tu')" title="Próxima prioridade FIFO de Estojo">
+                                        <span class="op-q-tag">
+                                            <span class="op-fifo-dot" id="op-fifo-est-dot" style="background: #34d399;"></span>
+                                            Estojo &middot; <strong id="op-fifo-est-uf">--</strong>
+                                        </span>
+                                        <span class="op-q-main" id="op-fifo-est-main">Fila livre • Sem pendências</span>
+                                        <span id="op-fifo-est-qtd" class="op-stage-pill op-st-ok">Livre</span>
+                                    </div>
+
+                                    <div class="op-queue-row op-drill" id="op-row-piso-queue" onclick="irParaAba('tab-movimentacoes')" title="Fila de Movimentações de Piso, Etiquetas (IE) e Fixos (CF)">
+                                        <span class="op-q-tag">
+                                            <span class="op-fifo-dot" id="op-mov-dot" style="background: #34d399;"></span>
+                                            Piso &middot; <strong id="op-mov-uf-lbl">Movim.</strong>
+                                        </span>
+                                        <span class="op-q-main" id="op-mov-main-line">Verificando fila de piso...</span>
+                                        <span id="op-mov-badge" class="op-stage-pill op-st-ok">Verificando</span>
+                                    </div>
+
+                                    <div class="op-queue-row op-drill" id="op-row-pd-queue" onclick="irParaAba('tab-pd')" title="Status de preenchimento do PD Digital">
+                                        <span class="op-q-tag">
+                                            <span class="op-fifo-dot" id="op-pd-dot" style="background: #34d399;"></span>
+                                            PD &middot; <strong id="op-pd-lbl">Digital</strong>
+                                        </span>
+                                        <span class="op-q-main" id="op-pd-main-line">Verificando preenchimento do PD...</span>
+                                        <span id="op-pd-badge" class="op-stage-pill op-st-ok">Verificando</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ========================================================================= -->
+                    <!-- BLOCO 03: FORÇA DE TRABALHO REAL POR SETOR (ESCALADAS VS. DISPONÍVEIS)    -->
+                    <!-- ========================================================================= -->
+                    <section class="op-grand-card op-stage-setores" id="op-card-horas-setores">
+                        <div class="op-stage-bar">
+                            <div class="op-stage-title-wrap">
+                                <span class="op-step-num">03 • Capacidade por Setor</span>
+                                <h3 class="op-stage-heading">Horas Escaladas vs. Disponíveis por Área</h3>
+                                <span id="op-setores-resumo-pill" class="op-proj-callout"></span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                                <div class="op-mini-legend">
+                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(56, 189, 248, 0.50); border: 1px solid #7dd3fc; display: inline-block;"></span>Escaladas (PD)</span>
+                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(45, 212, 191, 0.85); display: inline-block;"></span>Disponíveis (Real)</span>
+                                </div>
+                                <span class="op-stage-pill op-st-live" id="op-horas-badge">OP. DIRETA</span>
+                                <span class="op-link-chip op-drill" onclick="irParaAbaHorasPD()">
+                                    Abrir PD Digital &rarr;
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="op-setores-split">
+                            <div class="op-setores-left">
+                                <div class="op-setores-chart-wrap">
+                                    <canvas id="chartOnePageSetoresHoras"></canvas>
+                                </div>
+                                <div class="op-setores-subnote">
+                                    <span id="op-setores-nota-esq">Base real PD Digital • Escaladas vs. Disponíveis pós-absenteísmo.</span>
+                                    <span id="op-setores-nota-dir" style="color: #94a3b8; font-weight: 600;">--</span>
+                                </div>
+                            </div>
+
+                            <div class="op-setores-cards">
+                                <div class="op-setor-mini-card op-drill" onclick="irParaAbaHorasPD()" title="Horas reais disponíveis no dia após absenteísmo vs. total escalado no PD Digital">
+                                    <span class="op-setor-mini-lbl">Horas Disponíveis (Dia)</span>
+                                    <strong class="op-setor-mini-val" id="op-setor-kpi-disp" style="color: #2dd4bf;">-- h</strong>
+                                    <span class="op-setor-mini-sub" id="op-setor-sub-disp">Escaladas: -- h</span>
+                                </div>
+
+                                <div class="op-setor-mini-card op-drill" onclick="irParaAbaHorasPD()" title="Perda total de absenteísmo em horas no dia">
+                                    <span class="op-setor-mini-lbl">Perda Absenteísmo (Dia)</span>
+                                    <strong class="op-setor-mini-val" id="op-setor-kpi-perda" style="color: #fb7185;">-- h</strong>
+                                    <span class="op-setor-mini-sub" id="op-setor-sub-perda">Impacto no dia</span>
+                                </div>
+
+                                <div class="op-setor-mini-card op-drill" onclick="irParaAba('tab-pd')" title="Principal motivo de ausência no Pareto do dia">
+                                    <span class="op-setor-mini-lbl">Principal Motivo (Pareto)</span>
+                                    <strong class="op-setor-mini-val is-motivo" id="op-setor-kpi-motivo">—</strong>
+                                    <span class="op-setor-mini-sub" id="op-setor-sub-motivo">Sem ocorrências</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ========================================================================= -->
+                    <!-- GRANDE PAINEL 03: MATRIZ PONTA A PONTA & PULSO DA EXPEDIÇÃO AO VIVO       -->
+                    <!-- ========================================================================= -->
+                    <section class="op-grand-card op-stage-3">
+                        <div class="op-expedicao-split">
+                            <!-- ZONA ESQUERDA: MATRIZ PONTA A PONTA -->
+                            <div class="op-exp-left">
+                                <div class="op-stage-bar">
+                                    <div class="op-stage-title-wrap">
+                                        <span class="op-step-num">04 • Expedição</span>
+                                        <h3 class="op-stage-heading">Matriz Ponta a Ponta por Atendimento</h3>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-wms')">WMS</span>
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-demanda-diaria')">Foto 00h</span>
+                                        <span class="op-link-chip op-drill" onclick="irParaAba('tab-fechamento')">SAP Live &rarr;</span>
+                                    </div>
+                                </div>
+
+                                <div class="mobile-scroll-hint">← Arraste para ver Prévia, Real, Aderência e Expedição →</div>
+                                <div class="table-scroll-wrap sticky-col op-clean-table-wrap">
+                                    <table class="tabela-demanda op-matrix-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 24%;">CANAL &amp; ESTÁGIO</th>
+                                                <th style="width: 15%;">PLANEJADO (PRÉVIA)</th>
+                                                <th style="width: 16%;">REAL RECEBIDO</th>
+                                                <th style="width: 12%;">ADERÊNCIA</th>
+                                                <th style="width: 14%;">SALDO 00h</th>
+                                                <th style="width: 19%;">EXPEDIÇÃO AO VIVO</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="op-tbody-matriz">
+                                            <tr><td colspan="6" style="text-align: center; padding: 20px; color: #94a3b8;">Sincronizando matriz operacional...</td></tr>
+                                        </tbody>
+                                        <tfoot id="op-tfoot-matriz"></tfoot>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- ZONA DIREITA: PULSO DA EXPEDIÇÃO AGORA -->
+                            <div class="op-exp-right">
+                                <div class="op-stage-bar">
+                                    <h3 class="op-stage-heading" style="display: flex; align-items: center; gap: 7px;">
+                                        <span class="material-symbols-outlined" style="color: #2dd4bf; font-size: 20px;">local_shipping</span>
+                                        Pulso da Expedição Agora
+                                    </h3>
+                                    <span class="op-link-chip op-drill" onclick="irParaAba('tab-fechamento')" style="color: #99f6e4; border-color: rgba(45, 212, 191, 0.3);">
+                                        Abrir Fechamento &rarr;
+                                    </span>
+                                </div>
+
+                                <div class="op-exp-hero">
+                                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                        <span style="font-size: 0.65rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Progresso Geral das Ondas Ativas</span>
+                                        <strong id="op-exp-pct-geral" style="font-size: 1.32rem; font-weight: 800; color: #2dd4bf; font-feature-settings: 'tnum' on;">--%</strong>
+                                    </div>
+                                    <div class="op-slim-bar" style="height: 6px;">
+                                        <div class="op-slim-bar-fill" id="op-exp-bar-geral" style="background: linear-gradient(90deg, #10b981, #2dd4bf, #38bdf8); width: 0%;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="op-exp-counters-inline">
+                                    <div class="op-exp-stat-clean">
+                                        <span>Carregadas</span>
+                                        <strong id="op-exp-carr" style="color: #34d399;">--</strong>
+                                    </div>
+                                    <div class="op-exp-stat-clean">
+                                        <span>Em Rampa OK</span>
+                                        <strong id="op-exp-rampa" style="color: #38bdf8;">--</strong>
+                                    </div>
+                                    <div class="op-exp-stat-clean">
+                                        <span>Falta Bipar</span>
+                                        <strong id="op-exp-pend" style="color: #fbbf24;">--</strong>
+                                    </div>
+                                </div>
+
+                                <div id="op-exp-canais-ativos" class="op-active-canais-clean custom-scrollbar">
+                                    <div style="color: #94a3b8; font-size: 0.72rem;">Carregando rampa SAP...</div>
+                                </div>
+
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.10); font-size: 0.70rem; color: #94a3b8; margin-top: auto;">
+                                    <span>Janela ativa: <strong id="op-tu-pendentes" style="color: #f8fafc;">--</strong> TUs pend.</span>
+                                    <span>Pátio / Doca: <strong id="op-tu-carretas" style="color: #fbbf24;">--</strong> carretas pend.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
                 <!-- ABA DEMANDA DIÁRIA -->
                 <div id="tab-demanda-diaria" class="tab-panel">
@@ -1016,7 +2639,7 @@
                     </div>
                 </div>
                 <!-- ABA 1: CONTROLE DE TUS -->
-                <div id="tab-tu" class="tab-panel active">
+                <div id="tab-tu" class="tab-panel">
                     <div class="tu-header">
                         <div class="tu-title-group">
                             <h2><span class="material-symbols-outlined">analytics</span> Controle de TUs</h2>
@@ -2017,6 +3640,7 @@
         Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
         
         let chartCaixasOutliers = null, chartCaixasOutras = null;
+        let chartOnePageSetoresHoras = null;
         let chartPecasOutliers = null, chartPecasOutras = null;
         let chartPdSetor = null, chartPdEmpresa = null, chartPdDiario = null;
         let chartPdPareto = null, chartPdParetoMes = null;
@@ -2080,7 +3704,7 @@
                                 let sufixo = '%';
                                 if (chart.canvas.id === 'chartPdDiario' && pdVisaoDiarioAtual === 'ABS') sufixo = ''; 
                                 else if (chart.canvas.id && (chart.canvas.id.includes('chartCaixas') || chart.canvas.id.includes('chartPecas') || chart.canvas.id.includes('chartPdPareto'))) sufixo = '';
-                                else if (chart.canvas.id === 'chartHorasSetor' || chart.canvas.id === 'chartCapacidadeSetor' || chart.canvas.id === 'chartHorasDiario' || chart.canvas.id === 'chartBacklogDemanda') return; 
+                                else if (chart.canvas.id === 'chartHorasSetor' || chart.canvas.id === 'chartCapacidadeSetor' || chart.canvas.id === 'chartHorasDiario' || chart.canvas.id === 'chartBacklogDemanda' || chart.canvas.id === 'chartOnePageBacklog') return; 
 
                                 ctx.fillStyle = '#ffffff'; 
                                 ctx.font = 'bold 12px "Plus Jakarta Sans"';
@@ -2114,19 +3738,53 @@
         }
 
         function trocarAba(idAba, elBotao) {
+            if (idAba !== 'tab-onepage' && document.body.classList.contains('modo-tv-ativo')) {
+                sairModoTVOnePage();
+            }
             document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
             document.querySelectorAll('.btn-tab').forEach(btn => btn.classList.remove('active'));
             const painelAlvo = document.getElementById(idAba);
             if (painelAlvo) painelAlvo.classList.add('active');
-            if (elBotao) elBotao.classList.add('active');
+            const botaoAlvo = elBotao || document.querySelector(`.btn-tab[onclick*="'${idAba}'"]`);
+            if (botaoAlvo) botaoAlvo.classList.add('active');
 
-            if (idAba === 'tab-demanda-diaria') {
+            if (idAba === 'tab-onepage') {
+                setTimeout(() => { if (typeof renderizarOnePage === 'function') renderizarOnePage(); }, 40);
+            } else if (idAba === 'tab-demanda-diaria') {
                 setTimeout(() => { renderizarDemandaDiaria(); }, 50);
             } else if (idAba === 'tab-wms') {
                 setTimeout(() => { renderizarCardsWMS(); }, 50);
             } else if (idAba === 'tab-pd') {
                 setTimeout(() => { desenharGraficosPD(); }, 50);
             }
+        }
+
+        function irParaAba(idAba) {
+            const btn = document.querySelector(`.btn-tab[onclick*="'${idAba}'"]`);
+            trocarAba(idAba, btn);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function irParaAbaHorasPD() {
+            pdSubAbaAtual = 'HORAS';
+            irParaAba('tab-pd');
+            setTimeout(() => {
+                if (typeof mudarSubAbaPD === 'function') mudarSubAbaPD('HORAS');
+            }, 65);
+        }
+
+        function irParaAbaWMSCanal(canal, isKit = false) {
+            irParaAba('tab-wms');
+            setTimeout(() => {
+                const cUp = String(canal || '').toUpperCase();
+                const btnWms = document.querySelector(`#container-wms-botoes .btn-wms-onda[onclick*="'${cUp}'"]`);
+                if (btnWms && typeof selecionarCanalWMS === 'function') {
+                    selecionarCanalWMS(cUp, btnWms);
+                    if (isKit && cUp !== 'VAREJO' && typeof mudarVisaoWMS === 'function') {
+                        mudarVisaoWMS('REAL_KIT');
+                    }
+                }
+            }, 65);
         }
 
         function formatarNumeroInteiro(num) { return (!num || num === 0) ? '0' : num.toLocaleString('pt-BR'); }
@@ -2418,7 +4076,7 @@
             const gv = dadosVisao.gv || {pcs: 0, cxs: 0, pc_cx: 0, tar: 0}; 
             const pc = dadosVisao.pc || {pcs: 0, cxs: 0, pc_cx: 0, tar: 0};
             
-            // Total Global (mantém a soma dos 3 para os cards superiores)
+            // Total Global (soma completa das 3 frentes: FR + GV + PC)
             const totPcs = (fr.pcs || 0) + (gv.pcs || 0) + (pc.pcs || 0); 
             const totCxs = (fr.cxs || 0) + (gv.cxs || 0) + (pc.cxs || 0);
 
@@ -3116,8 +4774,19 @@
                 if(dados.pecas_ln_pend !== undefined && dados.pecas_gv_pend !== undefined) setTextoSeguro('sub-pecas', `LN: ${formatarNumeroInteiro(dados.pecas_ln_pend)} | GV: ${formatarNumeroInteiro(dados.pecas_gv_pend)}`);
                 setTextoSeguro('carretas-pendentes', `${dados.carretas_pendentes || 0}`);
                 
-                const pct = dados.progresso_pct || 0;
+                const progAloc = dados.progresso_alocacao || null;
+                const pct = (progAloc && progAloc.pct !== undefined) ? progAloc.pct : (dados.progresso_pct || 0);
                 setTextoSeguro('progresso-pct', `${pct}%`); setEstiloSeguro('bar-progresso-fill', 'width', `${pct}%`);
+                if (progAloc && progAloc.total > 0) {
+                    const nomesAtivos = (progAloc.atendimentos || []).map(a => a.label).join(', ');
+                    setTextoSeguro('sub-progresso', `${progAloc.alocadas}/${progAloc.total} carr.${nomesAtivos ? ' • ' + nomesAtivos : ''}`);
+                    const elSubProg = document.getElementById('sub-progresso');
+                    if (elSubProg && Array.isArray(progAloc.atendimentos) && progAloc.atendimentos.length > 0) {
+                        elSubProg.title = progAloc.atendimentos.map(a => `${a.label}: ${a.alocadas}/${a.total} carretas (${a.pct}%)`).join(' | ');
+                    }
+                } else {
+                    setTextoSeguro('sub-progresso', pct >= 100 ? '100% Alocado' : 'Alocado');
+                }
 
                 if (dados.proxima_carteira) { setTextoSeguro('fifo-cart-title', `${dados.proxima_carteira.carreta} (${dados.proxima_carteira.tu_resumida})`); setTextoSeguro('fifo-cart-uf', dados.proxima_carteira.uf); }
                 if (dados.proxima_varejo) { setTextoSeguro('fifo-var-title', `${dados.proxima_varejo.carreta} (${dados.proxima_varejo.tu_resumida})`); setTextoSeguro('fifo-var-uf', dados.proxima_varejo.uf); }
@@ -3396,6 +5065,12 @@
                 }
                 
                 desenharGraficosPD();
+            }
+
+            try {
+                if (typeof renderizarOnePage === 'function') renderizarOnePage();
+            } catch (e) {
+                console.error('Erro ao renderizar One Page:', e);
             }
         }
 
@@ -5465,12 +7140,1645 @@
                 });
             }
         }
+
+        // ==========================================================================
+        // MOTOR DO ONE PAGE (DESIGN UNIFICADO, SUAVE E SEMÂNTICO)
+        // ==========================================================================
+        let chartOnePageBacklog = null;
+
+        const onePageBacklogPlugin = {
+            id: 'onePageBacklogPlugin',
+            beforeDatasetsDraw(chart) {
+                const histCount = chart.$opHistCount || 0;
+                const totalLabels = (chart.data && chart.data.labels) ? chart.data.labels.length : 0;
+                if (!histCount || totalLabels <= histCount) return;
+                const { ctx, chartArea, scales } = chart;
+                if (!chartArea || !scales || !scales.x) return;
+
+                const xPrev = scales.x.getPixelForValue(histCount - 1);
+                const xNext = scales.x.getPixelForValue(histCount);
+                const xDiv = (xPrev + xNext) / 2;
+                if (!isFinite(xDiv) || xDiv >= chartArea.right) return;
+
+                const xStart = Math.max(chartArea.left, xDiv);
+                ctx.save();
+                const grad = ctx.createLinearGradient(xStart, 0, chartArea.right, 0);
+                grad.addColorStop(0, 'rgba(251, 191, 36, 0.065)');
+                grad.addColorStop(1, 'rgba(251, 191, 36, 0.01)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(xStart, chartArea.top, chartArea.right - xStart, chartArea.bottom - chartArea.top);
+
+                if (xDiv >= chartArea.left) {
+                    ctx.beginPath();
+                    ctx.setLineDash([4, 4]);
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+                    ctx.lineWidth = 1.1;
+                    ctx.moveTo(xDiv, chartArea.top + 2);
+                    ctx.lineTo(xDiv, chartArea.bottom);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+                ctx.restore();
+            },
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales } = chart;
+                if (!chartArea) return;
+                const histCount = chart.$opHistCount || 0;
+                const totalLabels = (chart.data && chart.data.labels) ? chart.data.labels.length : 0;
+                ctx.save();
+                if (histCount > 0 && totalLabels > histCount && scales && scales.x) {
+                    const xPrev = scales.x.getPixelForValue(histCount - 1);
+                    const xNext = scales.x.getPixelForValue(histCount);
+                    const xDiv = (xPrev + xNext) / 2;
+                    const xStart = Math.max(chartArea.left, xDiv);
+                    if (isFinite(xDiv) && (chartArea.right - xStart) >= 74) {
+                        const textoTag = 'PROJEÇÃO →';
+                        ctx.font = '700 8.5px "Plus Jakarta Sans", sans-serif';
+                        const wTag = Math.ceil(ctx.measureText(textoTag).width) + 12;
+                        const hTag = 15;
+                        const xTag = xStart + 8;
+                        const yTag = chartArea.top + 3;
+                        desenharRetanguloArredondado(ctx, xTag, yTag, wTag, hTag, 7.5);
+                        ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(251, 191, 36, 0.32)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        ctx.fillStyle = '#fde68a';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(textoTag, xTag + (wTag / 2), yTag + (hTag / 2) + 0.5);
+                    }
+                }
+                chart.data.datasets.forEach((dataset, dsIndex) => {
+                    if (dataset.type !== 'bar' || !chart.isDatasetVisible(dsIndex)) return;
+                    const meta = chart.getDatasetMeta(dsIndex);
+                    meta.data.forEach((barEl, idx) => {
+                        const rawVal = dataset.data[idx];
+                        const isProj = (idx >= histCount);
+                        if (rawVal === null || rawVal === undefined || isNaN(rawVal)) return;
+                        const x = barEl.x;
+
+                        if (rawVal === 0 && isProj && dataset.zerouCapIndices && dataset.zerouCapIndices[idx]) {
+                            ctx.font = '800 8.5px "Plus Jakarta Sans", sans-serif';
+                            ctx.fillStyle = '#34d399';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText('✓ Zerado', x, Math.min(chartArea.bottom - 7, barEl.base + 10));
+                            return;
+                        }
+                        const txt = formatarCompactoBarra(rawVal);
+                        if (!txt) return;
+                        const y = rawVal > 0
+                            ? Math.max(chartArea.top + 7, barEl.y - 8)
+                            : Math.min(chartArea.bottom - 7, barEl.y + 9);
+                        ctx.font = '700 8.8px "Plus Jakarta Sans", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.shadowColor = 'rgba(6, 12, 26, 0.9)';
+                        ctx.shadowBlur = 4;
+                        ctx.fillStyle = rawVal > 0 ? '#cbd5e1' : (isProj ? '#fde68a' : '#fda4af');
+                        ctx.fillText(txt, x, y);
+                    });
+                });
+                ctx.restore();
+            }
+        };
+
+        function sairModoTVOnePage() {
+            document.body.classList.remove('modo-tv-ativo');
+            const btn = document.getElementById('btn-op-modo-tv');
+            if (btn) btn.classList.remove('active');
+            setTextoSeguro('icon-op-modo-tv', 'tv');
+            setTextoSeguro('lbl-op-modo-tv', 'Modo TV');
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            setTimeout(() => { if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico(); }, 80);
+        }
+
+        function alternarModoTVOnePage() {
+            const ativar = !document.body.classList.contains('modo-tv-ativo');
+            if (!ativar) {
+                sairModoTVOnePage();
+                return;
+            }
+            document.body.classList.add('modo-tv-ativo');
+            const btn = document.getElementById('btn-op-modo-tv');
+            if (btn) btn.classList.add('active');
+            setTextoSeguro('icon-op-modo-tv', 'fullscreen_exit');
+            setTextoSeguro('lbl-op-modo-tv', 'Sair Modo TV (Esc)');
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+            setTimeout(() => { if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico(); }, 80);
+        }
+
+        document.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Escape' && document.body.classList.contains('modo-tv-ativo')) {
+                sairModoTVOnePage();
+            }
+        });
+
+        function _extrairMacroBlocoWMS(bloco) {
+            if (!bloco) return { pcs: 0, cxs: 0, frGvPcs: 0, frGvCxs: 0 };
+            const frPcs = Number(bloco.fr && bloco.fr.pcs) || 0;
+            const gvPcs = Number(bloco.gv && bloco.gv.pcs) || 0;
+            const pcPcs = Number(bloco.pc && bloco.pc.pcs) || 0;
+            const frCxs = Number(bloco.fr && bloco.fr.cxs) || 0;
+            const gvCxs = Number(bloco.gv && bloco.gv.cxs) || 0;
+            const pcCxs = Number(bloco.pc && bloco.pc.cxs) || 0;
+            const frGvPcs = frPcs + gvPcs;
+            const frGvCxs = frCxs + gvCxs;
+            const pcs = (frGvPcs + pcPcs) || Number(bloco.pcs) || 0;
+            const cxs = (frGvCxs + pcCxs) || Number(bloco.cxs) || 0;
+            return { pcs, cxs, frGvPcs, frGvCxs };
+        }
+
+        function _buscarOndaRecenteCanalWMS(canal, dataOndaPreferida = null) {
+            const fonteWms = (typeof window.dadosDemandaWMS !== 'undefined' && window.dadosDemandaWMS)
+                ? window.dadosDemandaWMS
+                : ((typeof dadosDemandaWMS !== 'undefined') ? dadosDemandaWMS : null);
+            const ondas = (fonteWms && Array.isArray(fonteWms.ondas)) ? fonteWms.ondas : [];
+            if (!ondas.length) return null;
+
+            const cUp = String(canal || '').toUpperCase();
+            const doCanal = ondas.filter(o => o && String(o.onda_atual || '').toUpperCase() === cUp && o.data_onda);
+            if (!doCanal.length) return null;
+
+            doCanal.sort((a, b) => b.data_onda.localeCompare(a.data_onda));
+
+            if (dataOndaPreferida) {
+                const exataOuRecente = doCanal.find(o => o.data_onda >= dataOndaPreferida);
+                if (exataOuRecente) return exataOuRecente;
+            }
+            return doCanal[0];
+        }
+
+        function _extrairCardDemanda00h(cardsAtend, canal, isEstojo = false) {
+            if (!cardsAtend) return null;
+            if (isEstojo) {
+                const estObj = cardsAtend['ESTOJO'] || {};
+                const it = estObj[canal];
+                if (!it) return null;
+                return _normalizarItemDemanda00h(it);
+            }
+            if (canal === 'VAREJO') {
+                let acc = null;
+                Object.keys(cardsAtend).forEach(at => {
+                    const ufs = cardsAtend[at] || {};
+                    Object.keys(ufs).forEach(uf => {
+                        if (at === 'VAREJO' || uf === 'SP') {
+                            const norm = _normalizarItemDemanda00h(ufs[uf]);
+                            if (!norm) return;
+                            if (!acc) acc = { ...norm };
+                            else {
+                                acc.totCx += norm.totCx; acc.totPcs += norm.totPcs;
+                                acc.pendCx += norm.pendCx; acc.pendPcs += norm.pendPcs;
+                                acc.conclCx += norm.conclCx; acc.conclPcs += norm.conclPcs;
+                                acc.emAtraso = acc.emAtraso || norm.emAtraso;
+                                acc.atrasoPcs += norm.atrasoPcs;
+                            }
+                        }
+                    });
+                });
+                return acc;
+            }
+            const chObj = cardsAtend[canal];
+            if (!chObj) return null;
+            const firstUf = Object.keys(chObj)[0];
+            return firstUf ? _normalizarItemDemanda00h(chObj[firstUf]) : null;
+        }
+
+        function _normalizarItemDemanda00h(item) {
+            if (!item) return null;
+            const isWms = Boolean(item.is_wms);
+            const isParcial = Boolean(item.is_parcial);
+            let pendCx = 0, pendPcs = 0, conclCx = 0, conclPcs = 0;
+            if (isWms) {
+                pendCx = (Number(item.backlog_wms_fr_cx) || 0) + (Number(item.backlog_wms_gv_cx) || 0);
+                pendPcs = (Number(item.backlog_wms_fr_pcs) || 0) + (Number(item.backlog_wms_gv_pcs) || 0);
+            } else {
+                conclCx = (Number(item.finalizadas_fr_cx) || 0) + (Number(item.finalizadas_gv_cx) || 0);
+                conclPcs = (Number(item.finalizadas_fr_pcs) || 0) + (Number(item.finalizadas_gv_pcs) || 0);
+                pendCx = (Number(item.pendentes_fr_cx) || 0) + (Number(item.pendentes_gv_cx) || 0);
+                pendPcs = (Number(item.pendentes_fr_pcs) || 0) + (Number(item.pendentes_gv_pcs) || 0);
+            }
+            const totCx = conclCx + pendCx;
+            const totPcs = conclPcs + pendPcs;
+            if (totCx === 0 && totPcs === 0) return null;
+            return {
+                isWms,
+                isParcial,
+                pctCart: item.pct_cartonizado,
+                dataOnda: item.data_onda || null,
+                emAtraso: Boolean(item.em_atraso),
+                atrasoPcs: Number(item.atraso_pcs || 0),
+                motivoAtraso: item.motivo_atraso || '',
+                totCx, totPcs, pendCx, pendPcs, conclCx, conclPcs
+            };
+        }
+
+        function _extrairCardFechamentoLive(fechCards, canal, isEstojo = false) {
+            if (!fechCards) return null;
+            const somarCard = (acc, c) => {
+                if (!c) return acc;
+                const base = acc || { total_cxs: 0, loaded_cxs: 0, rampa_cxs: 0, pending_cxs: 0, status_atend: c.status_atend || 'PENDENTE' };
+                base.total_cxs += Number(c.total_cxs) || 0;
+                base.loaded_cxs += Number(c.loaded_cxs) || 0;
+                base.rampa_cxs += Number(c.rampa_cxs) || 0;
+                base.pending_cxs += Number(c.pending_cxs) || 0;
+                return base;
+            };
+
+            let res = null;
+            if (isEstojo) {
+                const est = fechCards['ESTOJO'] || {};
+                if (canal === 'ALL') {
+                    Object.keys(est).forEach(u => { res = somarCard(res, est[u]); });
+                } else if (est[canal]) {
+                    res = somarCard(res, est[canal]);
+                }
+            } else if (canal === 'VAREJO') {
+                Object.keys(fechCards).forEach(at => {
+                    if (at === 'ESTOJO') return;
+                    const ufs = fechCards[at] || {};
+                    Object.keys(ufs).forEach(u => {
+                        if (at === 'VAREJO' || u === 'SP' || u === 'VAREJO') {
+                            res = somarCard(res, ufs[u]);
+                        }
+                    });
+                });
+            } else {
+                const cart = fechCards['CARTEIRA'] || {};
+                if (cart[canal]) res = somarCard(res, cart[canal]);
+                if (fechCards[canal]) {
+                    Object.keys(fechCards[canal]).forEach(u => { res = somarCard(res, fechCards[canal][u]); });
+                }
+            }
+
+            if (!res || res.total_cxs <= 0) return null;
+            const proc = res.loaded_cxs + res.rampa_cxs;
+            if (res.pending_cxs === 0 && res.rampa_cxs === 0) {
+                res.pct = 100;
+                res.status_atend = 'FINALIZADO';
+            } else {
+                res.pct = Math.min(99, Math.floor((proc / res.total_cxs) * 100));
+                res.status_atend = proc > 0 ? 'EM ANDAMENTO' : 'PENDENTE';
+            }
+            return res;
+        }
+
+        function renderizarOnePageGrafico(serieCompletaOpt = null, projOpt = null) {
+            const elCanvas = document.getElementById('chartOnePageBacklog');
+            if (!elCanvas) return;
+
+            const serieCompleta = serieCompletaOpt || obterSerieCompletaBacklog();
+            if (!serieCompleta || !serieCompleta.length) return;
+            const proj = projOpt || calcularProjecaoBurnDownBacklog(serieCompleta);
+
+            const qtdJanelaHist = (window.innerWidth <= 768) ? 6 : 11;
+            const qtdJanelaProj = (window.innerWidth <= 768) ? 5 : 8;
+            const ultimosHist = serieCompleta.slice(-qtdJanelaHist);
+            const diasProj = (proj && !proj.zerado && Array.isArray(proj.diasProj))
+                ? proj.diasProj.slice(0, qtdJanelaProj)
+                : [];
+
+            if (proj && !proj.zerado && proj.ultimoPasso) {
+                const diasUteisProj = proj.diasProj ? proj.diasProj.filter(d => !d.ehDomingo).length : Math.ceil(proj.diasExatos || 0);
+                setTextoSeguro('op-proj-resumo', `Zera em ${proj.ultimoPasso.dataCurta} (${proj.ultimoPasso.diaCurto}) • ~${diasUteisProj}d op.`);
+            } else if (proj && proj.zerado) {
+                setTextoSeguro('op-proj-resumo', 'Backlog zerado');
+            } else {
+                setTextoSeguro('op-proj-resumo', '');
+            }
+
+            if (chartOnePageBacklog) {
+                chartOnePageBacklog.destroy();
+                chartOnePageBacklog = null;
+            }
+
+            const labels = [
+                ...ultimosHist.map(r => {
+                    const p = r.data.split('-');
+                    return r.ehDomingo ? `${p[2]}/${p[1]} (D)` : `${p[2]}/${p[1]}`;
+                }),
+                ...diasProj.map(d => d.ehDomingo ? `${d.dataCurta} (D)` : `${d.dataCurta}*`)
+            ];
+
+            const zerouCapIndices = {};
+            diasProj.forEach((d, i) => {
+                if (d.zerouNesteDia) zerouCapIndices[ultimosHist.length + i] = true;
+            });
+
+            const histCount = ultimosHist.length;
+
+            // Degradês verticais suaves nas barras (evita blocos chapados agressivos)
+            const gradPositivoOP = context => {
+                const fallback = 'rgba(56, 189, 248, 0.65)';
+                const chart = context && context.chart;
+                if (!chart || !chart.chartArea || !chart.scales || !chart.scales.y) return fallback;
+                const raw = Number(context.raw);
+                if (!raw || !isFinite(raw) || raw <= 0) return fallback;
+                const yZero = chart.scales.y.getPixelForValue(0);
+                const yTop = chart.scales.y.getPixelForValue(raw);
+                if (!isFinite(yZero) || !isFinite(yTop) || Math.abs(yZero - yTop) < 1) return fallback;
+                const g = chart.ctx.createLinearGradient(0, yTop, 0, yZero);
+                g.addColorStop(0, 'rgba(56, 189, 248, 0.86)');
+                g.addColorStop(0.55, 'rgba(14, 165, 233, 0.46)');
+                g.addColorStop(1, 'rgba(14, 116, 144, 0.12)');
+                return g;
+            };
+
+            const gradNegativoOP = context => {
+                const isProj = (context.dataIndex >= histCount);
+                const fallback = isProj ? 'rgba(251, 191, 36, 0.36)' : 'rgba(244, 63, 94, 0.68)';
+                const chart = context && context.chart;
+                if (!chart || !chart.chartArea || !chart.scales || !chart.scales.y) return fallback;
+                const raw = Number(context.raw);
+                if (!raw || !isFinite(raw) || raw >= 0) return fallback;
+                const yZero = chart.scales.y.getPixelForValue(0);
+                const yBot = chart.scales.y.getPixelForValue(raw);
+                if (!isFinite(yZero) || !isFinite(yBot) || Math.abs(yBot - yZero) < 1) return fallback;
+                const g = chart.ctx.createLinearGradient(0, yZero, 0, yBot);
+                if (isProj) {
+                    g.addColorStop(0, 'rgba(245, 158, 11, 0.08)');
+                    g.addColorStop(0.6, 'rgba(245, 158, 11, 0.28)');
+                    g.addColorStop(1, 'rgba(251, 191, 36, 0.50)');
+                } else {
+                    g.addColorStop(0, 'rgba(190, 18, 60, 0.14)');
+                    g.addColorStop(0.55, 'rgba(225, 29, 72, 0.54)');
+                    g.addColorStop(1, 'rgba(251, 113, 133, 0.85)');
+                }
+                return g;
+            };
+
+            const gradAreaRealOP = context => {
+                const fallback = 'rgba(16, 185, 129, 0.10)';
+                const chart = context && context.chart;
+                if (!chart || !chart.chartArea || !chart.scales || !chart.scales.y) return fallback;
+                const yZero = chart.scales.y.getPixelForValue(0);
+                const yTop = chart.scales.y.getPixelForValue(1100000);
+                if (!isFinite(yZero) || !isFinite(yTop) || Math.abs(yZero - yTop) < 1) return fallback;
+                const g = chart.ctx.createLinearGradient(0, yTop, 0, yZero);
+                g.addColorStop(0, 'rgba(52, 211, 153, 0.20)');
+                g.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
+                return g;
+            };
+
+            chartOnePageBacklog = new Chart(elCanvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Realizado 24h',
+                            data: [...ultimosHist.map(r => r.realizado_dia), ...diasProj.map(() => null)],
+                            borderColor: '#34d399',
+                            backgroundColor: gradAreaRealOP,
+                            borderWidth: 2.2,
+                            pointRadius: 3.2,
+                            pointBackgroundColor: '#0b1326',
+                            pointBorderColor: '#34d399',
+                            pointBorderWidth: 2,
+                            fill: 'origin',
+                            tension: 0.34,
+                            spanGaps: true,
+                            order: 1
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Demanda Total',
+                            data: [...ultimosHist.map(r => r.total_pecas), ...diasProj.map(() => null)],
+                            grouped: false,
+                            backgroundColor: gradPositivoOP,
+                            borderColor: 'rgba(125, 211, 252, 0.78)',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: 'start',
+                            categoryPercentage: 0.50,
+                            barPercentage: 0.84,
+                            maxBarThickness: 30,
+                            order: 3
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Pendente / Projeção',
+                            data: [...ultimosHist.map(r => r.backlog), ...diasProj.map(d => d.backlog)],
+                            zerouCapIndices: zerouCapIndices,
+                            grouped: false,
+                            backgroundColor: gradNegativoOP,
+                            borderColor: ctx => (ctx.dataIndex >= histCount)
+                                ? 'rgba(251, 191, 36, 0.78)'
+                                : 'rgba(251, 113, 133, 0.82)',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: 'start',
+                            categoryPercentage: 0.50,
+                            barPercentage: 0.84,
+                            maxBarThickness: 30,
+                            order: 3
+                        },
+                        {
+                            type: 'line',
+                            label: 'Capacidade',
+                            data: [...ultimosHist.map(r => r.capacidade), ...diasProj.map(() => null)],
+                            borderColor: 'rgba(251, 191, 36, 0.82)',
+                            borderWidth: 1.5,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            spanGaps: true,
+                            fill: false,
+                            tension: 0.2,
+                            order: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    layout: { padding: { top: 16, bottom: 2 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(9, 15, 30, 0.96)',
+                            borderColor: 'rgba(148, 163, 184, 0.25)',
+                            borderWidth: 1,
+                            cornerRadius: 10,
+                            padding: 10,
+                            callbacks: {
+                                label: ctx => {
+                                    if (ctx.raw === null || ctx.raw === undefined) return null;
+                                    const isP = ctx.dataIndex >= histCount;
+                                    const nm = (isP && ctx.datasetIndex === 2) ? 'Backlog Projetado' : ctx.dataset.label;
+                                    return `${nm}: ${Number(ctx.raw).toLocaleString('pt-BR')} pçs`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: {
+                                color: ctx => (ctx.index >= histCount) ? '#fde68a' : '#94a3b8',
+                                font: { size: 9.5, weight: '600' }
+                            }
+                        },
+                        y: {
+                            grace: '18%',
+                            border: { display: false },
+                            grid: {
+                                color: ctx => (ctx.tick && ctx.tick.value === 0) ? 'rgba(226, 232, 240, 0.22)' : 'rgba(148, 163, 184, 0.05)'
+                            },
+                            ticks: {
+                                color: '#64748b',
+                                font: { size: 9 },
+                                maxTicksLimit: 5,
+                                callback: v => formatarEixoMilhoes(v)
+                            }
+                        }
+                    }
+                },
+                plugins: [onePageBacklogPlugin]
+            });
+            chartOnePageBacklog.$opHistCount = histCount;
+        }
+
+        function renderizarOnePage() {
+            const fonteDD = (typeof window.dadosDemandaDiaria !== 'undefined' && window.dadosDemandaDiaria)
+                ? window.dadosDemandaDiaria : null;
+            const dashTU = (typeof window.dadosDashboard !== 'undefined' && window.dadosDashboard)
+                ? window.dadosDashboard : ((typeof dadosDashboard !== 'undefined') ? dadosDashboard : null);
+            const fech = (typeof window.dadosFechamento !== 'undefined' && window.dadosFechamento)
+                ? window.dadosFechamento : ((typeof dadosFechamento !== 'undefined') ? dadosFechamento : null);
+            const mov = (typeof window.dadosMovimentacoes !== 'undefined' && window.dadosMovimentacoes)
+                ? window.dadosMovimentacoes : ((typeof dadosMovimentacoes !== 'undefined') ? dadosMovimentacoes : null);
+            const wms = (typeof window.dadosDemandaWMS !== 'undefined' && window.dadosDemandaWMS)
+                ? window.dadosDemandaWMS : ((typeof dadosDemandaWMS !== 'undefined') ? dadosDemandaWMS : null);
+
+            // 1. Selos de Sincronização (Foto 00h vs Ao Vivo)
+            const refFotoRaw = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.data_referencia)
+                ? String(fonteDD.fotografia_dia.data_referencia).replace(':59)', ')')
+                : 'Aguardando foto';
+            setTextoSeguro('op-txt-foto-ref', `Foto 00h • ${refFotoRaw}`);
+
+            const tsLive = (fech && fech.atualizado_em)
+                || (dashTU && dashTU.atualizado_em)
+                || (mov && mov.atualizado_em)
+                || (wms && wms.atualizado_em)
+                || '--';
+            setTextoSeguro('op-txt-live-ref', `Ao Vivo • ${tsLive}`);
+
+            // 2. Painel 01: 5 KPIs em Faixa Contínua + Gráfico Integrado
+            const serieCompleta = obterSerieCompletaBacklog();
+            const proj = calcularProjecaoBurnDownBacklog(serieCompleta);
+
+            if (serieCompleta.length > 0) {
+                const ult = serieCompleta[serieCompleta.length - 1];
+                let refCardOp = ult;
+                if (ult.total_pecas === null) {
+                    for (let i = serieCompleta.length - 2; i >= 0; i--) {
+                        if (serieCompleta[i].total_pecas !== null) {
+                            refCardOp = serieCompleta[i];
+                            break;
+                        }
+                    }
+                }
+
+                // KPI 1: Demanda Total (Branco Puro)
+                setTextoSeguro('op-kpi-total', refCardOp.total_pecas !== null ? formatarNumeroInteiro(refCardOp.total_pecas) : '--');
+                const atendAtivos = obterAtendimentosConsideradosDemanda();
+                const [, mmOp, ddOp] = refCardOp.data.split('-');
+                setTextoSeguro('op-sub-total', atendAtivos.length > 0 ? atendAtivos.join(', ') : `Abertura ${ddOp}/${mmOp}`);
+
+                // KPI 2: Capacidade (Branco Puro)
+                setTextoSeguro('op-kpi-capacidade', refCardOp.capacidade !== null ? formatarNumeroInteiro(refCardOp.capacidade) : 'N/D');
+                const pctEscala = Math.round((refCardOp.fator_capacidade || 0) * 100);
+                setTextoSeguro('op-tag-capacidade', pctEscala > 0 ? (pctEscala < 100 ? `Cap. ${pctEscala}%` : 'Foto 00h') : 'Domingo');
+                setTextoSeguro('op-sub-capacidade', refCardOp.perfil ? `Perfil base: ${refCardOp.perfil} pç/cx` : 'Perfil base: --');
+
+                // KPI 3: Realizado 24h (Esmeralda)
+                let regReal = (ult.realizado_dia && ult.realizado_dia > 0) ? ult : null;
+                if (!regReal) {
+                    for (let i = serieCompleta.length - 2; i >= 0; i--) {
+                        if (serieCompleta[i].realizado_dia && serieCompleta[i].realizado_dia > 0) {
+                            regReal = serieCompleta[i];
+                            break;
+                        }
+                    }
+                }
+                if (regReal) {
+                    const [, mmR, ddR] = regReal.data.split('-');
+                    setTextoSeguro('op-tag-realizado', `Ref ${ddR}/${mmR}`);
+                    setTextoSeguro('op-kpi-realizado', formatarNumeroInteiro(regReal.realizado_dia));
+                    const pctCap = (regReal.capacidade && regReal.capacidade > 0)
+                        ? `${((regReal.realizado_dia / regReal.capacidade) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% cap.`
+                        : '24h';
+                    if (regReal.realizado_dia_ln !== null && regReal.realizado_dia_ln !== undefined && regReal.realizado_dia_gv !== null && regReal.realizado_dia_gv !== undefined) {
+                        setTextoSeguro('op-sub-realizado', `${pctCap} • LN ${formatarCompactoBarra(regReal.realizado_dia_ln)} · GV ${formatarCompactoBarra(regReal.realizado_dia_gv)}`);
+                    } else {
+                        const cxsR = regReal.realizado_dia_cxs ? `${formatarNumeroInteiro(regReal.realizado_dia_cxs)} cxs • ` : '';
+                        setTextoSeguro('op-sub-realizado', `${cxsR}${pctCap}`);
+                    }
+                } else {
+                    setTextoSeguro('op-kpi-realizado', '--');
+                    setTextoSeguro('op-sub-realizado', 'Aguardando fechamento 24h');
+                }
+
+                // KPI 4: Demanda Pendente + Barra Fina
+                setTextoSeguro('op-kpi-pendente', formatarNumeroInteiro(ult.backlog));
+                const pctConclNum = (refCardOp.total_pecas && refCardOp.total_pecas > 0)
+                    ? Math.min(100, Math.max(0, (refCardOp.produzido / refCardOp.total_pecas) * 100))
+                    : 0;
+                const pctConclFmt = pctConclNum.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+                setTextoSeguro('op-sub-pendente', `Concl. 00h: ${formatarNumeroInteiro(refCardOp.produzido)} (${pctConclFmt}%)`);
+
+                // KPI 5: Backlog Fora do Prazo (Coral SOMENTE se houver atraso)
+                const statusAtraso = avaliarDemandasAtrasadasCard(ult.data, true);
+                const elBoxBl = document.getElementById('op-card-backlog-box');
+                const elTagBl = document.getElementById('op-tag-backlog');
+                const elValBl = document.getElementById('op-kpi-backlog');
+                const elSubBl = document.getElementById('op-sub-backlog');
+
+                if (statusAtraso.pecasAtraso > 0) {
+                    const valNeg = -Math.abs(statusAtraso.pecasAtraso);
+                    const pendAbs = Math.abs(Number(ult.backlog || 0));
+                    const pctPend = pendAbs > 0
+                        ? `${Math.min(100, (statusAtraso.pecasAtraso / pendAbs) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% do pend.`
+                        : '';
+                    const listaCanaisAtr = statusAtraso.itensAtraso.map(i => i.label).join(', ');
+                    setTextoSeguro('op-kpi-backlog', formatarNumeroInteiro(valNeg));
+                    if (elTagBl) {
+                        elTagBl.textContent = `${statusAtraso.itensAtraso.length} em atraso`;
+                        elTagBl.className = 'op-kpi-meta meta-alert';
+                    }
+                    setTextoSeguro('op-sub-backlog', `${pctPend} • ${listaCanaisAtr}`);
+                    if (elValBl) elValBl.style.color = '#fb7185';
+                    if (elSubBl) {
+                        elSubBl.style.color = '#fda4af';
+                        elSubBl.title = statusAtraso.itensAtraso.map(it => `${it.label}: ${formatarNumeroInteiro(it.pcs)} pçs`).join(' | ');
+                    }
+                    if (elBoxBl) elBoxBl.classList.add('is-overdue');
+                } else {
+                    setTextoSeguro('op-kpi-backlog', '0');
+                    if (elTagBl) {
+                        elTagBl.textContent = 'Em dia';
+                        elTagBl.className = 'op-kpi-meta meta-ok';
+                    }
+                    setTextoSeguro('op-sub-backlog', 'Nenhuma onda fora da tolerância');
+                    if (elValBl) elValBl.style.color = '#34d399';
+                    if (elSubBl) elSubBl.style.color = '#94a3b8';
+                    if (elBoxBl) elBoxBl.classList.remove('is-overdue');
+                }
+
+                renderizarOnePageGrafico(serieCompleta, proj);
+            }
+
+            // 3. Painel 03 (Esquerda): Matriz Ponta a Ponta Integrada
+            const cardsAtend00h = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.cards_atendimentos)
+                ? fonteDD.fotografia_dia.cards_atendimentos : {};
+            const fechCards = (fech && fech.cards_atendimentos) ? fech.cards_atendimentos : {};
+
+            const canaisBase = [
+                { id: 'MGC', label: 'MGC', cal: 'Segunda', isEstojo: false },
+                { id: 'SPI', label: 'SPI', cal: 'Terça', isEstojo: false },
+                { id: 'SPC', label: 'SPC', cal: 'Quinta', isEstojo: false },
+                { id: 'MGI', label: 'MGI', cal: 'Sexta', isEstojo: false },
+                { id: 'VAREJO', label: 'VAREJO', cal: 'Fluxo Diário', isEstojo: false }
+            ];
+
+            const ufsEstojoAtivas = new Set([
+                ...Object.keys(cardsAtend00h['ESTOJO'] || {}),
+                ...Object.keys(fechCards['ESTOJO'] || {})
+            ]);
+            ['MGC', 'SPI', 'SPC', 'MGI'].forEach(ufEst => {
+                if (ufsEstojoAtivas.has(ufEst)) {
+                    canaisBase.push({ id: ufEst, label: `Est. ${ufEst}`, cal: 'Kit / Estojo', isEstojo: true });
+                }
+            });
+
+            let htmlMatriz = '';
+            let sumPrevPcs = 0, sumPrevCxs = 0;
+            let sumRealPcs = 0, sumRealCxs = 0;
+            let sumRealComPreviaPcs = 0, sumPrevComRealPcs = 0;
+            let sumPend00hPcs = 0, sumPend00hCxs = 0;
+            let sumLiveTotCxs = 0, sumLiveCarrCxs = 0, sumLiveRampaCxs = 0;
+
+            canaisBase.forEach(cfg => {
+                const d00 = _extrairCardDemanda00h(cardsAtend00h, cfg.id, cfg.isEstojo);
+                const dLive = _extrairCardFechamentoLive(fechCards, cfg.id, cfg.isEstojo);
+                const ondaWms = _buscarOndaRecenteCanalWMS(cfg.id, d00 ? d00.dataOnda : null);
+
+                const blPrev = ondaWms ? _extrairMacroBlocoWMS(cfg.isEstojo ? ondaWms.previa_kit : ondaWms.previa_carteira) : { pcs: 0, cxs: 0 };
+                const blRealWms = ondaWms ? _extrairMacroBlocoWMS(cfg.isEstojo ? ondaWms.real_kit : ondaWms.real_carteira) : { pcs: 0, cxs: 0 };
+
+                const dtOndaCurta = (ondaWms && ondaWms.data_onda)
+                    ? `${ondaWms.data_onda.substring(8, 10)}/${ondaWms.data_onda.substring(5, 7)}`
+                    : ((d00 && d00.dataOnda) ? `${d00.dataOnda.substring(8, 10)}/${d00.dataOnda.substring(5, 7)}` : '');
+
+                const usarDemandaComoReal = (cfg.id === 'VAREJO' && d00 && d00.totPcs > 0) || (blRealWms.pcs === 0 && d00 && d00.totPcs > 0);
+                const realPcs = usarDemandaComoReal ? d00.totPcs : blRealWms.pcs;
+                const realCxs = usarDemandaComoReal ? d00.totCx : blRealWms.cxs;
+                const perfilReal = (realCxs > 0 && realPcs > 0) ? Math.round(realPcs / realCxs) : null;
+
+                let stageHtml = '';
+                if (dLive && dLive.status_atend !== 'FINALIZADO') {
+                    stageHtml = `<span class="op-stage-pill op-st-live">EM LINHA</span>`;
+                } else if (d00 && d00.isWms) {
+                    stageHtml = `<span class="op-stage-pill op-st-wms">WMS</span>`;
+                } else if (d00 && d00.isParcial) {
+                    stageHtml = `<span class="op-stage-pill op-st-cart">EM CART.</span>`;
+                } else if (d00 && d00.pendPcs > 0) {
+                    stageHtml = `<span class="op-stage-pill op-st-live">NA FILA</span>`;
+                } else if ((dLive && dLive.status_atend === 'FINALIZADO') || blRealWms.pcs > 0) {
+                    stageHtml = `<span class="op-stage-pill op-st-ok">CONCLUÍDO</span>`;
+                } else {
+                    stageHtml = `<span class="op-stage-pill op-st-idle">AGUARD.</span>`;
+                }
+
+                const badgeAtraso = (d00 && d00.emAtraso && d00.pendPcs > 0)
+                    ? `<span class="op-stage-pill op-st-atr" title="${d00.motivoAtraso || 'Fora da tolerância de +1d útil'}">BACKLOG</span>`
+                    : '';
+
+                let colPreviaHtml = '';
+                if (cfg.id === 'VAREJO' && blPrev.pcs === 0) {
+                    colPreviaHtml = `<span class="op-val-main" style="color: #94a3b8; font-weight: 600;">Fluxo Diário</span><span class="op-val-sub">Contínuo</span>`;
+                } else if (blPrev.pcs > 0) {
+                    colPreviaHtml = `<strong class="op-val-main">${formatarNumeroInteiro(blPrev.pcs)}</strong><span class="op-val-sub">${formatarNumeroInteiro(blPrev.cxs)} cxs</span>`;
+                    if (d00 || dLive || blRealWms.pcs > 0) {
+                        sumPrevPcs += blPrev.pcs;
+                        sumPrevCxs += blPrev.cxs;
+                    }
+                } else {
+                    colPreviaHtml = `<span class="op-val-main" style="color: #475569;">—</span><span class="op-val-sub">Sem prévia</span>`;
+                }
+
+                let colRealHtml = '';
+                if (realPcs > 0) {
+                    const pfTxt = perfilReal ? ` · Pf ${perfilReal}` : '';
+                    colRealHtml = `<strong class="op-val-main">${formatarNumeroInteiro(realPcs)}</strong><span class="op-val-sub">${formatarNumeroInteiro(realCxs)} cxs${pfTxt}</span>`;
+                    if (d00 || dLive || blRealWms.pcs > 0) {
+                        sumRealPcs += realPcs;
+                        sumRealCxs += realCxs;
+                    }
+                } else {
+                    colRealHtml = `<span class="op-val-main" style="color: #475569;">—</span><span class="op-val-sub">Aguardando</span>`;
+                }
+
+                let colAderHtml = '';
+                if (cfg.id !== 'VAREJO' && blPrev.pcs > 0 && realPcs > 0) {
+                    const adOficial = (ondaWms && (cfg.isEstojo ? ondaWms.aderencia_pcs_kit : ondaWms.aderencia_pcs_carteira))
+                        || Math.round(Math.min(realPcs / blPrev.pcs, blPrev.pcs / realPcs) * 100);
+                    const deltaPct = Math.round(((realPcs - blPrev.pcs) / blPrev.pcs) * 100);
+                    const corAd = adOficial >= 90 ? '#34d399' : (adOficial >= 75 ? '#e2e8f0' : '#fbbf24');
+                    const deltaTxt = deltaPct === 0 ? 'Na prévia' : (deltaPct > 0 ? `+${deltaPct}% vol.` : `${deltaPct}% vol.`);
+                    colAderHtml = `<strong class="op-val-main" style="color: ${corAd};">${adOficial}%</strong><span class="op-val-sub">${deltaTxt}</span>`;
+                    sumRealComPreviaPcs += realPcs;
+                    sumPrevComRealPcs += blPrev.pcs;
+                } else {
+                    colAderHtml = `<span class="op-val-main" style="color: #475569;">—</span><span class="op-val-sub">${cfg.id === 'VAREJO' ? 'Diário' : 'Aguard.'}</span>`;
+                }
+
+                let colSaldo00hHtml = '';
+                if (d00 && d00.pendPcs > 0) {
+                    sumPend00hPcs += d00.pendPcs;
+                    sumPend00hCxs += d00.pendCx;
+                    const corSaldo = d00.emAtraso ? '#fb7185' : '#fbbf24';
+                    colSaldo00hHtml = `<strong class="op-val-main" style="color: ${corSaldo};">${formatarNumeroInteiro(d00.pendPcs)}</strong><span class="op-val-sub">${formatarNumeroInteiro(d00.pendCx)} cxs</span>`;
+                } else if ((d00 && d00.totPcs > 0) || blRealWms.pcs > 0) {
+                    colSaldo00hHtml = `<strong class="op-val-main" style="color: #34d399;">Zerado</strong><span class="op-val-sub">0 pend.</span>`;
+                } else {
+                    colSaldo00hHtml = `<span class="op-val-main" style="color: #475569;">—</span><span class="op-val-sub">Sem saldo</span>`;
+                }
+
+                let colLiveHtml = '';
+                if (dLive) {
+                    sumLiveTotCxs += dLive.total_cxs;
+                    sumLiveCarrCxs += dLive.loaded_cxs;
+                    sumLiveRampaCxs += dLive.rampa_cxs;
+                    const corBar = dLive.pct === 100 ? '#10b981' : 'linear-gradient(90deg, #10b981, #38bdf8)';
+                    const corTxt = dLive.pct === 100 ? '#34d399' : '#7dd3fc';
+                    colLiveHtml = `
+                        <div class="op-exp-bar-wrap">
+                            <div style="display: flex; align-items: baseline; gap: 6px; width: 100%; max-width: 118px; justify-content: space-between;">
+                                <strong style="color: ${corTxt}; font-size: 0.77rem;">${dLive.pct}%</strong>
+                                <span style="font-size: 0.61rem; color: #94a3b8;">${formatarNumeroInteiro(dLive.loaded_cxs + dLive.rampa_cxs)}/${formatarNumeroInteiro(dLive.total_cxs)}</span>
+                            </div>
+                            <div class="op-mini-progress"><div class="op-mini-progress-fill" style="width: ${dLive.pct}%; background: ${corBar};"></div></div>
+                            <span class="op-val-sub" style="margin-top: 0;">Carr <strong style="color:#cbd5e1;">${formatarNumeroInteiro(dLive.loaded_cxs)}</strong> · Rampa <strong style="color:#7dd3fc;">${formatarNumeroInteiro(dLive.rampa_cxs)}</strong></span>
+                        </div>`;
+                } else if (d00 && d00.isWms) {
+                    colLiveHtml = `<span class="op-val-main" style="color: #cbd5e1; font-size: 0.72rem;">Aguard. Cartonizar</span><span class="op-val-sub">${formatarNumeroInteiro(d00.pendCx)} cxs WMS</span>`;
+                } else if (d00 && d00.pendCx > 0) {
+                    colLiveHtml = `<strong class="op-val-main" style="color: #fbbf24;">Na Fila</strong><span class="op-val-sub">${formatarNumeroInteiro(d00.pendCx)} cxs</span>`;
+                } else if (blRealWms.pcs > 0) {
+                    colLiveHtml = `<strong class="op-val-main" style="color: #34d399; font-size: 0.74rem;">✓ 100% Expedido</strong><span class="op-val-sub">Encerrado</span>`;
+                } else {
+                    colLiveHtml = `<span class="op-val-main" style="color: #475569;">—</span><span class="op-val-sub">Sem TU ativa</span>`;
+                }
+
+                const subCanalTxt = dtOndaCurta ? `${cfg.cal} · Onda ${dtOndaCurta}` : cfg.cal;
+                const acaoCanalClick = dLive
+                    ? "irParaAba('tab-fechamento')"
+                    : (d00 ? "irParaAba('tab-demanda-diaria')" : `irParaAbaWMSCanal('${cfg.id}', ${cfg.isEstojo})`);
+
+                htmlMatriz += `
+                    <tr>
+                        <td class="op-cell-click op-drill" onclick="${acaoCanalClick}">
+                            <div class="op-canal-wrap">
+                                <div class="op-canal-left">
+                                    <span class="op-canal-nome">${cfg.label} ${badgeAtraso}</span>
+                                    <span class="op-canal-sub">${subCanalTxt}</span>
+                                </div>
+                                ${stageHtml}
+                            </div>
+                        </td>
+                        <td class="op-cell-click op-drill" onclick="irParaAbaWMSCanal('${cfg.id}', ${cfg.isEstojo})" title="Ver Prévia WMS de ${cfg.label}">${colPreviaHtml}</td>
+                        <td class="op-cell-click op-drill" onclick="irParaAbaWMSCanal('${cfg.id}', ${cfg.isEstojo})" title="Ver Demanda Real WMS de ${cfg.label}">${colRealHtml}</td>
+                        <td class="op-cell-click op-drill" onclick="irParaAbaWMSCanal('${cfg.id}', ${cfg.isEstojo})" title="Ver Aderência WMS de ${cfg.label}">${colAderHtml}</td>
+                        <td class="op-cell-click op-drill" onclick="irParaAba('tab-demanda-diaria')" title="Ver Fotografia 00h em Demanda Diária">${colSaldo00hHtml}</td>
+                        <td class="op-cell-click op-drill" onclick="irParaAba('tab-fechamento')" title="Ver Bipagem Ao Vivo em Fechamento">${colLiveHtml}</td>
+                    </tr>`;
+            });
+
+            setHtmlSeguro('op-tbody-matriz', htmlMatriz);
+
+            const adMediaCiclo = (sumPrevComRealPcs > 0 && sumRealComPreviaPcs > 0)
+                ? `${Math.round(Math.min(sumRealComPreviaPcs / sumPrevComRealPcs, sumPrevComRealPcs / sumRealComPreviaPcs) * 100)}%`
+                : '—';
+            const pctLiveFoot = sumLiveTotCxs > 0
+                ? `${Math.floor(((sumLiveCarrCxs + sumLiveRampaCxs) / sumLiveTotCxs) * 100)}%`
+                : '—';
+
+            setHtmlSeguro('op-tfoot-matriz', `
+                <tr class="op-foot-row">
+                    <td style="text-align: left; padding-left: 6px;">CONSOLIDADO DO CICLO</td>
+                    <td>${sumPrevPcs > 0 ? formatarNumeroInteiro(sumPrevPcs) : '—'}<small style="display:block; font-size:0.60rem; color:#94a3b8; font-weight:600;">${sumPrevCxs > 0 ? formatarNumeroInteiro(sumPrevCxs) + ' cxs' : ''}</small></td>
+                    <td>${sumRealPcs > 0 ? formatarNumeroInteiro(sumRealPcs) : '—'}<small style="display:block; font-size:0.60rem; color:#94a3b8; font-weight:600;">${sumRealCxs > 0 ? formatarNumeroInteiro(sumRealCxs) + ' cxs' : ''}</small></td>
+                    <td><span style="color: #6ee7b7; font-weight: 800;">${adMediaCiclo}</span></td>
+                    <td style="color: #fbbf24;">${formatarNumeroInteiro(sumPend00hPcs)}<small style="display:block; font-size:0.60rem; color:#94a3b8; font-weight:600;">${formatarNumeroInteiro(sumPend00hCxs)} cxs 00h</small></td>
+                    <td><span style="color: #2dd4bf;">${pctLiveFoot}</span><small style="display:block; font-size:0.60rem; color:#94a3b8; font-weight:600;">Carr ${formatarNumeroInteiro(sumLiveCarrCxs)} · Rampa ${formatarNumeroInteiro(sumLiveRampaCxs)}</small></td>
+                </tr>
+            `);
+
+            // 4. Painel 03 (Direita): Pulso da Expedição Agora (Barras Limpas Sem Caixinhas)
+            if (fech) {
+                let totCarr = 0, totRampa = 0, totPend = 0, totGeral = 0;
+                const chipsAtivos = [];
+
+                Object.keys(fechCards).forEach(at => {
+                    const ufs = fechCards[at] || {};
+                    Object.keys(ufs).forEach(uf => {
+                        const c = ufs[uf];
+                        if (!c) return;
+                        totGeral += Number(c.total_cxs) || 0;
+                        totCarr += Number(c.loaded_cxs) || 0;
+                        totRampa += Number(c.rampa_cxs) || 0;
+                        totPend += Number(c.pending_cxs) || 0;
+                        const rot = at === 'ESTOJO' ? `Est. ${uf}` : (at === 'VAREJO' || uf === 'SP' ? 'VAREJO' : uf);
+                        chipsAtivos.push({
+                            rotulo: rot,
+                            pct: Number(c.pct) || 0,
+                            status: c.status_atend || 'PENDENTE',
+                            carr: Number(c.loaded_cxs) || 0,
+                            rampa: Number(c.rampa_cxs) || 0,
+                            pend: Number(c.pending_cxs) || 0
+                        });
+                    });
+                });
+
+                const pctGeral = fech.progresso_geral_pct !== undefined
+                    ? Number(fech.progresso_geral_pct)
+                    : (totGeral > 0 ? Math.floor(((totCarr + totRampa) / totGeral) * 100) : 0);
+
+                setTextoSeguro('op-exp-pct-geral', `${pctGeral}%`);
+                setEstiloSeguro('op-exp-bar-geral', 'width', `${Math.min(100, Math.max(0, pctGeral))}%`);
+                setTextoSeguro('op-exp-carr', formatarNumeroInteiro(totCarr));
+                setTextoSeguro('op-exp-rampa', formatarNumeroInteiro(totRampa));
+                const valPendSap = fech.total_pending_cxs_geral !== undefined ? fech.total_pending_cxs_geral : totPend;
+                setTextoSeguro('op-exp-pend', formatarNumeroInteiro(valPendSap));
+                setEstiloSeguro('op-exp-pend', 'color', Number(valPendSap) > 0 ? '#fbbf24' : '#34d399');
+
+                if (chipsAtivos.length > 0) {
+                    chipsAtivos.sort((a, b) => b.pct - a.pct);
+                    const htmlChips = chipsAtivos.map(ch => {
+                        const cor = ch.status === 'FINALIZADO' ? '#34d399' : (ch.pct > 0 ? '#38bdf8' : '#fbbf24');
+                        const grad = ch.status === 'FINALIZADO' ? '#10b981' : 'linear-gradient(90deg, #10b981, #38bdf8)';
+                        return `
+                            <div class="op-rampa-row op-drill" onclick="irParaAba('tab-fechamento')">
+                                <div class="op-rampa-row-top">
+                                    <div style="display: flex; align-items: center; gap: 7px;">
+                                        <strong style="color: #f1f5f9;">${ch.rotulo}</strong>
+                                        <span style="color: ${cor}; font-weight: 800;">${ch.pct}%</span>
+                                    </div>
+                                    <span style="color: #64748b; font-size: 0.65rem; font-feature-settings: 'tnum' on;">
+                                        Carr <strong style="color:#cbd5e1;">${formatarNumeroInteiro(ch.carr)}</strong> &middot;
+                                        Rampa <strong style="color:#7dd3fc;">${formatarNumeroInteiro(ch.rampa)}</strong> &middot;
+                                        Pend <strong style="color:${ch.pend > 0 ? '#fbbf24' : '#64748b'};">${formatarNumeroInteiro(ch.pend)}</strong>
+                                    </span>
+                                </div>
+                                <div class="op-slim-bar" style="height: 3.5px; margin: 0;">
+                                    <div class="op-slim-bar-fill" style="width: ${ch.pct}%; background: ${grad};"></div>
+                                </div>
+                            </div>`;
+                    }).join('');
+                    setHtmlSeguro('op-exp-canais-ativos', htmlChips);
+                } else {
+                    setHtmlSeguro('op-exp-canais-ativos', `<div style="color: #34d399; font-size: 0.74rem; padding: 12px 0;">✓ Nenhum atendimento pendente em rampa agora</div>`);
+                }
+            }
+
+            // 5. Painel 02 (Caminho 2): Resumo Enxuto do Mês & Filas FIFO (Linhas 1 a 3)
+            if (dashTU) {
+                const pendObj = dashTU.pendencias_por_canal || {};
+                const totTusPend = (Number(pendObj.varejo) || 0) + (Number(pendObj.carteira) || 0) + (Number(pendObj.estojo) || 0) + (Number(pendObj.outras) || 0);
+                setTextoSeguro('op-tu-pendentes', formatarNumeroInteiro(totTusPend));
+                const carrPend = Number(dashTU.carretas_pendentes || 0);
+                setTextoSeguro('op-tu-carretas', formatarNumeroInteiro(carrPend));
+                setEstiloSeguro('op-tu-carretas', 'color', carrPend > 0 ? '#fbbf24' : '#34d399');
+
+                const preencherFifo = (objFifo, qtdPend, idRow, idUf, idMain, idQtd, idDot) => {
+                    const q = Number(qtdPend) || 0;
+                    const temFila = Boolean(objFifo) || q > 0;
+                    if (objFifo) {
+                        setTextoSeguro(idUf, objFifo.uf || '--');
+                        setTextoSeguro(idMain, `${objFifo.carreta} (${objFifo.tu_resumida})`);
+                    } else {
+                        setTextoSeguro(idUf, 'OK');
+                        setTextoSeguro(idMain, 'Fila livre • Sem pendências');
+                    }
+                    const elQ = document.getElementById(idQtd);
+                    if (elQ) {
+                        elQ.textContent = q > 0 ? `${q} ${q === 1 ? 'TU' : 'TUs'}` : 'Livre';
+                        elQ.className = q > 0 ? 'op-stage-pill op-st-cart' : 'op-stage-pill op-st-ok';
+                    }
+                    const elRow = document.getElementById(idRow);
+                    if (elRow) {
+                        elRow.classList.toggle('is-active-queue', temFila);
+                    }
+                    setEstiloSeguro(idDot, 'background', temFila ? '#fbbf24' : '#34d399');
+                };
+
+                preencherFifo(dashTU.proxima_carteira, pendObj.carteira, 'op-row-fifo-cart', 'op-fifo-cart-uf', 'op-fifo-cart-main', 'op-fifo-cart-qtd', 'op-fifo-cart-dot');
+                preencherFifo(dashTU.proxima_varejo, pendObj.varejo, 'op-row-fifo-var', 'op-fifo-var-uf', 'op-fifo-var-main', 'op-fifo-var-qtd', 'op-fifo-var-dot');
+                preencherFifo(dashTU.proxima_estojo, pendObj.estojo, 'op-row-fifo-est', 'op-fifo-est-uf', 'op-fifo-est-main', 'op-fifo-est-qtd', 'op-fifo-est-dot');
+
+                const chavesMeses = Object.keys(dashTU.totais_por_mes || {}).sort();
+                const ultMesKey = chavesMeses.length ? chavesMeses[chavesMeses.length - 1] : '';
+                if (ultMesKey) {
+                    const [aM, mM] = ultMesKey.split('-');
+                    const siglasMes = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+                    setTextoSeguro('op-mes-badge', `${siglasMes[(parseInt(mM, 10) || 1) - 1]}/${String(aM).slice(-2)}`);
+                }
+
+                const pcsMes = Number(dashTU.pecas_total_mes) || 0;
+                const pcsLnMes = Number(dashTU.pecas_ln_mes) || 0;
+                const pcsGvMes = Number(dashTU.pecas_gv_mes) || 0;
+                const cxsMes = Number(dashTU.caixas_total_mes) || 0;
+                const cxsLnMes = Number(dashTU.caixas_ln_mes) || 0;
+                const cxsGvMes = Number(dashTU.caixas_gv_mes) || 0;
+
+                const pctLnPcs = pcsMes > 0 ? Math.round((pcsLnMes / pcsMes) * 100) : 50;
+                const pctGvPcs = pcsMes > 0 ? (100 - pctLnPcs) : 50;
+                setTextoSeguro('op-mes-pecas', formatarNumeroInteiro(pcsMes));
+                setTextoSeguro('op-mes-mix-pcs', `LN ${formatarCompactoBarra(pcsLnMes) || '0'} (${pctLnPcs}%) · GV ${formatarCompactoBarra(pcsGvMes) || '0'} (${pctGvPcs}%)`);
+                setEstiloSeguro('op-mes-bar-ln', 'width', `${pctLnPcs}%`);
+
+                const elCellPcs = document.getElementById('op-cell-mes-pecas');
+                if (elCellPcs) {
+                    elCellPcs.title = `Peças no mês — LN: ${formatarNumeroInteiro(pcsLnMes)} (${pctLnPcs}%) | GV: ${formatarNumeroInteiro(pcsGvMes)} (${pctGvPcs}%)`;
+                }
+
+                setTextoSeguro('op-mes-caixas', formatarNumeroInteiro(cxsMes));
+                setTextoSeguro('op-mes-caixas-det', `LN ${formatarCompactoBarra(cxsLnMes) || '0'} · GV ${formatarCompactoBarra(cxsGvMes) || '0'}`);
+                const elCellCxs = document.getElementById('op-cell-mes-caixas');
+                if (elCellCxs) {
+                    elCellCxs.title = `Caixas no mês — LN: ${formatarNumeroInteiro(cxsLnMes)} | GV: ${formatarNumeroInteiro(cxsGvMes)}`;
+                }
+
+                const pfMes = cxsMes > 0 ? Math.round(pcsMes / cxsMes) : 0;
+                const pfLnMes = cxsLnMes > 0 ? Math.round(pcsLnMes / cxsLnMes) : 0;
+                const pfGvMes = cxsGvMes > 0 ? Math.round(pcsGvMes / cxsGvMes) : 0;
+                setTextoSeguro('op-mes-perfil', String(pfMes));
+                setTextoSeguro('op-mes-perfil-det', `LN ${pfLnMes} · GV ${pfGvMes}`);
+                const elCellPf = document.getElementById('op-cell-mes-perfil');
+                if (elCellPf) {
+                    elCellPf.title = `Perfil médio mensal — Geral: ${pfMes} pç/cx | LN: ${pfLnMes} pç/cx | GV: ${pfGvMes} pç/cx`;
+                }
+            }
+
+            // 6. Painel 02 (4ª Linha da Fila Direita): Piso • Movimentações 24h
+            if (mov) {
+                const totDia = Number(mov.total_dia) || 0;
+                const pendHoje = Number(mov.pendentes_hoje) || 0;
+                const pendAnt = Number(mov.pendentes_antigas) || 0;
+                const qtdIE = Array.isArray(mov.tabela_ie) ? mov.tabela_ie.length : 0;
+                const qtdCF = Array.isArray(mov.tabela_cf) ? mov.tabela_cf.length : 0;
+
+                const visTurnos = (mov.resumo_turnos && (mov.resumo_turnos.diario || mov.resumo_turnos)) || {};
+                const somarTurno = ch => Object.values(visTurnos[ch] || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+                const movT1 = somarTurno('1º Turno');
+                const movT2 = somarTurno('2º Turno');
+                const movT3 = somarTurno('3º Turno');
+
+                const elRowPiso = document.getElementById('op-row-piso-queue');
+                const elMovMain = document.getElementById('op-mov-main-line');
+                const elMovBadge = document.getElementById('op-mov-badge');
+                const sufixoCad = `IE ${qtdIE} · CF ${qtdCF}`;
+
+                if (elRowPiso) {
+                    elRowPiso.classList.toggle('is-alert-queue', pendAnt > 0);
+                    elRowPiso.classList.toggle('is-active-queue', pendAnt === 0 && (pendHoje > 0 || (qtdIE + qtdCF) > 0));
+                    elRowPiso.title = `Solicitações hoje: ${formatarNumeroInteiro(totDia)} (1ºT: ${movT1} | 2ºT: ${movT2} | 3ºT: ${movT3}) • Pendentes hoje: ${pendHoje} • Antigas: ${pendAnt} • Etiqueta (IE): ${qtdIE} • Fixo (CF): ${qtdCF}`;
+                }
+
+                if (pendAnt > 0) {
+                    if (elMovMain) {
+                        elMovMain.textContent = `${formatarNumeroInteiro(pendAnt)} antiga(s) + ${formatarNumeroInteiro(pendHoje)} hoje • ${sufixoCad}`;
+                    }
+                    if (elMovBadge) {
+                        elMovBadge.textContent = `${pendAnt} Antiga(s)`;
+                        elMovBadge.className = 'op-stage-pill op-st-atr';
+                    }
+                    setEstiloSeguro('op-mov-dot', 'background', '#fb7185');
+                } else if (pendHoje > 0) {
+                    if (elMovMain) {
+                        elMovMain.textContent = `${formatarNumeroInteiro(pendHoje)} em fila hoje (de ${formatarNumeroInteiro(totDia)}) • ${sufixoCad}`;
+                    }
+                    if (elMovBadge) {
+                        elMovBadge.textContent = `${pendHoje} em Fila`;
+                        elMovBadge.className = 'op-stage-pill op-st-cart';
+                    }
+                    setEstiloSeguro('op-mov-dot', 'background', '#fbbf24');
+                } else {
+                    const resumoDiaTxt = totDia > 0 ? `Sem pendências • ${formatarNumeroInteiro(totDia)} atend. hoje` : 'Sem pendências';
+                    if (elMovMain) {
+                        elMovMain.textContent = `${resumoDiaTxt} · ${sufixoCad}`;
+                    }
+                    if (elMovBadge) {
+                        if ((qtdIE + qtdCF) > 0) {
+                            elMovBadge.textContent = `${qtdIE + qtdCF} Cad.`;
+                            elMovBadge.className = 'op-stage-pill op-st-cart';
+                        } else {
+                            elMovBadge.textContent = '✓ Zerada';
+                            elMovBadge.className = 'op-stage-pill op-st-ok';
+                        }
+                    }
+                    setEstiloSeguro('op-mov-dot', 'background', (qtdIE + qtdCF) > 0 ? '#fbbf24' : '#34d399');
+                }
+            }
+
+            // 7A. Painel 02 (Inferior Esquerdo): Progresso de Carretas Alocadas (Controle de TUs) + Cartão de Peças/Caixas Pendentes
+            (function renderizarAlocacaoControleTUs() {
+                const elBadgeTop = document.getElementById('op-atend-badge');
+                const elQtdPill = document.getElementById('op-atend-qtd-pill');
+                const elCardPend = document.getElementById('op-pend-alocar-card');
+                const elTitlePend = document.getElementById('op-pend-card-title');
+                const elTuPill = document.getElementById('op-pend-carretas-pill');
+                const elVisBox = document.getElementById('op-atend-visual-box');
+
+                if (dashTU) {
+                    const progAloc = dashTU.progresso_alocacao || null;
+                    const itensProg = (progAloc && Array.isArray(progAloc.atendimentos)) ? progAloc.atendimentos : [];
+
+                    const pctAloc = Math.min(100, Math.max(0, Number(progAloc && progAloc.pct !== undefined ? progAloc.pct : dashTU.progresso_pct) || 0));
+                    const pendObj = dashTU.pendencias_por_canal || {};
+                    const totTusPend = dashTU.pendencias_por_canal
+                        ? ((Number(pendObj.varejo) || 0) + (Number(pendObj.carteira) || 0) + (Number(pendObj.estojo) || 0) + (Number(pendObj.outras) || 0))
+                        : (Number(dashTU.carretas_pendentes) || 0);
+
+                    const carrPend = (progAloc && progAloc.pendentes !== undefined)
+                        ? Number(progAloc.pendentes) || 0
+                        : (Number(dashTU.carretas_pendentes) || 0);
+                    const carrAloc = (progAloc && progAloc.alocadas !== undefined) ? Number(progAloc.alocadas) || 0 : null;
+                    const carrTotal = (progAloc && progAloc.total !== undefined) ? Number(progAloc.total) || 0 : null;
+
+                    const pcsPend = Number(dashTU.pecas_pendentes) || 0;
+                    const pcsLnPend = Number(dashTU.pecas_ln_pend) || 0;
+                    const pcsGvPend = Number(dashTU.pecas_gv_pend) || 0;
+
+                    const cxsPend = Number(dashTU.caixas_pendentes) || 0;
+                    const cxsLnPend = Number(dashTU.caixas_ln_pend) || 0;
+                    const cxsGvPend = Number(dashTU.caixas_gv_pend) || 0;
+
+                    const atendLista = itensProg.length > 0
+                        ? itensProg.map(a => a.label)
+                        : (Array.isArray(dashTU.atendimentos_em_andamento)
+                            ? dashTU.atendimentos_em_andamento.map(s => String(s || '').trim()).filter(s => s && !/^(nenhum|sem\s+|--|-+)$/i.test(s))
+                            : []);
+
+                    setTextoSeguro('op-atend-pct-geral', `${pctAloc}%`);
+                    setEstiloSeguro('op-atend-bar-geral', 'width', `${pctAloc}%`);
+
+                    if (elBadgeTop) {
+                        if (atendLista.length > 0) {
+                            elBadgeTop.textContent = atendLista.length <= 3 ? atendLista.join(' • ') : `${atendLista.length} ATENDIMENTOS`;
+                            elBadgeTop.className = 'op-stage-pill op-st-live';
+                            elBadgeTop.title = `Atendimentos considerados no progresso: ${atendLista.join(', ')}`;
+                        } else {
+                            elBadgeTop.textContent = carrPend > 0 ? 'ALOCAÇÃO ATIVA' : '100% ALOCADO';
+                            elBadgeTop.className = carrPend > 0 ? 'op-stage-pill op-st-live' : 'op-stage-pill op-st-ok';
+                            elBadgeTop.title = 'Status de alocação de carretas no Controle de TUs';
+                        }
+                    }
+
+                    if (elQtdPill) {
+                        elQtdPill.textContent = carrPend > 0
+                            ? `${formatarNumeroInteiro(carrPend)} ${carrPend === 1 ? 'carr. pend.' : 'carr. pend.'}`
+                            : '✓ Alocado';
+                        elQtdPill.className = carrPend > 0 ? 'op-stage-pill op-st-cart' : 'op-stage-pill op-st-ok';
+                    }
+
+                    // Legenda exata das carretas alocadas e quais atendimentos entram na conta
+                    if (carrTotal !== null && carrTotal > 0) {
+                        if (itensProg.length === 1) {
+                            setTextoSeguro('op-atend-caption', `${formatarNumeroInteiro(carrAloc)}/${formatarNumeroInteiro(carrTotal)} carretas alocadas • ${itensProg[0].label}`);
+                        } else if (itensProg.length > 1) {
+                            const detalheCanais = itensProg.map(a => `${a.label} ${a.alocadas}/${a.total}`).join(' · ');
+                            setTextoSeguro('op-atend-caption', `${formatarNumeroInteiro(carrAloc)}/${formatarNumeroInteiro(carrTotal)} carr. • ${detalheCanais}`);
+                        } else {
+                            setTextoSeguro('op-atend-caption', `${formatarNumeroInteiro(carrAloc)}/${formatarNumeroInteiro(carrTotal)} carretas alocadas`);
+                        }
+                        if (elVisBox) {
+                            const tipDet = itensProg.map(a => `${a.label}: ${a.alocadas}/${a.total} carretas (${a.pct}% • ${a.pendentes} pend.)`).join(' | ');
+                            elVisBox.title = tipDet ? `Progresso de carretas alocadas — ${tipDet}` : 'Clique para abrir o Controle de TUs';
+                        }
+                    } else if (carrPend === 0 && totTusPend === 0) {
+                        setTextoSeguro('op-atend-caption', 'Todas as carretas da janela alocadas');
+                        if (elVisBox) elVisBox.title = 'Nenhuma carreta pendente de alocação • Clique para abrir Controle de TUs';
+                    } else {
+                        const parteAtend = atendLista.length > 0 ? `${atendLista.join(', ')} • ` : '';
+                        setTextoSeguro('op-atend-caption', `${parteAtend}${formatarNumeroInteiro(carrPend)} ${carrPend === 1 ? 'carreta pendente' : 'carretas pendentes'}`);
+                    }
+
+                    // Cartãozinho de Peças e Caixas Pendentes de Alocar
+                    const zeradoPend = (pcsPend === 0 && cxsPend === 0 && totTusPend === 0 && carrPend === 0);
+                    if (elCardPend) elCardPend.classList.toggle('is-clear', zeradoPend);
+                    if (elTitlePend) elTitlePend.textContent = zeradoPend ? 'Alocação Zerada' : 'Pendente de Alocar';
+                    if (elTuPill) {
+                        elTuPill.textContent = totTusPend > 0
+                            ? `${formatarNumeroInteiro(totTusPend)} ${totTusPend === 1 ? 'TU pend.' : 'TUs pend.'}`
+                            : '✓ Livre';
+                        elTuPill.className = totTusPend > 0 ? 'op-stage-pill op-st-cart' : 'op-stage-pill op-st-ok';
+                    }
+
+                    setTextoSeguro('op-pend-alocar-pcs', formatarNumeroInteiro(pcsPend));
+                    setTextoSeguro('op-pend-alocar-pcs-sub', `LN ${formatarCompactoBarra(pcsLnPend) || '0'} · GV ${formatarCompactoBarra(pcsGvPend) || '0'}`);
+                    setEstiloSeguro('op-pend-alocar-pcs', 'color', pcsPend > 0 ? '#fbbf24' : '#34d399');
+
+                    setTextoSeguro('op-pend-alocar-cxs', formatarNumeroInteiro(cxsPend));
+                    setTextoSeguro('op-pend-alocar-cxs-sub', `LN ${formatarCompactoBarra(cxsLnPend) || '0'} · GV ${formatarCompactoBarra(cxsGvPend) || '0'}`);
+                    setEstiloSeguro('op-pend-alocar-cxs', 'color', cxsPend > 0 ? '#7dd3fc' : '#34d399');
+                } else {
+                    setTextoSeguro('op-atend-pct-geral', '--%');
+                    setEstiloSeguro('op-atend-bar-geral', 'width', '0%');
+                    setTextoSeguro('op-atend-caption', 'Aguardando dados do Controle de TUs...');
+                    setTextoSeguro('op-pend-alocar-pcs', '--');
+                    setTextoSeguro('op-pend-alocar-pcs-sub', 'LN -- · GV --');
+                    setTextoSeguro('op-pend-alocar-cxs', '--');
+                    setTextoSeguro('op-pend-alocar-cxs-sub', 'LN -- · GV --');
+                }
+            })();
+
+            // 7B. Painel 02 (5ª Linha da Fila Direita: Alerta de Preenchimento PD) & Painel 03 (Capacidade por Setor)
+            const pdObj = (typeof window.dadosPD !== 'undefined' && window.dadosPD)
+                ? window.dadosPD : ((typeof dadosPD !== 'undefined') ? dadosPD : null);
+
+            (function renderizarAlertaFilaPD() {
+                const elRowPd = document.getElementById('op-row-pd-queue');
+                const elDotPd = document.getElementById('op-pd-dot');
+                const elLblPd = document.getElementById('op-pd-lbl');
+                const elMainPd = document.getElementById('op-pd-main-line');
+                const elBadgePd = document.getElementById('op-pd-badge');
+
+                if (!pdObj) {
+                    if (elRowPd) {
+                        elRowPd.classList.remove('is-alert-queue', 'is-active-queue');
+                        elRowPd.title = 'Aguardando sincronização do PD Digital';
+                    }
+                    if (elLblPd) elLblPd.textContent = 'Digital';
+                    if (elMainPd) elMainPd.textContent = 'Aguardando dados do PD Digital...';
+                    if (elBadgePd) {
+                        elBadgePd.textContent = 'Aguard.';
+                        elBadgePd.className = 'op-stage-pill op-st-idle';
+                    }
+                    if (elDotPd) {
+                        elDotPd.style.background = '#64748b';
+                        elDotPd.style.boxShadow = 'none';
+                        elDotPd.style.animation = 'none';
+                    }
+                    return;
+                }
+
+                const pendLista = Array.isArray(pdObj.alertas_pendentes)
+                    ? pdObj.alertas_pendentes
+                        .map(s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
+                        .filter(Boolean)
+                    : [];
+
+                if (pendLista.length > 0) {
+                    const qtdPend = pendLista.length;
+                    const txtPend = `${qtdPend} ${qtdPend === 1 ? 'Pendência' : 'Pendências'} de preenchimento`;
+                    if (elRowPd) {
+                        elRowPd.classList.add('is-alert-queue');
+                        elRowPd.classList.remove('is-active-queue');
+                        elRowPd.title = `${txtPend} no PD Digital • Clique para abrir o PD Digital`;
+                    }
+                    if (elLblPd) elLblPd.textContent = 'Pend.';
+                    if (elMainPd) elMainPd.textContent = txtPend;
+                    if (elBadgePd) {
+                        elBadgePd.textContent = `⚠ ${qtdPend}`;
+                        elBadgePd.className = 'op-stage-pill op-st-atr';
+                    }
+                    if (elDotPd) {
+                        elDotPd.style.background = '#fb7185';
+                        elDotPd.style.boxShadow = '0 0 8px #fb7185';
+                        elDotPd.style.animation = 'pulsar 1.6s infinite ease-in-out';
+                    }
+                } else {
+                    if (elRowPd) {
+                        elRowPd.classList.remove('is-alert-queue', 'is-active-queue');
+                        elRowPd.title = 'PD Digital preenchido sem pendências • Clique para abrir';
+                    }
+                    if (elLblPd) elLblPd.textContent = 'OK';
+                    if (elMainPd) elMainPd.textContent = 'Preenchimento em dia • Sem pendências';
+                    if (elBadgePd) {
+                        elBadgePd.textContent = '✓ Em dia';
+                        elBadgePd.className = 'op-stage-pill op-st-ok';
+                    }
+                    if (elDotPd) {
+                        elDotPd.style.background = '#34d399';
+                        elDotPd.style.boxShadow = 'none';
+                        elDotPd.style.animation = 'none';
+                    }
+                }
+            })();
+
+            if (pdObj) {
+                const mapaHoras = pdObj.horas_reais_map || pdObj.capacidade_horas_map || {};
+                let escopoUso = 'DIRETO';
+                let dtUso = pdObj.data_padrao_setor ? formatarDataParaInput(pdObj.data_padrao_setor) : '';
+                let blocoDia = dtUso ? normalizarBlocoHorasReal(mapaHoras[`${dtUso}_DIRETO_GERAL`]) : null;
+
+                if (!blocoDia || blocoDia.resumo.hc_escalado === 0) {
+                    const datasDir = Object.keys(mapaHoras)
+                        .filter(k => /^\d{4}-\d{2}-\d{2}_DIRETO_GERAL$/.test(k))
+                        .map(k => k.substring(0, 10))
+                        .sort((a, b) => b.localeCompare(a));
+                    for (const dCand of datasDir) {
+                        const blCand = normalizarBlocoHorasReal(mapaHoras[`${dCand}_DIRETO_GERAL`]);
+                        if (blCand && blCand.resumo.hc_escalado > 0) {
+                            dtUso = dCand;
+                            blocoDia = blCand;
+                            break;
+                        }
+                    }
+                }
+                if (!blocoDia || blocoDia.resumo.hc_escalado === 0) {
+                    escopoUso = 'TOTAL';
+                    const datasTot = Object.keys(mapaHoras)
+                        .filter(k => /^\d{4}-\d{2}-\d{2}_TOTAL_GERAL$/.test(k))
+                        .map(k => k.substring(0, 10))
+                        .sort((a, b) => b.localeCompare(a));
+                    for (const dCand of datasTot) {
+                        const blCand = normalizarBlocoHorasReal(mapaHoras[`${dCand}_TOTAL_GERAL`]);
+                        if (blCand && blCand.resumo.hc_escalado > 0) {
+                            dtUso = dCand;
+                            blocoDia = blCand;
+                            break;
+                        }
+                    }
+                }
+
+                if (dtUso) {
+                    const [, mH, dH] = dtUso.split('-');
+                    setTextoSeguro('op-horas-badge', `${escopoUso === 'DIRETO' ? 'OP. DIRETA' : 'GERAL'} • ${dH}/${mH}`);
+                }
+
+                renderizarOnePageSetoresHoras(pdObj, dtUso, escopoUso, blocoDia);
+            } else {
+                renderizarOnePageSetoresHoras(null, '', 'DIRETO', null);
+            }
+        }
+
+        // Plugin Chart.js: rótulos de horas direto acima de cada coluna + balãozinho "⚠ Pendente de informação"
+        const onePageSetoresPendentePlugin = {
+            id: 'onePageSetoresPendentePlugin',
+            afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales } = chart;
+                if (!ctx || !chartArea || !scales || !scales.x || !scales.y) return;
+
+                // A. Número de horas direto acima de cada coluna (dispensa tooltip preto no hover)
+                ctx.save();
+                chart.data.datasets.forEach((dataset, dsIdx) => {
+                    if (!chart.isDatasetVisible(dsIdx)) return;
+                    const meta = chart.getDatasetMeta(dsIdx);
+                    const corTxt = dsIdx === 0 ? '#bae6fd' : '#99f6e4';
+
+                    meta.data.forEach((barEl, idx) => {
+                        const rawVal = dataset.data[idx];
+                        if (rawVal === null || rawVal === undefined || isNaN(rawVal) || Number(rawVal) <= 0) return;
+
+                        const txt = `${formatarHorasBR(rawVal)}h`;
+                        const barW = barEl.width || 40;
+                        const fontSize = barW < 34 ? 9.5 : 10.5;
+                        const yLbl = Math.max(chartArea.top + 8, barEl.y - 9);
+
+                        ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.shadowColor = 'rgba(6, 12, 26, 0.92)';
+                        ctx.shadowBlur = 4;
+                        ctx.fillStyle = corTxt;
+                        ctx.fillText(txt, barEl.x, yLbl);
+                    });
+                });
+                ctx.restore();
+
+                // B. Colunas fantasma + balãozinho "⚠ Pendente de informação" em áreas sem apontamento
+                const pendentes = (chart && chart.options && chart.options._pendentesIndices) || {};
+                const idxs = Object.keys(pendentes).filter(k => pendentes[k]).map(Number);
+                if (!idxs.length) return;
+
+                const totalCols = Math.max(1, (chart.data && chart.data.labels) ? chart.data.labels.length : 1);
+                const slotW = (chartArea.right - chartArea.left) / totalCols;
+                const yBase = scales.y.getPixelForValue(0);
+                const chartH = Math.max(40, yBase - chartArea.top);
+
+                ctx.save();
+                idxs.forEach(i => {
+                    const xCenter = scales.x.getPixelForValue(i);
+                    if (!isFinite(xCenter)) return;
+
+                    // 1. Duas colunas fantasma tracejadas (mesma proporção mais encorpada)
+                    const ghostW = Math.min(46, Math.max(18, slotW * 0.24));
+                    const ghostGap = Math.min(10, Math.max(5, slotW * 0.05));
+                    const ghostH = Math.min(54, Math.max(28, chartH * 0.30));
+                    const yGhostTop = yBase - ghostH;
+
+                    ctx.save();
+                    ctx.setLineDash([3, 3]);
+                    ctx.fillStyle = 'rgba(245, 158, 11, 0.045)';
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+                    ctx.lineWidth = 1;
+
+                    const xLeftBar = xCenter - ghostW - (ghostGap / 2);
+                    const xRightBar = xCenter + (ghostGap / 2);
+                    desenharRetanguloArredondado(ctx, xLeftBar, yGhostTop, ghostW, ghostH, 5);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    desenharRetanguloArredondado(ctx, xRightBar, yGhostTop + 6, ghostW, Math.max(12, ghostH - 6), 5);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.restore();
+
+                    // 2. Balãozinho flutuante "⚠ Pendente de informação" (adapta 1 ou 2 linhas à largura da coluna)
+                    const usarUmaLinha = slotW >= 158;
+                    const linhas = usarUmaLinha ? ['⚠ Pendente de informação'] : ['⚠ Pendente', 'de informação'];
+                    ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
+                    const maxTxtW = Math.max(...linhas.map(l => ctx.measureText(l).width));
+                    const padX = 9;
+                    const padY = 5;
+                    const lineH = 12;
+                    const wBox = Math.min(slotW - 10, Math.ceil(maxTxtW + padX * 2));
+                    const hBox = (linhas.length * lineH) + padY * 2;
+                    const ptrH = 6;
+                    const xBox = Math.max(chartArea.left + 3, Math.min(chartArea.right - wBox - 3, xCenter - (wBox / 2)));
+                    const yBox = Math.max(chartArea.top + 6, yGhostTop - hBox - ptrH - 8);
+
+                    desenharRetanguloArredondado(ctx, xBox, yBox, wBox, hBox, 8);
+                    ctx.fillStyle = 'rgba(13, 24, 45, 0.94)';
+                    ctx.fill();
+                    ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+                    ctx.lineWidth = 1.1;
+                    ctx.stroke();
+
+                    const xPtr = Math.max(xBox + 10, Math.min(xBox + wBox - 10, xCenter));
+                    ctx.beginPath();
+                    ctx.moveTo(xPtr - 5, yBox + hBox - 0.5);
+                    ctx.lineTo(xPtr + 5, yBox + hBox - 0.5);
+                    ctx.lineTo(xPtr, yBox + hBox + ptrH);
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(28, 34, 46, 0.96)';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(xPtr - 5, yBox + hBox);
+                    ctx.lineTo(xPtr, yBox + hBox + ptrH);
+                    ctx.lineTo(xPtr + 5, yBox + hBox);
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+                    ctx.lineWidth = 1.1;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fde68a';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    linhas.forEach((txtLinha, idxL) => {
+                        const yTxt = yBox + padY + (idxL * lineH) + (lineH / 2);
+                        ctx.fillText(txtLinha, xBox + (wBox / 2), yTxt, wBox - 8);
+                    });
+                });
+                ctx.restore();
+            }
+        };
+
+        function renderizarOnePageSetoresHoras(pdObj, dtUso, escopoUso, blocoDia) {
+            const elCanvas = document.getElementById('chartOnePageSetoresHoras');
+            if (!elCanvas || typeof Chart === 'undefined') return;
+
+            const mapaHoras = (pdObj && (pdObj.horas_reais_map || pdObj.capacidade_horas_map)) || {};
+            const chaveBloco = dtUso ? `${dtUso}_${escopoUso}_GERAL` : '';
+            const rawBlocoDia = chaveBloco ? mapaHoras[chaveBloco] : null;
+            const bloco = (blocoDia && Array.isArray(blocoDia.areas))
+                ? blocoDia
+                : (rawBlocoDia ? normalizarBlocoHorasReal(rawBlocoDia) : null);
+
+            // Monta catálogo completo de áreas do escopo (dia atual + todos os dias do mês em dados_pd.js)
+            const AREAS_DIRETAS_PADRAO = [
+                'PICKING LINHA',
+                'CARGA E DESCARGA',
+                'PICKING GV + REWORK',
+                'REABASTECIMENTO',
+                'RECEBIMENTO'
+            ];
+
+            const catalogoMap = new Map();
+            const registrarAreaCatalogo = nomeRaw => {
+                const nome = String(nomeRaw || '').trim();
+                if (!nome) return;
+                const key = nome.toUpperCase();
+                if (!catalogoMap.has(key)) catalogoMap.set(key, nome);
+            };
+
+            // 1. Áreas do bloco bruto de hoje (antes de filtrar hc_escalado === 0)
+            if (rawBlocoDia && Array.isArray(rawBlocoDia.areas)) {
+                rawBlocoDia.areas.forEach(a => a && registrarAreaCatalogo(a.area));
+            }
+            // 2. Todas as áreas já registradas no mês dentro do mesmo escopo (DIRETO ou TOTAL)
+            const sufixoEscopo = `_${escopoUso}_GERAL`;
+            Object.keys(mapaHoras).sort().reverse().forEach(k => {
+                if (!k.endsWith(sufixoEscopo)) return;
+                const b = mapaHoras[k];
+                if (b && Array.isArray(b.areas)) {
+                    b.areas.forEach(a => a && registrarAreaCatalogo(a.area));
+                }
+            });
+            // 3. Fallback operacional padrão caso o PD ainda não tenha nenhum registro no mês
+            if (catalogoMap.size === 0 && escopoUso === 'DIRETO') {
+                AREAS_DIRETAS_PADRAO.forEach(registrarAreaCatalogo);
+            }
+
+            const areasHojeMap = new Map();
+            if (bloco && Array.isArray(bloco.areas)) {
+                bloco.areas.forEach(a => {
+                    if (!a || !a.area) return;
+                    areasHojeMap.set(String(a.area).trim().toUpperCase(), a);
+                });
+            }
+
+            const listaAreasCatalogo = Array.from(catalogoMap.values());
+            if (!listaAreasCatalogo.length) {
+                if (chartOnePageSetoresHoras) {
+                    chartOnePageSetoresHoras.destroy();
+                    chartOnePageSetoresHoras = null;
+                }
+                setTextoSeguro('op-setores-resumo-pill', '');
+                setTextoSeguro('op-setores-nota-esq', 'Base real PD Digital • Aguardando apontamento do dia.');
+                setTextoSeguro('op-setores-nota-dir', 'Sem apontamento de horas por setor no dia');
+                setTextoSeguro('op-setor-kpi-disp', '-- h');
+                setTextoSeguro('op-setor-sub-disp', 'Escaladas: -- h');
+                setTextoSeguro('op-setor-kpi-perda', '-- h');
+                setTextoSeguro('op-setor-sub-perda', 'Sem apontamento');
+                setTextoSeguro('op-setor-kpi-motivo', '—');
+                setTextoSeguro('op-setor-sub-motivo', 'Pareto do dia');
+                return;
+            }
+
+            const labels = [];
+            const escVals = [];
+            const dispVals = [];
+            const pendentesIndices = {};
+            let somaEsc = 0;
+            let somaDisp = 0;
+            let somaHcEsc = 0;
+            let somaHcPres = 0;
+            let qtdPendentes = 0;
+
+            listaAreasCatalogo.forEach((nomeArea, idxArea) => {
+                const up = nomeArea.toUpperCase();
+                const aHoje = areasHojeMap.get(up);
+                const hEsc = aHoje ? (Number(aHoje.h_escalada) || 0) : 0;
+                const hDisp = aHoje ? (Number(aHoje.h_disp) || 0) : 0;
+                const hcEsc = aHoje ? (Number(aHoje.hc_escalado) || 0) : 0;
+                const hcPres = aHoje ? (Number(aHoje.hc_pres) || 0) : 0;
+
+                if (hEsc > 0 || hDisp > 0) {
+                    const subHc = hcEsc > 0 ? `${formatarNumeroInteiro(hcPres)}/${formatarNumeroInteiro(hcEsc)} pess.` : '';
+                    labels.push(subHc ? [nomeArea, subHc] : nomeArea);
+                    escVals.push(Number(hEsc.toFixed(1)));
+                    dispVals.push(Number(hDisp.toFixed(1)));
+                    somaEsc += hEsc;
+                    somaDisp += hDisp;
+                    somaHcEsc += hcEsc;
+                    somaHcPres += hcPres;
+                } else {
+                    labels.push([nomeArea, 'Pendente']);
+                    escVals.push(null);
+                    dispVals.push(null);
+                    pendentesIndices[idxArea] = true;
+                    qtdPendentes++;
+                }
+            });
+
+            const rDia = (bloco && bloco.resumo) ? bloco.resumo : {};
+            const hEscDia = Number(rDia.h_escalada) || somaEsc;
+            const hDispDia = Number(rDia.h_disp) || somaDisp;
+            const hPerdaDia = Number(rDia.h_abs) || Math.max(0, hEscDia - hDispDia);
+            const hcEscDia = Number(rDia.hc_escalado) || somaHcEsc;
+            const hcPresDia = Number(rDia.hc_pres) || somaHcPres;
+            const hcAbsDia = Number(rDia.hc_abs) || Math.max(0, hcEscDia - hcPresDia);
+            const pctDispGeral = hEscDia > 0 ? Math.round((hDispDia / hEscDia) * 100) : 0;
+
+            // Resumo rápido por turno (T1, T2, T3) direto na linha de base — zero cliques
+            const resumoTurnosTxt = [];
+            if (dtUso) {
+                ['1', '2', '3'].forEach(tNum => {
+                    const rawT = mapaHoras[`${dtUso}_${escopoUso}_${tNum}`];
+                    const blT = rawT ? normalizarBlocoHorasReal(rawT) : null;
+                    if (blT && blT.resumo && blT.resumo.h_escalada > 0) {
+                        const pctT = Math.round(blT.resumo.pct_disp);
+                        resumoTurnosTxt.push(`T${tNum}: ${formatarHorasBR(blT.resumo.h_disp)}h (${pctT}%)`);
+                    } else {
+                        resumoTurnosTxt.push(`T${tNum}: pend.`);
+                    }
+                });
+            }
+
+            let motivoLbl = '—';
+            let motivoSub = 'Pareto do dia';
+            const paretoMap = (pdObj && pdObj.grafico_pareto_map) ? pdObj.grafico_pareto_map : null;
+            const chavePareto = dtUso ? `${dtUso}_GERAL` : '';
+            const blPareto = paretoMap && (paretoMap[chavePareto] || (dtUso && Object.keys(paretoMap).find(k => k.startsWith(dtUso + '_') && Array.isArray(paretoMap[k].labels) && paretoMap[k].labels.length)));
+            const dadosPareto = (typeof blPareto === 'string') ? paretoMap[blPareto] : blPareto;
+            if (dadosPareto && Array.isArray(dadosPareto.labels) && dadosPareto.labels.length > 0) {
+                motivoLbl = String(dadosPareto.labels[0] || '—');
+                const qtdTop = Array.isArray(dadosPareto.data_abs) ? (Number(dadosPareto.data_abs[0]) || 0) : 0;
+                const totAbsP = Array.isArray(dadosPareto.data_abs) ? dadosPareto.data_abs.reduce((s, v) => s + (Number(v) || 0), 0) : 0;
+                const pctTop = totAbsP > 0 ? Math.round((qtdTop / totAbsP) * 100) : 0;
+                motivoSub = qtdTop > 0 ? `${formatarNumeroInteiro(qtdTop)} ocorr. (${pctTop}% Pareto)` : 'Pareto do dia';
+            }
+
+            setTextoSeguro('op-setores-resumo-pill', hEscDia > 0
+                ? `${pctDispGeral}% presente • ${formatarNumeroInteiro(hcPresDia)}/${formatarNumeroInteiro(hcEscDia)} pessoas`
+                : 'Aguardando apontamento no PD');
+
+            setTextoSeguro('op-setores-nota-esq', resumoTurnosTxt.length > 0
+                ? `Disponível por turno • ${resumoTurnosTxt.join('  ·  ')}`
+                : 'Base real PD Digital • Escaladas vs. Disponíveis pós-absenteísmo.');
+
+            const sufixoEscopoTxt = escopoUso === 'DIRETO' ? 'Operação Direta' : 'Todos os Setores';
+            setTextoSeguro('op-setores-nota-dir', qtdPendentes > 0
+                ? `${labels.length} áreas • ${qtdPendentes} pendente(s) • ${sufixoEscopoTxt}`
+                : `${labels.length} áreas • ${sufixoEscopoTxt}`);
+            setEstiloSeguro('op-setores-nota-dir', 'color', qtdPendentes > 0 ? '#fcd34d' : '#94a3b8');
+
+            setTextoSeguro('op-setor-kpi-disp', hDispDia > 0 ? `${formatarHorasBR(hDispDia)} h` : '-- h');
+            setTextoSeguro('op-setor-sub-disp', hEscDia > 0
+                ? `${pctDispGeral}% de ${formatarHorasBR(hEscDia)} h • ${formatarNumeroInteiro(hcPresDia)}/${formatarNumeroInteiro(hcEscDia)} pess.`
+                : 'Aguardando escala do dia');
+            setTextoSeguro('op-setor-kpi-perda', hEscDia > 0 ? (hPerdaDia > 0 ? `-${formatarHorasBR(hPerdaDia)} h` : '0,0 h') : '-- h');
+            setTextoSeguro('op-setor-sub-perda', hEscDia > 0
+                ? (hcAbsDia > 0 ? `${formatarNumeroInteiro(hcAbsDia)} ${hcAbsDia === 1 ? 'ausência' : 'ausências'} no dia` : 'Sem perda apontada')
+                : 'Sem apontamento');
+            setTextoSeguro('op-setor-kpi-motivo', motivoLbl);
+            setTextoSeguro('op-setor-sub-motivo', motivoSub);
+
+            if (chartOnePageSetoresHoras) {
+                chartOnePageSetoresHoras.destroy();
+                chartOnePageSetoresHoras = null;
+            }
+
+            const maxValGraf = Math.max(0, ...escVals.map(v => Number(v) || 0), ...dispVals.map(v => Number(v) || 0));
+
+            const ctx = elCanvas.getContext('2d');
+            chartOnePageSetoresHoras = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Escaladas (PD)',
+                            data: escVals,
+                            backgroundColor: 'rgba(56, 189, 248, 0.44)',
+                            hoverBackgroundColor: 'rgba(56, 189, 248, 0.44)',
+                            borderColor: '#7dd3fc',
+                            borderWidth: 1.2,
+                            borderRadius: 6,
+                            categoryPercentage: 0.66,
+                            barPercentage: 0.88,
+                            maxBarThickness: 54
+                        },
+                        {
+                            label: 'Disponíveis (Real)',
+                            data: dispVals,
+                            backgroundColor: 'rgba(45, 212, 191, 0.84)',
+                            hoverBackgroundColor: 'rgba(45, 212, 191, 0.84)',
+                            borderColor: '#5eead4',
+                            borderWidth: 1.2,
+                            borderRadius: 6,
+                            categoryPercentage: 0.66,
+                            barPercentage: 0.88,
+                            maxBarThickness: 54
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    _pendentesIndices: pendentesIndices,
+                    layout: {
+                        padding: { top: 20 }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    scales: {
+                        x: {
+                            border: { display: true, color: 'rgba(148, 163, 184, 0.16)' },
+                            grid: { display: false },
+                            ticks: {
+                                color: c => pendentesIndices[c.index] ? '#fcd34d' : '#cbd5e1',
+                                font: { size: 10, weight: '700' },
+                                padding: 4,
+                                maxRotation: 0,
+                                autoSkip: false
+                            }
+                        },
+                        y: {
+                            display: false,
+                            beginAtZero: true,
+                            grace: '14%',
+                            suggestedMax: maxValGraf > 0 ? undefined : 100
+                        }
+                    }
+                },
+                plugins: [onePageSetoresPendentePlugin]
+            });
+        }
     </script>
     <!-- RASTREAMENTO DE CLIQUES (CLARITY SMART EVENTS) -->
     <script>
         (function() {
             const mapaAbas = {
                 'tab-ferramentas': 'Ferramentas',
+                'tab-onepage': 'One Page',
                 'tab-demanda-diaria': 'Demanda Diária',
                 'tab-tu': 'Controle de TUs',
                 'tab-wms': 'Demanda WMS',
@@ -5535,6 +8843,9 @@
                     resizeTimer = setTimeout(function () {
                         if (typeof renderizarBacklogDemanda === 'function') {
                             try { renderizarBacklogDemanda(); } catch (e) {}
+                        }
+                        if (typeof renderizarOnePageGrafico === 'function') {
+                            try { renderizarOnePageGrafico(); } catch (e) {}
                         }
                     }, 150);
                 }
