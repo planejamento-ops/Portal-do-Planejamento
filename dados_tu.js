@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "22/12/2026 16:11",
+  "atualizado_em": "22/12/2026 16:24",
   "total_tus": 58,
   "caixas_total_mes": 297234,
   "caixas_ln_mes": 154089,
@@ -1342,7 +1342,23 @@ window.dadosDashboard = {
   "pecas_ln_pend": 142065,
   "pecas_gv_pend": 75717,
   "carretas_pendentes": 4,
-  "progresso_pct": 55,
+  "progresso_pct": 56,
+  "progresso_alocacao": {
+    "unidade": "carretas",
+    "pct": 56,
+    "alocadas": 5,
+    "pendentes": 4,
+    "total": 9,
+    "atendimentos": [
+      {
+        "label": "MGI",
+        "alocadas": 5,
+        "pendentes": 4,
+        "total": 9,
+        "pct": 56
+      }
+    ]
+  },
   "atendimentos_em_andamento": [
     "MGI"
   ],
