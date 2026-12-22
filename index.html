@@ -926,16 +926,6 @@
             gap: 10px;
             flex-wrap: wrap;
         }
-        body.modo-tv-ativo .op-stage-setores {
-            padding: 12px 22px !important;
-            gap: 10px !important;
-        }
-        body.modo-tv-ativo .op-setores-chart-wrap {
-            height: 176px !important;
-        }
-        body.modo-tv-ativo .op-setor-mini-val {
-            font-size: 1.08rem !important;
-        }
         @media (max-width: 1024px) {
             .op-setores-split {
                 grid-template-columns: minmax(0, 1fr);
@@ -1334,13 +1324,6 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-        }
-        body.modo-tv-ativo .op-pend-alocar-card {
-            padding: 8px 12px !important;
-            gap: 5px !important;
-        }
-        body.modo-tv-ativo .op-pend-metric-val {
-            font-size: 1.04rem !important;
         }
 
         /* Faixa Inferior Esquerda: Foco no Volume do Mês (Peças Totais, Caixas Totais e Perfil) */
@@ -1741,60 +1724,16 @@
         }
 
         /* ========================================================= */
-        /* MODO TV / REUNIÃO (1080p CONFORTÁVEL E SEM CORTAR VAREJO) */
+        /* MODO TV / REUNIÃO (MANTÉM MARGEM E PROPORÇÕES NORMAIS)    */
         /* ========================================================= */
-        body.modo-tv-ativo {
-            padding: 1.2vh 1.8vw !important;
-            gap: 8px !important;
-        }
         body.modo-tv-ativo .top-bar,
         body.modo-tv-ativo .nav-tabs,
         body.modo-tv-ativo .bar-pilares,
         body.modo-tv-ativo .rodape {
             display: none !important;
         }
-        body.modo-tv-ativo .main-layout {
-            max-width: 96.5vw !important;
-        }
         body.modo-tv-ativo .tu-dashboard-container {
             padding: 0 !important;
-        }
-        body.modo-tv-ativo #tab-onepage {
-            gap: 13px !important;
-        }
-        body.modo-tv-ativo .op-topbar {
-            padding: 9px 18px !important;
-        }
-        body.modo-tv-ativo .op-grand-card {
-            padding: 14px 22px !important;
-            gap: 12px !important;
-        }
-        body.modo-tv-ativo .op-kpi-val {
-            font-size: 1.36rem !important;
-        }
-        body.modo-tv-ativo .op-hero-num {
-            font-size: 1.34rem !important;
-        }
-        body.modo-tv-ativo .op-strip-val {
-            font-size: 1.06rem !important;
-        }
-        body.modo-tv-ativo .op-strip-val.is-pecas-focus {
-            font-size: 1.20rem !important;
-        }
-        body.modo-tv-ativo .op-queue-row {
-            padding: 5px 11px !important;
-        }
-        body.modo-tv-ativo .op-queue-list {
-            gap: 5px !important;
-        }
-        body.modo-tv-ativo .op-backlog-chart-wrap {
-            height: 158px !important;
-        }
-        body.modo-tv-ativo .op-matrix-table thead th {
-            padding: 5px 7px 7px !important;
-        }
-        body.modo-tv-ativo .op-matrix-table td {
-            padding: 6px 7px !important;
         }
 
         /* ========================================================= */
@@ -2032,9 +1971,9 @@
                                 <span>&rarr;</span>
                                 <span><i class="op-flow-dot" style="background:#818cf8;"></i> 02 Planejamento &amp; Piso</span>
                                 <span>&rarr;</span>
-                                <span><i class="op-flow-dot" style="background:#38bdf8;"></i> 03 Horas / Setor</span>
+                                <span><i class="op-flow-dot" style="background:#2dd4bf;"></i> 03 Expedição Ao Vivo</span>
                                 <span>&rarr;</span>
-                                <span><i class="op-flow-dot" style="background:#2dd4bf;"></i> 04 Expedição Ao Vivo</span>
+                                <span><i class="op-flow-dot" style="background:#38bdf8;"></i> 04 Horas / Setor</span>
                             </div>
                         </div>
                         <div class="header-badges">
@@ -2281,61 +2220,6 @@
                     </section>
 
                     <!-- ========================================================================= -->
-                    <!-- BLOCO 03: FORÇA DE TRABALHO REAL POR SETOR (ESCALADAS VS. DISPONÍVEIS)    -->
-                    <!-- ========================================================================= -->
-                    <section class="op-grand-card op-stage-setores" id="op-card-horas-setores">
-                        <div class="op-stage-bar">
-                            <div class="op-stage-title-wrap">
-                                <span class="op-step-num">03 • Capacidade por Setor</span>
-                                <h3 class="op-stage-heading">Horas Escaladas vs. Disponíveis por Área</h3>
-                                <span id="op-setores-resumo-pill" class="op-proj-callout"></span>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-                                <div class="op-mini-legend">
-                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(56, 189, 248, 0.50); border: 1px solid #7dd3fc; display: inline-block;"></span>Escaladas (PD)</span>
-                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(45, 212, 191, 0.85); display: inline-block;"></span>Disponíveis (Real)</span>
-                                </div>
-                                <span class="op-stage-pill op-st-live" id="op-horas-badge">OP. DIRETA</span>
-                                <span class="op-link-chip op-drill" onclick="irParaAbaHorasPD()">
-                                    Abrir PD Digital &rarr;
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="op-setores-split">
-                            <div class="op-setores-left">
-                                <div class="op-setores-chart-wrap">
-                                    <canvas id="chartOnePageSetoresHoras"></canvas>
-                                </div>
-                                <div class="op-setores-subnote">
-                                    <span id="op-setores-nota-esq">Base real PD Digital • Escaladas vs. Disponíveis pós-absenteísmo.</span>
-                                    <span id="op-setores-nota-dir" style="color: #94a3b8; font-weight: 600;">--</span>
-                                </div>
-                            </div>
-
-                            <div class="op-setores-cards">
-                                <div class="op-setor-mini-card op-drill" onclick="irParaAbaHorasPD()" title="Horas reais disponíveis no dia após absenteísmo vs. total escalado no PD Digital">
-                                    <span class="op-setor-mini-lbl">Horas Disponíveis (Dia)</span>
-                                    <strong class="op-setor-mini-val" id="op-setor-kpi-disp" style="color: #2dd4bf;">-- h</strong>
-                                    <span class="op-setor-mini-sub" id="op-setor-sub-disp">Escaladas: -- h</span>
-                                </div>
-
-                                <div class="op-setor-mini-card op-drill" onclick="irParaAbaHorasPD()" title="Perda total de absenteísmo em horas no dia">
-                                    <span class="op-setor-mini-lbl">Perda Absenteísmo (Dia)</span>
-                                    <strong class="op-setor-mini-val" id="op-setor-kpi-perda" style="color: #fb7185;">-- h</strong>
-                                    <span class="op-setor-mini-sub" id="op-setor-sub-perda">Impacto no dia</span>
-                                </div>
-
-                                <div class="op-setor-mini-card op-drill" onclick="irParaAba('tab-pd')" title="Principal motivo de ausência no Pareto do dia">
-                                    <span class="op-setor-mini-lbl">Principal Motivo (Pareto)</span>
-                                    <strong class="op-setor-mini-val is-motivo" id="op-setor-kpi-motivo">—</strong>
-                                    <span class="op-setor-mini-sub" id="op-setor-sub-motivo">Sem ocorrências</span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- ========================================================================= -->
                     <!-- GRANDE PAINEL 03: MATRIZ PONTA A PONTA & PULSO DA EXPEDIÇÃO AO VIVO       -->
                     <!-- ========================================================================= -->
                     <section class="op-grand-card op-stage-3">
@@ -2344,7 +2228,7 @@
                             <div class="op-exp-left">
                                 <div class="op-stage-bar">
                                     <div class="op-stage-title-wrap">
-                                        <span class="op-step-num">04 • Expedição</span>
+                                        <span class="op-step-num">03 • Expedição</span>
                                         <h3 class="op-stage-heading">Matriz Ponta a Ponta por Atendimento</h3>
                                     </div>
                                     <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
@@ -2419,6 +2303,61 @@
                                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.10); font-size: 0.70rem; color: #94a3b8; margin-top: auto;">
                                     <span>Janela ativa: <strong id="op-tu-pendentes" style="color: #f8fafc;">--</strong> TUs pend.</span>
                                     <span>Pátio / Doca: <strong id="op-tu-carretas" style="color: #fbbf24;">--</strong> carretas pend.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ========================================================================= -->
+                    <!-- BLOCO 04: FORÇA DE TRABALHO REAL POR SETOR (ESCALADAS VS. DISPONÍVEIS)    -->
+                    <!-- ========================================================================= -->
+                    <section class="op-grand-card op-stage-setores" id="op-card-horas-setores">
+                        <div class="op-stage-bar">
+                            <div class="op-stage-title-wrap">
+                                <span class="op-step-num">04 • Capacidade por Setor</span>
+                                <h3 class="op-stage-heading">Horas Escaladas vs. Disponíveis por Área</h3>
+                                <span id="op-setores-resumo-pill" class="op-proj-callout"></span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                                <div class="op-mini-legend">
+                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(56, 189, 248, 0.50); border: 1px solid #7dd3fc; display: inline-block;"></span>Escaladas (PD)</span>
+                                    <span class="op-mini-legend-item"><span style="width: 9px; height: 9px; border-radius: 3px; background: rgba(45, 212, 191, 0.85); display: inline-block;"></span>Disponíveis (Real)</span>
+                                </div>
+                                <span class="op-stage-pill op-st-live" id="op-horas-badge">OP. DIRETA</span>
+                                <span class="op-link-chip op-drill" onclick="irParaAbaHorasPD()">
+                                    Abrir PD Digital &rarr;
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="op-setores-split">
+                            <div class="op-setores-left">
+                                <div class="op-setores-chart-wrap">
+                                    <canvas id="chartOnePageSetoresHoras"></canvas>
+                                </div>
+                                <div class="op-setores-subnote">
+                                    <span id="op-setores-nota-esq">Base real PD Digital • Escaladas vs. Disponíveis pós-absenteísmo.</span>
+                                    <span id="op-setores-nota-dir" style="color: #94a3b8; font-weight: 600;">--</span>
+                                </div>
+                            </div>
+
+                            <div class="op-setores-cards">
+                                <div class="op-setor-mini-card op-drill" onclick="irParaAbaHorasPD()" title="Horas reais disponíveis no dia após absenteísmo vs. total escalado no PD Digital">
+                                    <span class="op-setor-mini-lbl">Horas Disponíveis (Dia)</span>
+                                    <strong class="op-setor-mini-val" id="op-setor-kpi-disp" style="color: #2dd4bf;">-- h</strong>
+                                    <span class="op-setor-mini-sub" id="op-setor-sub-disp">Escaladas: -- h</span>
+                                </div>
+
+                                <div class="op-setor-mini-card op-drill" onclick="irParaAbaHorasPD()" title="Perda total de absenteísmo em horas no dia">
+                                    <span class="op-setor-mini-lbl">Perda Absenteísmo (Dia)</span>
+                                    <strong class="op-setor-mini-val" id="op-setor-kpi-perda" style="color: #fb7185;">-- h</strong>
+                                    <span class="op-setor-mini-sub" id="op-setor-sub-perda">Impacto no dia</span>
+                                </div>
+
+                                <div class="op-setor-mini-card op-drill" onclick="irParaAba('tab-pd')" title="Principal motivo de ausência no Pareto do dia">
+                                    <span class="op-setor-mini-lbl">Principal Motivo (Pareto)</span>
+                                    <strong class="op-setor-mini-val is-motivo" id="op-setor-kpi-motivo">—</strong>
+                                    <span class="op-setor-mini-sub" id="op-setor-sub-motivo">Sem ocorrências</span>
                                 </div>
                             </div>
                         </div>
@@ -7254,7 +7193,7 @@
             if (document.fullscreenElement && document.exitFullscreen) {
                 document.exitFullscreen().catch(() => {});
             }
-            setTimeout(() => { if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico(); }, 80);
+            setTimeout(() => { if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico(); if (chartOnePageSetoresHoras) chartOnePageSetoresHoras.resize(); }, 80);
         }
 
         function alternarModoTVOnePage() {
@@ -7271,7 +7210,7 @@
             if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
                 document.documentElement.requestFullscreen().catch(() => {});
             }
-            setTimeout(() => { if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico(); }, 80);
+            setTimeout(() => { if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico(); if (chartOnePageSetoresHoras) chartOnePageSetoresHoras.resize(); }, 80);
         }
 
         document.addEventListener('keydown', function(ev) {
