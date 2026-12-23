@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "23/12/2026 07:10",
+  "atualizado_em": "23/12/2026 08:10",
   "taxa_abs": 9.5,
   "total_faltas_mes": 704,
   "deficit": 34,
@@ -6591,10 +6591,10 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
-          "SEM JUSTIFICATIVA"
+          "FALTA INJUSTIFICADA"
         ],
         [
-          "FALTA INJUSTIFICADA"
+          "SEM JUSTIFICATIVA"
         ],
         [
           "FALTA JUSTIFICADA"
@@ -6605,19 +6605,19 @@ window.dadosPD = {
       ],
       "data_abs": [
         18,
-        14,
+        13,
         5,
         4,
-        1,
+        2,
         1,
         1,
         1
       ],
       "data_cum": [
         40.0,
-        71.1,
-        82.2,
-        91.1,
+        68.9,
+        80.0,
+        88.9,
         93.3,
         95.6,
         97.8,
@@ -6700,19 +6700,19 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        9,
+        8,
         4,
         3,
         3,
-        1,
+        2,
         1,
         1
       ],
       "data_cum": [
-        40.9,
-        59.1,
-        72.7,
-        86.4,
+        36.4,
+        54.5,
+        68.2,
+        81.8,
         90.9,
         95.5,
         100.0
@@ -6839,7 +6839,7 @@ window.dadosPD = {
       ],
       "data_abs": [
         321,
-        274,
+        273,
         227,
         76,
         73
@@ -7398,6 +7398,11 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
+    "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
+    "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
+    "<strong style='color:#ffffff;'>T1</strong>: MARCIO VINICIO AMANCIO JUNIOR",
+    "<strong style='color:#ffffff;'>T1</strong>: MARIA GABRIELE SANTANA ALVES",
+    "<strong style='color:#ffffff;'>T1</strong>: WALLACE BORATO AGUIAR",
     "<strong style='color:#ffffff;'>T3</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T3</strong>: MARIA GABRIELE SANTANA ALVES"
   ],
