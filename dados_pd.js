@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "23/12/2026 01:10",
+  "atualizado_em": "23/12/2026 02:10",
   "taxa_abs": 9.5,
   "total_faltas_mes": 702,
   "deficit": 33,
@@ -6546,6 +6546,9 @@ window.dadosPD = {
           "SEM JUSTIFICATIVA"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ],
         [
@@ -6554,17 +6557,19 @@ window.dadosPD = {
       ],
       "data_abs": [
         18,
-        15,
+        14,
         5,
         4,
+        1,
         1,
         1,
         1
       ],
       "data_cum": [
         40.0,
-        73.3,
-        84.4,
+        71.1,
+        82.2,
+        91.1,
         93.3,
         95.6,
         97.8,
@@ -6637,6 +6642,9 @@ window.dadosPD = {
           "FALTA JUSTIFICADA"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ],
         [
@@ -6644,17 +6652,19 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        10,
+        9,
         4,
         3,
         3,
         1,
+        1,
         1
       ],
       "data_cum": [
-        45.5,
-        63.6,
-        77.3,
+        40.9,
+        59.1,
+        72.7,
+        86.4,
         90.9,
         95.5,
         100.0
@@ -6748,7 +6758,7 @@ window.dadosPD = {
       ],
       "data_abs": [
         320,
-        284,
+        283,
         227,
         75,
         73
