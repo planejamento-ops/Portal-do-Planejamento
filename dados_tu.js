@@ -1,11 +1,11 @@
 window.dadosDashboard = {
-  "atualizado_em": "22/12/2026 23:40",
-  "total_tus": 66,
+  "atualizado_em": "23/12/2026 00:13",
+  "total_tus": 55,
   "caixas_total_mes": 307548,
   "caixas_ln_mes": 160488,
   "caixas_gv_mes": 147060,
-  "pecas_total_mes": 12987242,
-  "pecas_ln_mes": 6817835,
+  "pecas_total_mes": 12988002,
+  "pecas_ln_mes": 6818595,
   "pecas_gv_mes": 6169407,
   "totais_por_mes": {
     "2025-01": {
@@ -1236,8 +1236,8 @@ window.dadosDashboard = {
       "caixas": 307548,
       "caixas_ln": 160488,
       "caixas_gv": 147060,
-      "pecas": 12987242,
-      "pecas_ln": 6817835,
+      "pecas": 12988002,
+      "pecas_ln": 6818595,
       "pecas_gv": 6169407,
       "perfis_geral": {
         "varejo_ln": {
@@ -1253,7 +1253,7 @@ window.dadosDashboard = {
         "carteira_ln": {
           "perfil": 48,
           "cx": 130473,
-          "pcs": 6306023
+          "pcs": 6306783
         },
         "carteira_gv": {
           "perfil": 42,
@@ -1282,7 +1282,7 @@ window.dadosDashboard = {
         },
         "total_geral": {
           "cx": 307548,
-          "pcs": 12987242,
+          "pcs": 12988002,
           "perfil": 42
         }
       },
@@ -1362,7 +1362,9 @@ window.dadosDashboard = {
   "atendimentos_em_andamento": [
     "SPC"
   ],
-  "alertas_atraso": [],
+  "alertas_atraso": [
+    "Atraso em MGC"
+  ],
   "proxima_carteira": {
     "carreta": "Carreta 01",
     "tu_resumida": "...4084",
@@ -1390,7 +1392,7 @@ window.dadosDashboard = {
     "carteira_ln": {
       "perfil": 48,
       "cx": 130473,
-      "pcs": 6306023
+      "pcs": 6306783
     },
     "carteira_gv": {
       "perfil": 42,
@@ -1419,7 +1421,7 @@ window.dadosDashboard = {
     },
     "total_geral": {
       "cx": 307548,
-      "pcs": 12987242,
+      "pcs": 12988002,
       "perfil": 42
     }
   },
