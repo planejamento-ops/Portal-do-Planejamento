@@ -1,10 +1,10 @@
 window.dadosPD = {
-  "atualizado_em": "23/12/2026 02:10",
+  "atualizado_em": "23/12/2026 03:10",
   "taxa_abs": 9.5,
   "total_faltas_mes": 702,
   "deficit": 33,
   "fi_dias": 165,
-  "fj_dias": 126,
+  "fj_dias": 127,
   "ferias": 11,
   "data_padrao_setor": "2026-12-23",
   "resumo_diario_map": {
@@ -140,8 +140,8 @@ window.dadosPD = {
       "taxa_abs": 8.9,
       "faltas": 40,
       "deficit": 2,
-      "fi": 18,
-      "fj": 20,
+      "fi": 17,
+      "fj": 21,
       "ferias": 6
     },
     "2026-12-18": {
@@ -5278,10 +5278,10 @@ window.dadosPD = {
     "2026-12-12_GERAL": {
       "labels": [
         [
-          "FALTA INJUSTIFICADA"
+          "FOLGA"
         ],
         [
-          "FOLGA"
+          "FALTA INJUSTIFICADA"
         ],
         [
           "FALTA JUSTIFICADA"
@@ -5290,10 +5290,10 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
-          "DESLIGADO"
+          "FALTA INJUSTIFICADA"
         ],
         [
-          "FALTA INJUSTIFICADA"
+          "DESLIGADO"
         ],
         [
           "FALTA JUSTIFICADA"
@@ -5307,21 +5307,21 @@ window.dadosPD = {
       ],
       "data_abs": [
         15,
-        15,
+        13,
         13,
         4,
+        4,
         3,
-        2,
         2,
         1,
         1
       ],
       "data_cum": [
         26.8,
-        53.6,
-        76.8,
-        83.9,
-        89.3,
+        50.0,
+        73.2,
+        80.4,
+        87.5,
         92.9,
         96.4,
         98.2,
@@ -5390,6 +5390,9 @@ window.dadosPD = {
           "FALTA INJUSTIFICADA"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ],
         [
@@ -5402,9 +5405,6 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
-          "FALTA INJUSTIFICADA"
-        ],
-        [
           "FALTA JUSTIFICADA"
         ],
         [
@@ -5412,20 +5412,20 @@ window.dadosPD = {
         ]
       ],
       "data_abs": [
-        7,
+        5,
+        4,
         4,
         4,
         3,
         2,
         2,
-        2,
         1
       ],
       "data_cum": [
-        28.0,
-        44.0,
-        60.0,
-        72.0,
+        20.0,
+        36.0,
+        52.0,
+        68.0,
         80.0,
         88.0,
         96.0,
@@ -5473,10 +5473,10 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
-          "ESCALA"
+          "FALTA INJUSTIFICADA"
         ],
         [
-          "FALTA INJUSTIFICADA"
+          "ESCALA"
         ],
         [
           "FALTA JUSTIFICADA"
@@ -5484,22 +5484,22 @@ window.dadosPD = {
       ],
       "data_abs": [
         36,
-        28,
+        27,
         6,
         6,
         5,
         5,
-        1,
+        2,
         1,
         1
       ],
       "data_cum": [
         40.4,
-        71.9,
-        78.7,
-        85.4,
-        91.0,
-        96.6,
+        70.8,
+        77.5,
+        84.3,
+        89.9,
+        95.5,
         97.8,
         98.9,
         100.0
@@ -5579,13 +5579,13 @@ window.dadosPD = {
           "FÉRIAS"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ],
         [
           "ESCALA"
-        ],
-        [
-          "FALTA INJUSTIFICADA"
         ],
         [
           "FALTA JUSTIFICADA"
@@ -5593,22 +5593,22 @@ window.dadosPD = {
       ],
       "data_abs": [
         12,
-        11,
+        10,
         6,
         3,
         3,
         2,
-        1,
+        2,
         1,
         1
       ],
       "data_cum": [
         30.0,
-        57.5,
-        72.5,
-        80.0,
-        87.5,
-        92.5,
+        55.0,
+        70.0,
+        77.5,
+        85.0,
+        90.0,
         95.0,
         97.5,
         100.0
@@ -5795,21 +5795,21 @@ window.dadosPD = {
       ],
       "data_abs": [
         17,
-        15,
+        14,
         14,
         6,
         4,
         4,
-        2,
+        3,
         1
       ],
       "data_cum": [
         27.0,
-        50.8,
-        73.0,
-        82.5,
-        88.9,
-        95.2,
+        49.2,
+        71.4,
+        81.0,
+        87.3,
+        93.7,
         98.4,
         100.0
       ]
@@ -5890,34 +5890,34 @@ window.dadosPD = {
           "DESLIGADO"
         ],
         [
+          "FALTA INJUSTIFICADA"
+        ],
+        [
           "FALTA JUSTIFICADA"
         ],
         [
           "FÉRIAS"
         ],
         [
-          "FALTA INJUSTIFICADA"
-        ],
-        [
           "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        10,
+        9,
         7,
         7,
         4,
         3,
-        2,
+        3,
         2,
         1
       ],
       "data_cum": [
-        27.8,
-        47.2,
-        66.7,
-        77.8,
-        86.1,
+        25.0,
+        44.4,
+        63.9,
+        75.0,
+        83.3,
         91.7,
         97.2,
         100.0
@@ -5929,10 +5929,10 @@ window.dadosPD = {
           "FOLGA"
         ],
         [
-          "FALTA INJUSTIFICADA"
+          "FALTA JUSTIFICADA"
         ],
         [
-          "FALTA JUSTIFICADA"
+          "FALTA INJUSTIFICADA"
         ],
         [
           "FÉRIAS"
@@ -5951,15 +5951,19 @@ window.dadosPD = {
         ],
         [
           "FALTA JUSTIFICADA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
         21,
         16,
-        16,
+        15,
         6,
         3,
         2,
+        1,
         1,
         1,
         1
@@ -5967,9 +5971,10 @@ window.dadosPD = {
       "data_cum": [
         31.3,
         55.2,
-        79.1,
-        88.1,
-        92.5,
+        77.6,
+        86.6,
+        91.0,
+        94.0,
         95.5,
         97.0,
         98.5,
@@ -6062,23 +6067,28 @@ window.dadosPD = {
         ],
         [
           "FALTA INJUSTIFICADA"
+        ],
+        [
+          "FALTA JUSTIFICADA"
         ]
       ],
       "data_abs": [
-        7,
+        6,
         6,
         5,
         3,
         3,
         1,
         1,
+        1,
         1
       ],
       "data_cum": [
-        25.9,
-        48.1,
-        66.7,
-        77.8,
+        22.2,
+        44.4,
+        63.0,
+        74.1,
+        85.2,
         88.9,
         92.6,
         96.3,
@@ -6758,7 +6768,7 @@ window.dadosPD = {
       ],
       "data_abs": [
         320,
-        283,
+        278,
         227,
         75,
         73
@@ -19322,15 +19332,15 @@ window.dadosPD = {
       "resumo": {
         "hc_escalado": 431,
         "hc_pres": 393,
-        "hc_fi": 18,
-        "hc_fj": 20,
+        "hc_fi": 17,
+        "hc_fj": 21,
         "hc_abs": 38,
         "hc_esc": 26,
         "hc_desl": 2,
         "h_escalada": 2851.3,
         "h_disp": 2604.0,
-        "h_fi": 116.1,
-        "h_fj": 131.1,
+        "h_fi": 110.3,
+        "h_fj": 136.9,
         "h_abs": 247.2,
         "h_esc": 173.5,
         "pct_disp": 91.3
@@ -19340,14 +19350,14 @@ window.dadosPD = {
           "area": "PICKING LINHA",
           "hc_escalado": 168,
           "hc_pres": 152,
-          "hc_fi": 9,
-          "hc_fj": 7,
+          "hc_fi": 8,
+          "hc_fj": 8,
           "hc_abs": 16,
           "hc_esc": 9,
           "h_escalada": 1115.1,
           "h_disp": 1013.3,
-          "h_fi": 58.7,
-          "h_fj": 43.1,
+          "h_fi": 52.9,
+          "h_fj": 48.9,
           "h_abs": 101.8,
           "h_esc": 59.7,
           "pct_disp": 90.9
@@ -19422,15 +19432,15 @@ window.dadosPD = {
       "resumo": {
         "hc_escalado": 444,
         "hc_pres": 406,
-        "hc_fi": 18,
-        "hc_fj": 20,
+        "hc_fi": 17,
+        "hc_fj": 21,
         "hc_abs": 38,
         "hc_esc": 27,
         "hc_desl": 2,
         "h_escalada": 2941.6,
         "h_disp": 2694.4,
-        "h_fi": 116.1,
-        "h_fj": 131.1,
+        "h_fi": 110.3,
+        "h_fj": 136.9,
         "h_abs": 247.2,
         "h_esc": 179.3,
         "pct_disp": 91.6
@@ -19440,14 +19450,14 @@ window.dadosPD = {
           "area": "PICKING LINHA",
           "hc_escalado": 168,
           "hc_pres": 152,
-          "hc_fi": 9,
-          "hc_fj": 7,
+          "hc_fi": 8,
+          "hc_fj": 8,
           "hc_abs": 16,
           "hc_esc": 9,
           "h_escalada": 1115.1,
           "h_disp": 1013.3,
-          "h_fi": 58.7,
-          "h_fj": 43.1,
+          "h_fi": 52.9,
+          "h_fj": 48.9,
           "h_abs": 101.8,
           "h_esc": 59.7,
           "pct_disp": 90.9
@@ -19970,15 +19980,15 @@ window.dadosPD = {
       "resumo": {
         "hc_escalado": 151,
         "hc_pres": 134,
-        "hc_fi": 9,
-        "hc_fj": 8,
+        "hc_fi": 8,
+        "hc_fj": 9,
         "hc_abs": 17,
         "hc_esc": 8,
         "hc_desl": 1,
         "h_escalada": 880.3,
         "h_disp": 781.2,
-        "h_fi": 52.5,
-        "h_fj": 46.6,
+        "h_fi": 46.6,
+        "h_fj": 52.5,
         "h_abs": 99.1,
         "h_esc": 46.6,
         "pct_disp": 88.7
@@ -19988,14 +19998,14 @@ window.dadosPD = {
           "area": "PICKING LINHA",
           "hc_escalado": 56,
           "hc_pres": 47,
-          "hc_fi": 4,
-          "hc_fj": 5,
+          "hc_fi": 3,
+          "hc_fj": 6,
           "hc_abs": 9,
           "hc_esc": 3,
           "h_escalada": 326.5,
           "h_disp": 274.0,
-          "h_fi": 23.3,
-          "h_fj": 29.1,
+          "h_fi": 17.5,
+          "h_fj": 35.0,
           "h_abs": 52.5,
           "h_esc": 17.5,
           "pct_disp": 83.9
@@ -20070,15 +20080,15 @@ window.dadosPD = {
       "resumo": {
         "hc_escalado": 152,
         "hc_pres": 135,
-        "hc_fi": 9,
-        "hc_fj": 8,
+        "hc_fi": 8,
+        "hc_fj": 9,
         "hc_abs": 17,
         "hc_esc": 9,
         "hc_desl": 1,
         "h_escalada": 886.2,
         "h_disp": 787.1,
-        "h_fi": 52.5,
-        "h_fj": 46.6,
+        "h_fi": 46.6,
+        "h_fj": 52.5,
         "h_abs": 99.1,
         "h_esc": 52.5,
         "pct_disp": 88.8
@@ -20088,14 +20098,14 @@ window.dadosPD = {
           "area": "PICKING LINHA",
           "hc_escalado": 56,
           "hc_pres": 47,
-          "hc_fi": 4,
-          "hc_fj": 5,
+          "hc_fi": 3,
+          "hc_fj": 6,
           "hc_abs": 9,
           "hc_esc": 3,
           "h_escalada": 326.5,
           "h_disp": 274.0,
-          "h_fi": 23.3,
-          "h_fj": 29.1,
+          "h_fi": 17.5,
+          "h_fj": 35.0,
           "h_abs": 52.5,
           "h_esc": 17.5,
           "pct_disp": 83.9
@@ -24147,15 +24157,15 @@ window.dadosPD = {
     "DIRETO_GERAL": {
       "hc_escalado": 7065,
       "hc_pres": 6445,
-      "hc_fi": 325,
-      "hc_fj": 295,
+      "hc_fi": 324,
+      "hc_fj": 296,
       "hc_abs": 620,
       "hc_esc": 400,
       "hc_desl": 76,
       "h_escalada": 46430.0,
       "h_disp": 42458.9,
-      "h_fi": 2107.8,
-      "h_fj": 1863.2,
+      "h_fi": 2101.9,
+      "h_fj": 1869.1,
       "h_abs": 3971.0,
       "h_esc": 2612.0,
       "pct_disp": 91.4
@@ -24195,31 +24205,31 @@ window.dadosPD = {
     "DIRETO_3": {
       "hc_escalado": 2714,
       "hc_pres": 2389,
-      "hc_fi": 150,
-      "hc_fj": 175,
+      "hc_fi": 149,
+      "hc_fj": 176,
       "hc_abs": 325,
       "hc_esc": 168,
       "hc_desl": 32,
       "h_escalada": 15822.6,
       "h_disp": 13927.9,
-      "h_fi": 874.5,
-      "h_fj": 1020.2,
-      "h_abs": 1894.7,
+      "h_fi": 868.7,
+      "h_fj": 1026.1,
+      "h_abs": 1894.8,
       "h_esc": 979.4,
       "pct_disp": 88.0
     },
     "TOTAL_GERAL": {
       "hc_escalado": 7283,
       "hc_pres": 6657,
-      "hc_fi": 325,
-      "hc_fj": 301,
+      "hc_fi": 324,
+      "hc_fj": 302,
       "hc_abs": 626,
       "hc_esc": 414,
       "hc_desl": 76,
       "h_escalada": 47936.6,
       "h_disp": 43922.9,
-      "h_fi": 2107.8,
-      "h_fj": 1905.8,
+      "h_fi": 2101.9,
+      "h_fj": 1911.7,
       "h_abs": 4013.6,
       "h_esc": 2694.9,
       "pct_disp": 91.6
@@ -24259,16 +24269,16 @@ window.dadosPD = {
     "TOTAL_3": {
       "hc_escalado": 2737,
       "hc_pres": 2412,
-      "hc_fi": 150,
-      "hc_fj": 175,
+      "hc_fi": 149,
+      "hc_fj": 176,
       "hc_abs": 325,
       "hc_esc": 181,
       "hc_desl": 32,
       "h_escalada": 15956.7,
       "h_disp": 14062.0,
-      "h_fi": 874.5,
-      "h_fj": 1020.2,
-      "h_abs": 1894.7,
+      "h_fi": 868.7,
+      "h_fj": 1026.1,
+      "h_abs": 1894.8,
       "h_esc": 1055.2,
       "pct_disp": 88.1
     }
