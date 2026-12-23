@@ -698,14 +698,16 @@
             padding: 0;
         }
 
-        /* Desktop >= 1025px: trava One Page em 100vh sem barra de rolagem (3 faixas proporcionais) */
+        /* Desktop >= 1025px: trava One Page em 100dvh sem barra de rolagem e com respiro garantido na base */
         @media (min-width: 1025px) {
             body:has(#tab-onepage.active) {
                 height: 100vh;
-                max-height: 100vh;
+                height: 100dvh;
+                max-height: 100dvh;
+                min-height: 0 !important;
                 overflow: hidden;
-                padding: 8px 2%;
-                gap: 6px;
+                padding: 7px 2% 10px;
+                gap: 5px;
             }
             body:has(#tab-onepage.active) .top-bar,
             body:has(#tab-onepage.active) .bar-pilares,
@@ -713,39 +715,60 @@
                 display: none !important;
             }
             body:has(#tab-onepage.active) .main-layout {
-                flex: 1;
+                flex: 1 1 0%;
                 min-height: 0;
+                max-height: 100%;
                 max-width: 1500px;
+                overflow: hidden;
             }
             body:has(#tab-onepage.active) .dashboard-content {
-                flex: 1;
+                flex: 1 1 0%;
                 min-height: 0;
+                max-height: 100%;
+                overflow: hidden;
             }
             body:has(#tab-onepage.active) .nav-tabs {
-                margin-bottom: 6px;
+                margin-bottom: 5px;
                 gap: 7px;
                 flex-shrink: 0;
             }
             body:has(#tab-onepage.active) .nav-tabs .btn-tab {
-                padding: 5px 12px;
+                padding: 4.5px 12px;
                 font-size: 0.71rem;
             }
             body:has(#tab-onepage.active) .nav-tabs .btn-tab .material-symbols-outlined {
                 font-size: 16px;
             }
             body:has(#tab-onepage.active) .tu-dashboard-container {
-                flex: 1;
+                flex: 1 1 0%;
                 min-height: 0;
+                max-height: 100%;
                 display: flex;
                 flex-direction: column;
+                overflow: hidden;
             }
             #tab-onepage.active {
                 display: grid !important;
-                flex: 1;
+                flex: 1 1 0%;
+                height: 100%;
                 min-height: 0;
-                grid-template-rows: auto minmax(0, 1.12fr) minmax(0, 0.96fr) minmax(0, 1.04fr);
-                gap: 8px;
+                max-height: 100%;
+                grid-template-rows: auto minmax(0, 0.98fr) minmax(0, 0.92fr) minmax(0, 1.14fr);
+                gap: 7px;
                 width: 100%;
+                overflow: hidden;
+            }
+            #tab-onepage.active .op-backlog-chart-wrap,
+            #tab-onepage.active .op-setores-chart-wrap {
+                min-height: 0 !important;
+                overflow: hidden;
+            }
+            #tab-onepage.active .op-backlog-chart-wrap > canvas,
+            #tab-onepage.active .op-setores-chart-wrap > canvas {
+                position: absolute !important;
+                inset: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
             }
         }
 
@@ -1464,6 +1487,10 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .op-pend-metric-val.is-status-txt {
+            font-size: clamp(0.78rem, 0.96vw, 0.92rem);
+            letter-spacing: -0.1px;
+        }
         .op-pend-metric-sub {
             font-size: 0.57rem;
             color: #94a3b8;
@@ -1602,15 +1629,16 @@
             min-height: 0;
         }
         .op-setor-mini-card {
-            flex: 1;
-            padding: 5px 11px;
+            flex: 1 1 0%;
+            min-height: 0;
+            padding: 4px 11px;
             border-radius: 9px;
             background: rgba(15, 23, 42, 0.50);
             border: 1px solid rgba(148, 163, 184, 0.13);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 1.5px;
+            gap: 1px;
             cursor: pointer;
             transition: all 0.18s ease;
             min-width: 0;
@@ -1686,7 +1714,7 @@
             display: none !important;
         }
         body.modo-tv-ativo {
-            padding: 10px 1.8% !important;
+            padding: 8px 1.8% 11px !important;
         }
         body.modo-tv-ativo .main-layout {
             max-width: 1640px !important;
@@ -1918,10 +1946,6 @@
                         </div>
 
                         <div class="op-topbar-right">
-                            <span class="op-sync-pill op-pill-wms-ad op-drill" id="op-pill-wms-aderencia" onclick="irParaAba('tab-wms')">
-                                <span class="material-symbols-outlined">verified</span>
-                                <span id="op-txt-wms-aderencia">Aderência WMS: --</span>
-                            </span>
                             <span class="op-sync-pill op-pill-foto">
                                 <span class="material-symbols-outlined">ac_unit</span>
                                 <span id="op-txt-foto-ref">Foto 00h • --</span>
@@ -7053,6 +7077,21 @@
             }
         };
 
+        function _redimensionarGraficosOnePage() {
+            [80, 280].forEach(ms => {
+                setTimeout(() => {
+                    if (typeof chartOnePageBacklog !== 'undefined' && chartOnePageBacklog) {
+                        try { chartOnePageBacklog.resize(); } catch (e) {}
+                    }
+                    if (typeof chartOnePageSetoresHoras !== 'undefined' && chartOnePageSetoresHoras) {
+                        try { chartOnePageSetoresHoras.resize(); } catch (e) {}
+                    }
+                }, ms);
+            });
+        }
+
+        document.addEventListener('fullscreenchange', _redimensionarGraficosOnePage);
+
         function sairModoTVOnePage() {
             document.body.classList.remove('modo-tv-ativo');
             const btn = document.getElementById('btn-op-modo-tv');
@@ -7062,10 +7101,7 @@
             if (document.fullscreenElement && document.exitFullscreen) {
                 document.exitFullscreen().catch(() => {});
             }
-            setTimeout(() => {
-                if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico();
-                if (chartOnePageSetoresHoras) chartOnePageSetoresHoras.resize();
-            }, 80);
+            _redimensionarGraficosOnePage();
         }
 
         function alternarModoTVOnePage() {
@@ -7082,10 +7118,7 @@
             if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
                 document.documentElement.requestFullscreen().catch(() => {});
             }
-            setTimeout(() => {
-                if (typeof renderizarOnePageGrafico === 'function') renderizarOnePageGrafico();
-                if (chartOnePageSetoresHoras) chartOnePageSetoresHoras.resize();
-            }, 80);
+            _redimensionarGraficosOnePage();
         }
 
         document.addEventListener('keydown', function(ev) {
@@ -7435,6 +7468,7 @@
             let metZeroTxt = '';
             let metCarrPend = 0;
             let metTusPend = 0;
+            let metEmCartSemVol = false;
 
             // 1. Selos de Sincronização (Foto 00h vs Ao Vivo)
             const refFotoRaw = (fonteDD && fonteDD.fotografia_dia && fonteDD.fotografia_dia.data_referencia)
@@ -7569,7 +7603,7 @@
                 ? fonteDD.fotografia_dia.cards_atendimentos : {};
             const fechCards = (fech && fech.cards_atendimentos) ? fech.cards_atendimentos : {};
 
-            (function renderizarAderenciaCicloWMS() {
+            (function calcularAderenciaCicloWMS() {
                 const canaisWms = ['MGC', 'SPI', 'SPC', 'MGI'];
                 let sumRealComPrev = 0;
                 let sumPrevComReal = 0;
@@ -7587,26 +7621,9 @@
                     }
                 });
 
-                const elPillWms = document.getElementById('op-pill-wms-aderencia');
                 if (sumPrevComReal > 0 && sumRealComPrev > 0) {
                     metAdWms = Math.round(Math.min(sumRealComPrev / sumPrevComReal, sumPrevComReal / sumRealComPrev) * 100);
                     metDeltaWms = Math.round(((sumRealComPrev - sumPrevComReal) / sumPrevComReal) * 100);
-                    const deltaTxt = metDeltaWms === 0 ? '' : (metDeltaWms > 0 ? ` (+${metDeltaWms}%)` : ` (${metDeltaWms}%)`);
-                    setTextoSeguro('op-txt-wms-aderencia', `Aderência WMS: ${metAdWms}%${deltaTxt}`);
-                    if (elPillWms) {
-                        if (metAdWms >= 90) {
-                            elPillWms.style.borderColor = 'rgba(52, 211, 153, 0.35)';
-                            elPillWms.style.color = '#6ee7b7';
-                        } else if (metAdWms >= 75) {
-                            elPillWms.style.borderColor = 'rgba(56, 189, 248, 0.35)';
-                            elPillWms.style.color = '#bae6fd';
-                        } else {
-                            elPillWms.style.borderColor = 'rgba(251, 191, 36, 0.42)';
-                            elPillWms.style.color = '#fde68a';
-                        }
-                    }
-                } else {
-                    setTextoSeguro('op-txt-wms-aderencia', 'Aderência WMS: —');
                 }
             })();
 
@@ -7771,18 +7788,40 @@
                 }
 
                 const zeradoPend = (pcsPend === 0 && cxsPend === 0 && totTusPend === 0 && carrPend === 0);
+                const emCartSemVol = (!zeradoPend && pcsPend === 0 && cxsPend === 0);
+                metEmCartSemVol = emCartSemVol;
+
                 if (elCardPend) elCardPend.classList.toggle('is-clear', zeradoPend);
-                if (elTitlePend) elTitlePend.textContent = zeradoPend ? 'Alocação Zerada' : 'Pendente Alocar';
+                if (elTitlePend) {
+                    elTitlePend.textContent = zeradoPend
+                        ? 'Alocação Zerada'
+                        : (emCartSemVol ? 'Em Cartonização' : 'Pendente Alocar');
+                }
                 if (elTuPill) {
                     elTuPill.textContent = totTusPend > 0 ? `${formatarNumeroInteiro(totTusPend)} ${totTusPend === 1 ? 'TU' : 'TUs'}` : '✓ Livre';
                     elTuPill.className = totTusPend > 0 ? 'op-stage-pill op-st-cart' : 'op-stage-pill op-st-ok';
                 }
-                setTextoSeguro('op-pend-alocar-pcs', formatarNumeroInteiro(pcsPend));
-                setTextoSeguro('op-pend-alocar-pcs-sub', `LN ${formatarCompactoBarra(pcsLnPend) || '0'} · GV ${formatarCompactoBarra(pcsGvPend) || '0'}`);
-                setEstiloSeguro('op-pend-alocar-pcs', 'color', pcsPend > 0 ? '#fbbf24' : '#34d399');
-                setTextoSeguro('op-pend-alocar-cxs', formatarNumeroInteiro(cxsPend));
-                setTextoSeguro('op-pend-alocar-cxs-sub', `LN ${formatarCompactoBarra(cxsLnPend) || '0'} · GV ${formatarCompactoBarra(cxsGvPend) || '0'}`);
-                setEstiloSeguro('op-pend-alocar-cxs', 'color', cxsPend > 0 ? '#7dd3fc' : '#34d399');
+
+                const elValPcsPend = document.getElementById('op-pend-alocar-pcs');
+                const elValCxsPend = document.getElementById('op-pend-alocar-cxs');
+                if (elValPcsPend) elValPcsPend.classList.toggle('is-status-txt', emCartSemVol);
+                if (elValCxsPend) elValCxsPend.classList.toggle('is-status-txt', emCartSemVol);
+
+                if (emCartSemVol) {
+                    setTextoSeguro('op-pend-alocar-pcs', 'Em Cart.');
+                    setTextoSeguro('op-pend-alocar-pcs-sub', 'Aguard. volume');
+                    setEstiloSeguro('op-pend-alocar-pcs', 'color', '#fbbf24');
+                    setTextoSeguro('op-pend-alocar-cxs', 'Em Cart.');
+                    setTextoSeguro('op-pend-alocar-cxs-sub', 'Aguard. volume');
+                    setEstiloSeguro('op-pend-alocar-cxs', 'color', '#fbbf24');
+                } else {
+                    setTextoSeguro('op-pend-alocar-pcs', formatarNumeroInteiro(pcsPend));
+                    setTextoSeguro('op-pend-alocar-pcs-sub', `LN ${formatarCompactoBarra(pcsLnPend) || '0'} · GV ${formatarCompactoBarra(pcsGvPend) || '0'}`);
+                    setEstiloSeguro('op-pend-alocar-pcs', 'color', pcsPend > 0 ? '#fbbf24' : '#34d399');
+                    setTextoSeguro('op-pend-alocar-cxs', formatarNumeroInteiro(cxsPend));
+                    setTextoSeguro('op-pend-alocar-cxs-sub', `LN ${formatarCompactoBarra(cxsLnPend) || '0'} · GV ${formatarCompactoBarra(cxsGvPend) || '0'}`);
+                    setEstiloSeguro('op-pend-alocar-cxs', 'color', cxsPend > 0 ? '#7dd3fc' : '#34d399');
+                }
             }
 
             // 6. Bloco 04 (Faixa 3 100%): Capacidade por Setor & Absenteísmo
@@ -7867,9 +7906,15 @@
                 if (metAdWms !== null) {
                     const dTxt = metDeltaWms ? (metDeltaWms > 0 ? ` (+${metDeltaWms}% vol.)` : ` (${metDeltaWms}% vol.)`) : '';
                     if (metAdWms < 75) {
-                        itensWarn.push({ cor: '#fbbf24', html: `Aderência WMS do ciclo: <strong style="color:#fde68a;">${metAdWms}%${dTxt}</strong>` });
+                        itensWarn.push({
+                            cor: '#fbbf24',
+                            html: `<span onclick="irParaAba('tab-wms')" style="cursor:pointer;">Aderência WMS do ciclo: <strong style="color:#fde68a;">${metAdWms}%${dTxt}</strong></span>`
+                        });
                     } else {
-                        itensInfo.push({ cor: '#38bdf8', html: `Aderência WMS: <strong style="color:#bae6fd;">${metAdWms}%${dTxt}</strong>` });
+                        itensInfo.push({
+                            cor: '#38bdf8',
+                            html: `<span onclick="irParaAba('tab-wms')" style="cursor:pointer;">Aderência WMS: <strong style="color:#bae6fd;">${metAdWms}%${dTxt}</strong></span>`
+                        });
                     }
                 }
 
@@ -7888,7 +7933,10 @@
                     itensInfo.push({ cor: '#38bdf8', html: `Previsão de zeragem do backlog: <strong>${metZeroTxt}</strong>` });
                 }
                 if (metCarrPend > 0) {
-                    itensInfo.push({ cor: '#fbbf24', html: `Pendente de alocar: <strong>${formatarNumeroInteiro(metCarrPend)} carretas</strong> (${formatarNumeroInteiro(metTusPend)} TUs)` });
+                    const txtCarrTicker = metEmCartSemVol
+                        ? `Em cartonização: <strong>${formatarNumeroInteiro(metCarrPend)} carretas</strong> (${formatarNumeroInteiro(metTusPend)} TUs aguard. volume)`
+                        : `Pendente de alocar: <strong>${formatarNumeroInteiro(metCarrPend)} carretas</strong> (${formatarNumeroInteiro(metTusPend)} TUs)`;
+                    itensInfo.push({ cor: '#fbbf24', html: txtCarrTicker });
                 }
 
                 let estado = 'ok';
@@ -8245,7 +8293,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     _pendentesIndices: pendentesIndices,
-                    layout: { padding: { top: 16 } },
+                    layout: { padding: { top: 14, bottom: 2 } },
                     plugins: {
                         legend: { display: false },
                         tooltip: { enabled: false }
@@ -8256,8 +8304,8 @@
                             grid: { display: false },
                             ticks: {
                                 color: c => pendentesIndices[c.index] ? '#fcd34d' : '#cbd5e1',
-                                font: { size: 9.2, weight: '700' },
-                                padding: 3,
+                                font: { size: 8.8, weight: '700' },
+                                padding: 2,
                                 maxRotation: 0,
                                 autoSkip: false
                             }
