@@ -1,11 +1,11 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "4.6",
-  "atualizado_em": "23/12/2026 00:34",
+  "atualizado_em": "23/12/2026 04:14",
   "fotografia_dia": {
     "data_referencia": "22/12/2026 (23:59:59)",
-    "realizado_24h_pcs": 765892,
-    "realizado_24h_cxs": 16393,
-    "realizado_24h_ln_pcs": 370821,
+    "realizado_24h_pcs": 770117,
+    "realizado_24h_cxs": 16476,
+    "realizado_24h_ln_pcs": 375046,
     "realizado_24h_gv_pcs": 395071,
     "cards_atendimentos": {
       "MGI": {
@@ -18,19 +18,19 @@ window.dadosDemandaDiaria = {
           "total_tu_gv_cx": 5289,
           "total_tu_fr_pcs": 307683,
           "total_tu_gv_pcs": 207864,
-          "finalizadas_fr_cx": 5075,
-          "pendentes_fr_cx": 1219,
+          "finalizadas_fr_cx": 5157,
+          "pendentes_fr_cx": 1137,
           "finalizadas_gv_cx": 5248,
           "pendentes_gv_cx": 41,
-          "finalizadas_fr_pcs": 235635,
-          "pendentes_fr_pcs": 72048,
+          "finalizadas_fr_pcs": 239825,
+          "pendentes_fr_pcs": 67858,
           "finalizadas_gv_pcs": 206709,
           "pendentes_gv_pcs": 1155,
           "is_wms": false,
           "is_parcial": false,
           "em_atraso": true,
-          "atraso_pcs": 73203,
-          "atraso_cxs": 1260,
+          "atraso_pcs": 69013,
+          "atraso_cxs": 1178,
           "motivo_atraso": "MGI: onda de 18/12 entrou no Controle de TU em 22/12 (+3d úteis)",
           "data_onda": "2026-12-21",
           "data_entrada_tu": "2026-12-22",
@@ -108,7 +108,7 @@ window.dadosDemandaDiaria = {
       }
     }
   },
-  "etapa_meia_noite": "00H",
+  "etapa_meia_noite": "04H",
   "congelado_definitivo": false,
   "historico_backlog": [
     {
@@ -1040,9 +1040,9 @@ window.dadosDemandaDiaria = {
       "capacidade": 798113,
       "fator_capacidade": 1.0,
       "produzido": 1400872,
-      "realizado_dia": 765892,
-      "realizado_dia_cxs": 16393,
-      "realizado_dia_ln": 370821,
+      "realizado_dia": 770117,
+      "realizado_dia_cxs": 16476,
+      "realizado_dia_ln": 375046,
       "realizado_dia_gv": 395071,
       "backlog": -1635166,
       "backlog_atraso": -1634705,
@@ -1056,13 +1056,13 @@ window.dadosDemandaDiaria = {
       "total_pecas": 1352792,
       "capacidade": 696226,
       "fator_capacidade": 1.0,
-      "produzido": 483416,
+      "produzido": 487606,
       "realizado_dia": null,
       "realizado_dia_cxs": null,
       "realizado_dia_ln": null,
       "realizado_dia_gv": null,
-      "backlog": -869376,
-      "backlog_atraso": -869274,
+      "backlog": -865186,
+      "backlog_atraso": -865084,
       "pendente_prazo": -102
     }
   ]
