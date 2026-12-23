@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "23/12/2026 14:28",
+  "atualizado_em": "23/12/2026 14:32",
   "total_tus": 61,
   "caixas_total_mes": 307548,
   "caixas_ln_mes": 160488,
@@ -1342,20 +1342,20 @@ window.dadosDashboard = {
   "pecas_ln_pend": 0,
   "pecas_gv_pend": 0,
   "carretas_pendentes": 6,
-  "progresso_pct": 73,
+  "progresso_pct": 0,
   "progresso_alocacao": {
     "unidade": "carretas",
-    "pct": 73,
-    "alocadas": 16,
+    "pct": 0,
+    "alocadas": 0,
     "pendentes": 6,
-    "total": 22,
+    "total": 6,
     "atendimentos": [
       {
         "label": "SPI",
-        "alocadas": 16,
+        "alocadas": 0,
         "pendentes": 6,
-        "total": 22,
-        "pct": 73
+        "total": 6,
+        "pct": 0
       }
     ]
   },
