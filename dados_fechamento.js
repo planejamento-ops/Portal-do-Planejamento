@@ -1,23 +1,11 @@
 window.dadosFechamento = {
-  "atualizado_em": "23/12/2026 23:31",
+  "atualizado_em": "24/12/2026 00:05",
   "progresso_geral_pct": 63,
   "total_cxs_geral": 20452,
   "total_loaded_cxs_geral": 13061,
   "total_pending_cxs_geral": 7391,
   "cards_atendimentos": {
     "CARTEIRA": {
-      "SPI": {
-        "total_cxs": 10138,
-        "loaded_cxs": 2866,
-        "rampa_cxs": 429,
-        "pending_cxs": 6843,
-        "finalizadas_gv_cx": 1385,
-        "finalizadas_fr_cx": 1910,
-        "pendentes_gv_cx": 1775,
-        "pendentes_fr_cx": 5068,
-        "pct": 32,
-        "status_atend": "EM ANDAMENTO"
-      },
       "SPC": {
         "total_cxs": 8599,
         "loaded_cxs": 8354,
@@ -28,6 +16,18 @@ window.dadosFechamento = {
         "pendentes_gv_cx": 0,
         "pendentes_fr_cx": 180,
         "pct": 97,
+        "status_atend": "EM ANDAMENTO"
+      },
+      "SPI": {
+        "total_cxs": 10138,
+        "loaded_cxs": 2866,
+        "rampa_cxs": 429,
+        "pending_cxs": 6843,
+        "finalizadas_gv_cx": 1385,
+        "finalizadas_fr_cx": 1910,
+        "pendentes_gv_cx": 1775,
+        "pendentes_fr_cx": 5068,
+        "pct": 32,
         "status_atend": "EM ANDAMENTO"
       }
     },
