@@ -1,5 +1,5 @@
 window.dadosMovimentacoes = {
-  "atualizado_em": "25/12/2026 01:29",
+  "atualizado_em": "25/12/2026 02:02",
   "total_dia": 0,
   "pendentes_hoje": 0,
   "pendentes_antigas": 0,
