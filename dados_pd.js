@@ -1,5 +1,5 @@
 window.dadosPD = {
-  "atualizado_em": "25/12/2026 11:12",
+  "atualizado_em": "25/12/2026 12:11",
   "taxa_abs": 9.2,
   "total_faltas_mes": 730,
   "deficit": 34,
@@ -7726,7 +7726,6 @@ window.dadosPD = {
     }
   ],
   "alertas_pendentes": [
-    "<strong style='color:#f6b93b;'>ATENÇÃO: O site falhou. Baseado no último histórico!</strong>",
     "<strong style='color:#ffffff;'>T1</strong>: CARLOS RAFAEL BONFANTE",
     "<strong style='color:#ffffff;'>T1</strong>: DIOGO GODINHO FIGUEIREDO",
     "<strong style='color:#ffffff;'>T1</strong>: EDSON SANTOS CAMPOS",
