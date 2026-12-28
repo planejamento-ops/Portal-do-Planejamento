@@ -1,6 +1,6 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "5.0",
-  "atualizado_em": "28/12/2026 00:55",
+  "atualizado_em": "28/12/2026 04:55",
   "fotografia_dia": {
     "data_referencia": "27/12/2026 (23:59:59)",
     "realizado_24h_pcs": 0,
@@ -51,7 +51,7 @@ window.dadosDemandaDiaria = {
     "domingo_noturno_ln_pcs": 0,
     "domingo_noturno_gv_pcs": 0
   },
-  "etapa_meia_noite": "00H",
+  "etapa_meia_noite": "04H",
   "congelado_definitivo": false,
   "historico_backlog": [
     {
