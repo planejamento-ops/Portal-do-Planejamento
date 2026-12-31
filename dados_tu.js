@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "31/12/2026 08:40",
+  "atualizado_em": "31/12/2026 09:13",
   "total_tus": 0,
   "caixas_total_mes": 319495,
   "caixas_ln_mes": 169182,
