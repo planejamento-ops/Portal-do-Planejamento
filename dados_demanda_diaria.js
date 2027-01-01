@@ -1,16 +1,16 @@
 window.dadosDemandaDiaria = {
   "versao_motor": "5.0",
-  "atualizado_em": "31/12/2026 06:55",
+  "atualizado_em": "01/01/2027 00:55",
   "fotografia_dia": {
-    "data_referencia": "30/12/2026 (23:59:59)",
+    "data_referencia": "31/12/2026 (23:59:59)",
     "realizado_24h_pcs": 0,
     "realizado_24h_cxs": 0,
     "realizado_24h_ln_pcs": 0,
     "realizado_24h_gv_pcs": 0,
     "cards_atendimentos": {}
   },
-  "etapa_meia_noite": "FINAL",
-  "congelado_definitivo": true,
+  "etapa_meia_noite": "00H",
+  "congelado_definitivo": false,
   "historico_backlog": [
     {
       "schema_v": 3,
@@ -1101,6 +1101,23 @@ window.dadosDemandaDiaria = {
     {
       "schema_v": 3,
       "data": "2026-12-31",
+      "perfil": null,
+      "perfil_estimado": null,
+      "total_pecas": null,
+      "capacidade": null,
+      "fator_capacidade": 1.0,
+      "produzido": 0,
+      "realizado_dia": null,
+      "realizado_dia_cxs": null,
+      "realizado_dia_ln": null,
+      "realizado_dia_gv": null,
+      "backlog": -13,
+      "backlog_atraso": 0,
+      "pendente_prazo": -13
+    },
+    {
+      "schema_v": 3,
+      "data": "2027-01-01",
       "perfil": null,
       "perfil_estimado": null,
       "total_pecas": null,
