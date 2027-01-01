@@ -1,5 +1,5 @@
 window.dadosDashboard = {
-  "atualizado_em": "31/12/2026 23:40",
+  "atualizado_em": "01/01/2027 00:14",
   "total_tus": 0,
   "caixas_total_mes": 319495,
   "caixas_ln_mes": 169182,
@@ -1354,7 +1354,8 @@ window.dadosDashboard = {
   "atendimentos_em_andamento": [],
   "alertas_atraso": [
     "Atraso em MGC",
-    "Atraso em SPI"
+    "Atraso em SPI",
+    "Atraso em SPC"
   ],
   "proxima_carteira": null,
   "proxima_varejo": null,
